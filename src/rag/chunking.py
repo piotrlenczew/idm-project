@@ -75,11 +75,18 @@ def recursive_split(
 
 
 def _merge(pieces: list[str], sep: str, size: int, overlap: int) -> list[str]:
-    """Skleja kawałki w chunki ≤ `size`, z overlapem złożonym z całych kawałków."""
+    """Skleja kawałki w chunki ok. `size` znaków, z overlapem złożonym z całych kawałków.
+
+    Chunk zamykamy, gdy następny kawałek by się w nim nie zmieścił. Końcówka zamkniętego chunka
+    (≤ `overlap`) zaczyna następny, więc chunk może przekroczyć `size` najwyżej o `overlap`
+    i separator. Chunku, który w całości zmieściłby się w overlapie (np. sam nagłówek przed długim
+    akapitem), nie zamykamy – byłby powtórzony na początku następnego.
+    """
     chunks: list[str] = []
     current: list[str] = []
     for piece in pieces:
-        if current and len(sep.join([*current, piece])) > size:
+        too_long = len(sep.join([*current, piece])) > size
+        if current and too_long and len(sep.join(current)) > overlap:
             chunks.append(sep.join(current).strip())
             # Overlap: zostawiamy końcowe kawałki, których łączna długość ≤ overlap.
             while current and len(sep.join(current)) > overlap:
@@ -109,3 +116,19 @@ def chunk_blocks(blocks: list[Block], strategy: str, size: int, overlap: int) ->
             chunks.append(Chunk(text=text, metadata=meta))
             start = max(start, 0)
     return chunks
+
+
+def drop_duplicates(chunks: list[Chunk]) -> list[Chunk]:
+    """Usuwa chunki o tekście identycznym z wcześniejszym chunkiem (zostaje pierwsza kopia).
+
+    Identyczny tekst ma identyczny embedding, więc kolejne kopie (np. ta sama strona licencyjna
+    na końcu każdego PDF-a) tylko zajmują miejsca w top-k. Pozostałe chunki zachowują swoje
+    `chunk_index` (a więc i id).
+    """
+    seen: set[str] = set()
+    unique: list[Chunk] = []
+    for chunk in chunks:
+        if chunk.text not in seen:
+            seen.add(chunk.text)
+            unique.append(chunk)
+    return unique

@@ -1,4 +1,11 @@
-from rag.chunking import Block, Chunk, chunk_blocks, fixed_size, recursive_split
+from rag.chunking import (
+    Block,
+    Chunk,
+    chunk_blocks,
+    drop_duplicates,
+    fixed_size,
+    recursive_split,
+)
 
 
 def test_fixed_size_respects_size_and_overlap():
@@ -22,6 +29,22 @@ def test_recursive_splits_long_paragraph_by_sentences():
     assert "".join(chunks).replace(" ", "").replace(".", "") == text.replace(" ", "").replace(
         ".", ""
     )
+
+
+def test_recursive_does_not_emit_chunk_contained_in_overlap():
+    # Nagłówek krótszy niż overlap nie może zostać osobnym chunkiem – trafia do następnego.
+    heading = "## Nagłówek"
+    paragraph = "x" * 45
+    chunks = recursive_split(f"{heading}\n\n{paragraph}\n\n{paragraph}", size=50, overlap=15)
+    assert chunks[0] == f"{heading}\n\n{paragraph}"
+    assert heading not in chunks
+
+
+def test_drop_duplicates_keeps_first_copy():
+    a = Chunk("licencja", {"source": "a.pdf", "chunk_index": 3})
+    b = Chunk("treść", {"source": "b.pdf", "chunk_index": 0})
+    c = Chunk("licencja", {"source": "b.pdf", "chunk_index": 1})
+    assert drop_duplicates([a, b, c]) == [a, b]
 
 
 def test_chunk_blocks_inherits_metadata_and_ids_are_stable():
