@@ -16,7 +16,7 @@ import marko
 from marko import block
 from pypdf import PdfReader
 
-from rag.chunking import Block, Chunk, chunk_blocks, drop_duplicates
+from rag.chunking import Block, Chunk, chunk_blocks, drop_duplicate_blocks
 from rag.config import Settings, get_settings
 from rag.embeddings import embed_documents
 from rag.normalize import basic_clean, join_split_words, word_counts
@@ -132,8 +132,14 @@ def build_chunks(paths: list[Path], settings: Settings, strategy: str | None = N
     """Wczytuje pliki i zwraca chunki gotowe do embeddingu (bez wywołań sieciowych)."""
     strategy = strategy or settings.chunking
     chunks: list[Chunk] = []
+    seen: set[str] = set()
     for path in discover_files(paths):
-        blocks = normalize_blocks(load_file(path))
+        all_blocks = normalize_blocks(load_file(path))
+        blocks = drop_duplicate_blocks(all_blocks, seen)
+        if len(blocks) < len(all_blocks):
+            log.info(
+                "%s: pominięto %d powtórzonych bloków", path.name, len(all_blocks) - len(blocks)
+            )
         for b in blocks:
             b.metadata["source_ids"] = source_ids_for(b.metadata)
         file_chunks = chunk_blocks(
@@ -143,10 +149,7 @@ def build_chunks(paths: list[Path], settings: Settings, strategy: str | None = N
             "%s: %d bloków → %d chunków (%s)", path.name, len(blocks), len(file_chunks), strategy
         )
         chunks += file_chunks
-    unique = drop_duplicates(chunks)
-    if len(unique) < len(chunks):
-        log.info("Pominięto %d chunków o powtórzonym tekście", len(chunks) - len(unique))
-    return unique
+    return chunks
 
 
 def ingest(

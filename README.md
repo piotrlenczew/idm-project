@@ -333,6 +333,62 @@ Finalna decyzja dla E2 i E3:
 - ocena sędziego LLM nie zmienia się między kolejnymi przebiegami, więc każdy zestaw odpowiedzi
   ocenimy jednym przebiegiem sędziego (bez głosowania większościowego).
 
+### Poprawki
+
+Kolejne zmiany wybieramy na podstawie analizy błędów retrievalu z E1
+([`eval/first_version/retrieval_misses.md`](eval/first_version/retrieval_misses.md)). Każdą
+mierzymy osobno na złotym zestawie, na tych samych ustawieniach co E1 (`CHUNK_SIZE=600`,
+`CHUNK_OVERLAP=100`, `TOP_K=4`), i decydujemy, czy ją zostawiamy. Poprawki retrievalu mierzymy
+samym `make eval` (bez generacji odpowiedzi); odpowiedzi z sędzią ocenimy dla zestawu przyjętych
+poprawek.
+
+| poprawka | recall@1 | recall@3 | recall@5 | MRR | kontekst [znaki] | decyzja |
+|---|---|---|---|---|---|---|
+| E1 (punkt odniesienia) | 0.665 | 0.820 | 0.890 | 0.821 | 1436 | – |
+| [usunięcie powtarzających się chunków](#usunięcie-powtarzających-się-chunków) | 0.665 | 0.845 | 0.900 | 0.831 | 1466 | stosujemy |
+
+Wiersze z poprawkami są kumulatywne: każda kolejna jest mierzona razem z poprzednimi przyjętymi.
+
+#### Usunięcie powtarzających się chunków
+
+Problem: w E1 część miejsc w top-k zajmowały chunki, które nie wnoszą nic nowego:
+- **ten sam blok słowo w słowo** – strona licencyjna MIT OpenCourseWare jest ostatnią stroną
+  każdego z 12 PDF-ów; przy pytaniach z nazwą kursu kilka jej kopii wypychało właściwe slajdy
+  (przy `mit-6-0001/MIT6_0001F16_Lec1.pdf:easy-1` całe top 5 to kopie tej strony, recall@5 = 0;
+  po zmianie zostaje jedna, a właściwe slajdy są na pozycjach 2 i 5),
+- **chunk w całości zawarty w następnym** – błąd sklejania w chunkingu `recursive`: gdy po
+  krótkim kawałku (np. samym nagłówku `## The shell language (bash)`) szedł długi akapit, krótki
+  kawałek stawał się osobnym chunkiem, a potem jako overlap trafiał jeszcze raz na początek
+  następnego. Taki 28-znakowy chunk z samym nagłówkiem ma embedding bliski każdemu pytaniu
+  na dany temat.
+
+Zmiana (`chunking.py`):
+- `_merge` nie zamyka chunka, który w całości zmieściłby się w overlapie – dokleja do niego
+  następny kawałek. Górna granica długości chunka się nie zmienia (`size` + `overlap` +
+  separator, tak jak wcześniej),
+- `drop_duplicate_blocks` (wywoływana w `ingest.build_chunks`) pomija blok – stronę PDF albo
+  sekcję Markdowna – którego cały tekst jest identyczny z wcześniejszym blokiem (zostaje pierwsza
+  kopia). Pomija zawsze cały blok, nigdy jego część.
+
+Żaden tekst nie znika z indeksu: każdy usunięty chunk jest w całości zawarty w innym. Fragmenty referencyjne (`source_ids`) się nie zmieniają, gdyż nie ma wśród nich usuniętych fragmentów. Korpus: 985 → 969 chunków.
+
+Wynik ([`eval/chunk_cleanup/`](eval/chunk_cleanup/README.md)): zmieniło się 5 pytań, wszystkie
+na lepsze, żadne na gorsze:
+
+| pytanie | recall@3 | recall@5 | MRR |
+|---|---|---|---|
+| `mit-6-0001/MIT6_0001F16_Lec1.pdf:easy-1` | 0 → 1 | 0 → 1 | 0 → 0.5 |
+| `missing-semester/course-shell.md:easy-4` | 0 → 1 | 1 | 0.25 → 0.33 |
+| `missing-semester/command-line-environment.md:multi-1` | 0 → 0.5 | 0.5 | 0.25 → 0.33 |
+| `missing-semester/course-shell.md:easy-3` | 1 | 1 | 0.33 → 0.5 |
+| `missing-semester/command-line-environment.md:multi-2` | 0.5 | 0.5 | 0.33 → 0.5 |
+
+Recall@1 się nie zmienił – usunięte chunki stały zwykle na pozycjach 2–4, więc właściwe fragmenty
+przesunęły się w obrębie top 3, a nie na pierwsze miejsce. Kontekst wydłużył się o 30 znaków,
+bo krótkie chunki zastąpiły pełne fragmenty.
+
+Decyzja: **stosujemy** – zysk jest mały, ale bez żadnego pogorszenia i bez utraty tekstu.
+
 ## Starter
 
 Projekt jest forkiem startera RAG `idm-rag-starter` przygotowanego przez prowadzącego kurs.

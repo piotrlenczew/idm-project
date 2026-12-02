@@ -2,7 +2,7 @@ from rag.chunking import (
     Block,
     Chunk,
     chunk_blocks,
-    drop_duplicates,
+    drop_duplicate_blocks,
     fixed_size,
     recursive_split,
 )
@@ -40,11 +40,15 @@ def test_recursive_does_not_emit_chunk_contained_in_overlap():
     assert heading not in chunks
 
 
-def test_drop_duplicates_keeps_first_copy():
-    a = Chunk("licencja", {"source": "a.pdf", "chunk_index": 3})
-    b = Chunk("treść", {"source": "b.pdf", "chunk_index": 0})
-    c = Chunk("licencja", {"source": "b.pdf", "chunk_index": 1})
-    assert drop_duplicates([a, b, c]) == [a, b]
+def test_drop_duplicate_blocks_keeps_first_copy_across_files():
+    seen: set[str] = set()
+    a = Block("treść A", {"source": "a.pdf", "page": 1})
+    lic_a = Block("licencja", {"source": "a.pdf", "page": 2})
+    lic_b = Block("licencja", {"source": "b.pdf", "page": 2})
+    b = Block("treść B\n\nlicencja", {"source": "b.pdf", "page": 1})
+    assert drop_duplicate_blocks([a, lic_a], seen) == [a, lic_a]
+    # Blok zawierający tekst innego bloku nie jest duplikatem – pomijamy tylko całe kopie.
+    assert drop_duplicate_blocks([b, lic_b], seen) == [b]
 
 
 def test_chunk_blocks_inherits_metadata_and_ids_are_stable():

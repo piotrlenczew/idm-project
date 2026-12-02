@@ -118,17 +118,16 @@ def chunk_blocks(blocks: list[Block], strategy: str, size: int, overlap: int) ->
     return chunks
 
 
-def drop_duplicates(chunks: list[Chunk]) -> list[Chunk]:
-    """Usuwa chunki o tekście identycznym z wcześniejszym chunkiem (zostaje pierwsza kopia).
+def drop_duplicate_blocks(blocks: list[Block], seen: set[str]) -> list[Block]:
+    """Pomija bloki o tekście identycznym z wcześniejszym blokiem (zostaje pierwsza kopia).
 
-    Identyczny tekst ma identyczny embedding, więc kolejne kopie (np. ta sama strona licencyjna
-    na końcu każdego PDF-a) tylko zajmują miejsca w top-k. Pozostałe chunki zachowują swoje
-    `chunk_index` (a więc i id).
+    Identyczny tekst ma identyczne chunki i embeddingi, więc kolejne kopie (np. ta sama strona
+    licencyjna na końcu każdego PDF-a) tylko zajmują miejsca w top-k. Pomijamy zawsze cały blok,
+    nigdy jego część. `seen` to teksty bloków z wcześniejszych plików – funkcja go uzupełnia.
     """
-    seen: set[str] = set()
-    unique: list[Chunk] = []
-    for chunk in chunks:
-        if chunk.text not in seen:
-            seen.add(chunk.text)
-            unique.append(chunk)
+    unique: list[Block] = []
+    for block in blocks:
+        if block.text not in seen:
+            seen.add(block.text)
+            unique.append(block)
     return unique
