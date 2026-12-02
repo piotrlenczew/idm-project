@@ -161,12 +161,33 @@ przy każdej ocenie zapisujemy `seed` i wersję modelu, a pliki ocen są źród�
 
 Ustawienia w `.env`:
 
-| zmienna | domyślnie | opis |s
+| zmienna | domyślnie | opis |
 |---|---|---|
-| `JUDGE_API_KEY` | – | klucz z [AI Studio](https://aistudio.google.com/apikey) na projekcie z płatnym kontem (kredyty); płatny tier nie używa danych do trenowania |
+| `JUDGE_API_KEY` | – | z `JUDGE_VERTEX_PROJECT`: klucz API z Google Cloud (konfiguracja niżej); bez niego: klucz z [AI Studio](https://aistudio.google.com/apikey) |
+| `JUDGE_VERTEX_PROJECT` | – | ID projektu Google Cloud – sędzia przez Vertex AI, rozliczany przez konto rozliczeniowe projektu (środki z przedmiotu); puste = Gemini API z AI Studio, które dla nowych kont wymaga kupienia kredytów AI Studio (prepay) |
+| `JUDGE_VERTEX_LOCATION` | `global` | region Vertex AI |
 | `JUDGE_MODEL` | `gemini-3.5-flash-lite` | model sędziego |
 | `JUDGE_THINKING_LEVEL` | `minimal` | `minimal` / `low` / `medium` / `high` |
 | `JUDGE_SEED` | `0` | seed sędziego (nadpisuje go `--seed`) |
+
+Konfiguracja Vertex AI (w konsoli Google Cloud Vertex AI występuje teraz jako „Agent Platform”,
+usługa `aiplatform.googleapis.com`):
+
+1. Projekt podpięty do konta rozliczeniowego ze środkami z przedmiotu (zwykle podpina się sam
+   przy tworzeniu projektu).
+2. Włączone [Agent Platform API](https://console.cloud.google.com/apis/library/aiplatform.googleapis.com).
+3. Konto usługi z rolą **Agent Platform User** (`roles/aiplatform.user`) nadaną na poziomie
+   projektu w [IAM](https://console.cloud.google.com/iam-admin/iam) („Przyznaj dostęp”) – nie
+   w zakładce uprawnień samego konta usługi. Bez tej roli każde wywołanie kończy się
+   `403 PERMISSION_DENIED` (`aiplatform.endpoints.predict`).
+4. [Klucz API](https://console.cloud.google.com/apis/credentials) („Utwórz dane logowania” →
+   „Klucz interfejsu API”) powiązany z tym kontem usługi i ograniczony do Agent Platform API →
+   `JUDGE_API_KEY`.
+5. ID projektu (strona główna konsoli, „Project info”; nie numer projektu) →
+   `JUDGE_VERTEX_PROJECT`.
+
+Koszty widać z opóźnieniem do doby w [Billing](https://console.cloud.google.com/billing) →
+konto → „Raporty” (grupowanie po usłudze): przy pokryciu ze środków „Suma częściowa” wynosi $0.
 
 ## Etap 1: system bazowy
 

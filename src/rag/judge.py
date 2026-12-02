@@ -1,6 +1,7 @@
 """LLM-as-a-judge: automatyczna ocena odpowiedzi z przebiegu `rag eval --generate`.
 
-Sędzia (Gemini, natywne API przez `google-genai`) ocenia każdą odpowiedź jednym wywołaniem
+Sędzia (Gemini, natywne API przez `google-genai` – Vertex AI albo Gemini API z AI Studio,
+zależnie od `JUDGE_VERTEX_PROJECT`) ocenia każdą odpowiedź jednym wywołaniem
 i daje te same oceny co ręczna ocena (`scripts/grade_answers.py`):
 - pytanie z materiałów → `poprawna` / `błędna` – porównanie z odpowiedzią wzorcową
   (pytanie wyznacza, czego wymagamy, wzorzec – co jest prawdą),
@@ -81,16 +82,25 @@ class Refusal(BaseModel):
 
 
 def judge_client(settings: Settings) -> genai.Client:
-    """Klient natywnego API Gemini; ponawia 408/429/5xx (limity zapytań, chwilowe awarie)."""
+    """Klient Gemini – Vertex AI, gdy ustawiony jest projekt, inaczej Gemini API (AI Studio).
+
+    Ponawia 408/429/5xx (limity zapytań, chwilowe awarie).
+    """
     if not settings.judge_api_key:
         raise RuntimeError(
-            "Brak JUDGE_API_KEY – ustaw w .env klucz z AI Studio (projekt z kredytami, "
-            "https://aistudio.google.com/apikey)."
+            "Brak JUDGE_API_KEY – ustaw w .env klucz API z Google Cloud (Vertex AI, "
+            "JUDGE_VERTEX_PROJECT) albo z AI Studio (https://aistudio.google.com/apikey)."
         )
-    retry = types.HttpRetryOptions(attempts=5)
-    return genai.Client(
-        api_key=settings.judge_api_key, http_options=types.HttpOptions(retry_options=retry)
-    )
+    http_options = types.HttpOptions(retry_options=types.HttpRetryOptions(attempts=5))
+    if settings.judge_vertex_project:
+        return genai.Client(
+            vertexai=True,
+            api_key=settings.judge_api_key,
+            project=settings.judge_vertex_project,
+            location=settings.judge_vertex_location,
+            http_options=http_options,
+        )
+    return genai.Client(api_key=settings.judge_api_key, http_options=http_options)
 
 
 def judge_answer(

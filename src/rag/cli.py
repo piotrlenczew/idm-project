@@ -155,7 +155,10 @@ def cmd_judge(args: argparse.Namespace) -> None:
 
     settings = get_settings()
     seed = settings.judge_seed if args.seed is None else args.seed
-    console.print(f"Sędzia: {settings.judge_model} · thinking {settings.judge_thinking_level}")
+    backend = "Vertex AI" if settings.judge_vertex_project else "Gemini API"
+    console.print(
+        f"Sędzia: {settings.judge_model} ({backend}) · thinking {settings.judge_thinking_level}"
+    )
     out, grades, rows = judge_results(
         Path(args.results),
         Path(args.golden),

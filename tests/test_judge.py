@@ -107,8 +107,14 @@ def test_judge_results_skips_graded_and_failed_rows(tmp_path: Path, monkeypatch:
     assert [json.loads(line)["id"] for line in out.read_text().splitlines()] == ["q1", "q3"]
     assert grades["q1"]["grade"] == "błędna"  # istniejąca ocena nie jest nadpisywana
     assert "q2" not in grades  # błąd generacji – brak odpowiedzi, sędzia jej nie ocenia
-    assert "Question: q3?" in client.models.calls[0]["contents"] # Ocenianym pytaniem jest q3
+    assert "Question: q3?" in client.models.calls[0]["contents"]  # Ocenianym pytaniem jest q3
     assert grades["q3"]["grade"] == "poprawna"  # poprawna ocena dla q3
+
+
+def test_client_uses_vertex_only_when_project_is_set() -> None:
+    assert not judge.judge_client(SETTINGS).vertexai  # Gemini API (AI Studio)
+    vertex = replace(SETTINGS, judge_vertex_project="test-project")
+    assert judge.judge_client(vertex).vertexai
 
 
 def test_missing_api_key_is_a_readable_error() -> None:

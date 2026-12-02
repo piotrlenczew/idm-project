@@ -182,7 +182,7 @@ def save_results(results: dict[str, Any], settings: Settings, out_dir: Path, lab
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = time.strftime("%Y%m%d-%H%M%S")
     path = out_dir / f"{stamp}_{label}.json"
-    keys = ("llm_api_key", "embed_api_key", "judge_api_key")
+    keys = ("llm_api_key", "embed_api_key", "judge_api_key", "judge_vertex_project")
     config = asdict(settings) | dict.fromkeys(keys, "***")
     path.write_text(
         json.dumps({"config": config, **results}, ensure_ascii=False, indent=2), encoding="utf-8"

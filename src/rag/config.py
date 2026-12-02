@@ -67,6 +67,10 @@ class Settings:
     judge_thinking_level: str
     # Ustala losowanie, ale nie gwarantuje identycznych wyników (różnice numeryczne na serwerze).
     judge_seed: int
+    # Pusty = Gemini API (AI Studio); ID projektu Google Cloud = Vertex AI (rozliczenie przez
+    # konto rozliczeniowe projektu, np. środki z przedmiotu). Klucz to wtedy klucz API z Cloud.
+    judge_vertex_project: str
+    judge_vertex_location: str
 
     def validate(self) -> None:
         """Sprawdza wartości, które łatwo wpisać błędnie, i rzuca czytelny błąd."""
@@ -127,6 +131,8 @@ def load_settings(env_file: str | None = ".env") -> Settings:
         judge_model=_env("JUDGE_MODEL", "gemini-3.5-flash-lite"),
         judge_thinking_level=_env("JUDGE_THINKING_LEVEL", "minimal"),
         judge_seed=int(_env("JUDGE_SEED", "0")),
+        judge_vertex_project=_env("JUDGE_VERTEX_PROJECT", ""),
+        judge_vertex_location=_env("JUDGE_VERTEX_LOCATION", "global"),
     )
     settings.validate()
     return settings
