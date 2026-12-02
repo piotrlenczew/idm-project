@@ -280,6 +280,59 @@ Wnioski (kierunki dla E2):
 - **błędy rozumowania** przy dobrym kontekście są rzadkie (np. odwrócenie kierunku „for → while”),
   a znaczniki `[n]` w tekście ma tylko 65% odpowiedzi.
 
+## Etap 2: poprawa jakości
+
+### Automatyczna ocena odpowiedzi (LLM-as-a-judge)
+
+Ręczna ocena 110 odpowiedzi przy każdym przebiegu E2 i E3 jest za droga, więc ocenę przejmuje
+sędzia – LLM z tymi samymi ocenami co ocena ręczna (`poprawna` / `błędna` / `poprawna_odmowa`).
+Przed dalszym użyciem sprawdziliśmy go na przebiegu bazowym, dla którego mamy oceny ludzkie. Jak
+działa i jak go uruchomić: [LLM-as-a-judge](#llm-as-a-judge).
+
+Wybory:
+- **model** `gemini-3.5-flash-lite` przez Vertex AI – najnowszy tani model, rozliczany
+  ze środków Google Cloud z przedmiotu (Gemini API z AI Studio wymagało dokupienia własnych
+  kredytów),
+- **natywne API** (`google-genai`), bo tylko tam `seed` jest udokumentowanym parametrem; od 3.5
+  Flash-Lite `temperature` jest ignorowana, a thinkingu nie da się wyłączyć, więc sędzia używa
+  najniższego poziomu (`minimal`) i stałego `seed`,
+- **wejście**: pytanie, odpowiedź wzorcowa i odpowiedź systemu (bez fragmentów kontekstu) –
+  pytanie wyznacza, czego wymagamy, a wzorzec, co jest prawdą; pytania spoza materiałów mają
+  osobny prompt, który sprawdza tylko, czy system odmówił,
+- **uzasadnienie** (pisane przez sędziego LLM) – jedno, dwa zdania przed decyzją, zapisywane w `note`.
+
+Kalibracja na E1 (pliki `*.judge-seed{0,1,2}.jsonl` w
+[`eval/first_version/`](eval/first_version/README.md)):
+
+| | pytań | zgodne z oceną ręczną |
+|---|---|---|
+| **wszystkie** | 110 | 108 (98%) |
+| easy | 80 | 79 |
+| multi | 20 | 19 |
+| out_of_scope | 10 | 10 |
+| Missing Semester | 50 | 49 |
+| MIT 6.0001 | 50 | 49 |
+
+- **Powtarzalność**: trzy przebiegi z `seed` 0, 1 i 2 dały identyczne oceny wszystkich 110
+  odpowiedzi, więc kolejne przebiegi oceniamy raz (`--seed 0`).
+- **Koszt**: dla jednego przebiegu ewaluacji ok. 48,6 tys. tokenów wejścia i 4,4 tys. tokenów wyjścia; API nie
+  zgłosiło tokenów thinkingu.
+
+Obie niezgodności to przypadki graniczne:
+- `missing-semester/shipping-code.md:multi-1` (człowiek `poprawna`, sędzia `błędna`) – odpowiedź
+  podaje wymaganą treść (dla bibliotek zakresy wersji, „to maximize compatibility with the wider
+  ecosystem”), ale poprzedza ją zastrzeżeniem, że kontekst nie mówi tego wprost; sędzia uznał to
+  za pominięcie części pytania,
+- `mit-6-0001/MIT6_0001F16_Lec12.pdf:easy-2` (człowiek `błędna`, sędzia `poprawna`) – odpowiedź
+  niejednoznaczna: „and” łączy dwa przypadki (lista już posortowana; sortowanie przed
+  wyszukiwaniem, które się nie opłaca), więc czytana dosłownie przeczy wzorcowi, a czytana jako
+  dwa przypadki – zgadza się z nim.
+
+Finalna decyzja dla E2 i E3:
+- ocena sędziego LLM jest na tyle zgodna z oceną człowieka, że ją zastąpi w dalszych eksperymentach,
+- ocena sędziego LLM nie zmienia się między kolejnymi przebiegami, więc każdy zestaw odpowiedzi
+  ocenimy jednym przebiegiem sędziego (bez głosowania większościowego).
+
 ## Starter
 
 Projekt jest forkiem startera RAG `idm-rag-starter` przygotowanego przez prowadzącego kurs.

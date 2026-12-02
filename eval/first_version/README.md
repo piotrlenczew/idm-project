@@ -21,6 +21,20 @@ w retrievalu, prompcie i chunkingu, ten sam indeks i `config`), ich wiersze zast
 średnie przeliczono, a wszystkie cztery odpowiedzi oceniono (`Lec2` i `Lec8` po raz pierwszy,
 `Lec12` i `Lec6` ponownie).
 
+## Ocena przez sędziego (kalibracja, E2)
+
+Te same 110 odpowiedzi ocenił później LLM-as-a-judge (`rag judge`), żeby sprawdzić jego zgodność
+z oceną ręczną: trzy przebiegi z `seed` 0, 1 i 2 (`*.judge-seed0.jsonl`, `*.judge-seed1.jsonl`,
+`*.judge-seed2.jsonl`), każdy jednym wywołaniem na odpowiedź. Odpowiedzi nie były generowane
+ponownie. Wyniki i wnioski: [README – Automatyczna ocena odpowiedzi](../../README.md#automatyczna-ocena-odpowiedzi-llm-as-a-judge).
+
+| co | wartość |
+|---|---|
+| commit kodu sędziego | `8ffb04f` |
+| model | `gemini-3.5-flash-lite` (`model_version` w każdej ocenie), Vertex AI, lokalizacja `global` |
+| thinking | `minimal` (API nie zgłosiło tokenów thinkingu) |
+| data | 2 grudnia 2026 |
+
 ## Środowisko
 
 | co | wartość |
