@@ -32,6 +32,7 @@ cli.py ──► ingest.py ──► normalize.py ──► chunking.py ──�
    │        └────────► structured.py ──► llm.py (OpenAI SDK, base_url z .env)
    ├─► agent.py ────► retrieve.py (narzędzie search_docs), llm.py
    ├─► eval.py ─────► retrieve.py, generate.py
+   ├─► judge.py ────► eval.py, grades.py (LLM-as-a-judge)
    └─► check.py ────► wszystko powyżej (smoke test)
 config.py – jedyne źródło ustawień (dataclass `Settings` z .env)
 ```
@@ -65,6 +66,11 @@ Kluczowe kontrakty:
   robi kod (`RagResult.cited_hits`). Nie każ modelowi przepisywać nazw plików.
 - **Structured output**: zawsze przez `structured.complete_structured()` (`auto`: native → prompt;
   `tool` tylko jawnie w `.env`). Nie wywołuj `response_format` bezpośrednio – nie działa na Ollamie z runnerem MLX.
+  Wyjątek: sędzia (`judge.py`), który używa `response_schema` natywnego API Gemini.
+- **LLM-as-a-judge** (`rag judge`): ocenia odpowiedzi z pliku wyników `rag eval --generate`,
+  jedno wywołanie na odpowiedź, wynik w `<wyniki>.judge-seed<N>.jsonl` (format pliku ocen
+  ręcznych + `model_version`, `seed`, tokeny). Sędzia kosztuje kredyty – nie uruchamiaj go sam,
+  podaj użytkownikowi komendę.
 
 ## Komendy
 
@@ -78,6 +84,7 @@ uv run python scripts/show_blocks.py [ścieżki] [--full]  # wynik parsowania, b
 uv run python scripts/build_golden.py                    # interaktywne pisanie złotego zestawu
 uv run python scripts/grade_answers.py <wyniki.json> [--summary]  # ręczna ocena odpowiedzi
 make eval [ARGS=--generate]            # uv run rag eval
+make judge ARGS="<wyniki.json> [--seed N]"   # uv run rag judge – ocena odpowiedzi przez Gemini
 make test                              # pytest, bez sieci – uruchamiaj po każdej zmianie
 make lint                              # ruff check + ruff format --check
 ```
@@ -115,7 +122,9 @@ zacommituj kod i `golden.jsonl`, żeby commit jednoznacznie opisywał wersję.
 - **Nie uruchamiaj Ollamy w Dockerze** – na Macu brak dostępu do Metal (GPU). `docker-compose.yml`
   jest tylko dla Qdranta.
 - **Nie dodawaj LangChaina, LlamaIndexa ani innych frameworków RAG/agentowych** – cały sens repo
-  to jawny, zrozumiały kod. LLM i embeddingi wyłącznie przez SDK `openai` z `base_url`.
+  to jawny, zrozumiały kod. LLM i embeddingi wyłącznie przez SDK `openai` z `base_url`. Jedyny
+  wyjątek to sędzia (`judge.py`): natywne `google-genai`, bo tylko tam `seed` jest
+  udokumentowanym parametrem (powtarzalność ocen).
 - **Nie instaluj niczego globalnie** (`pip install`, `brew install`, `npm -g`) bez pytania użytkownika.
 - **Nie commituj** `.env`, kluczy API, `data/raw/*` (poza `manifest.json`/`.gitkeep`), `eval/results/*`, `.qdrant/`.
 - Nie zmieniaj `EMBED_MODEL` w kodzie ani domyślnych wartości bez ponownego ingestu i aktualizacji README.

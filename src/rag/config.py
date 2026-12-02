@@ -16,6 +16,7 @@ from dotenv import load_dotenv
 
 STRUCTURED_OUTPUT_MODES = ("auto", "native", "tool", "prompt")
 CHUNKING_STRATEGIES = ("fixed", "recursive")
+JUDGE_THINKING_LEVELS = ("minimal", "low", "medium", "high")
 
 
 def _env(name: str, default: str) -> str:
@@ -59,6 +60,14 @@ class Settings:
     chunk_overlap: int
     structured_output: str
 
+    # --- LLM-as-a-judge (ocena odpowiedzi, `rag judge`; natywne API Gemini) ---
+    judge_api_key: str
+    judge_model: str
+    # Gemini 3+ nie pozwala wyłączyć thinkingu – "minimal" to najniższy poziom.
+    judge_thinking_level: str
+    # Ustala losowanie, ale nie gwarantuje identycznych wyników (różnice numeryczne na serwerze).
+    judge_seed: int
+
     def validate(self) -> None:
         """Sprawdza wartości, które łatwo wpisać błędnie, i rzuca czytelny błąd."""
         if self.structured_output not in STRUCTURED_OUTPUT_MODES:
@@ -67,6 +76,11 @@ class Settings:
             )
         if self.chunking not in CHUNKING_STRATEGIES:
             raise ValueError(f"CHUNKING={self.chunking!r}; dozwolone: {CHUNKING_STRATEGIES}")
+        if self.judge_thinking_level not in JUDGE_THINKING_LEVELS:
+            raise ValueError(
+                f"JUDGE_THINKING_LEVEL={self.judge_thinking_level!r}; "
+                f"dozwolone: {JUDGE_THINKING_LEVELS}"
+            )
         if self.chunk_overlap >= self.chunk_size:
             raise ValueError("CHUNK_OVERLAP musi być mniejszy niż CHUNK_SIZE")
 
@@ -109,6 +123,10 @@ def load_settings(env_file: str | None = ".env") -> Settings:
         chunk_size=int(_env("CHUNK_SIZE", "800")),
         chunk_overlap=int(_env("CHUNK_OVERLAP", "120")),
         structured_output=_env("STRUCTURED_OUTPUT", "auto"),
+        judge_api_key=_env("JUDGE_API_KEY", ""),
+        judge_model=_env("JUDGE_MODEL", "gemini-3.5-flash-lite"),
+        judge_thinking_level=_env("JUDGE_THINKING_LEVEL", "minimal"),
+        judge_seed=int(_env("JUDGE_SEED", "0")),
     )
     settings.validate()
     return settings

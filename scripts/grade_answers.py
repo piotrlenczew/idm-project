@@ -19,20 +19,13 @@ Użycie:
 
 import argparse
 import json
-from collections import Counter
 from pathlib import Path
 from typing import Any
 
 from rag.ingest import discover_files, load_file, normalize_blocks, source_ids_for
+from rag.grades import grade_summary, read_jsonl, write_grades
 
 GRADES = {"p": "poprawna", "b": "błędna", "o": "poprawna_odmowa"}
-
-
-def read_jsonl(path: Path) -> list[dict[str, Any]]:
-    """Wiersze pliku JSONL (puste linie pomijane; brak pliku = pusta lista)."""
-    if not path.exists():
-        return []
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
 
 
 def block_texts(data_dir: Path) -> dict[str, str]:
@@ -84,13 +77,8 @@ def show(row: dict[str, Any], gold: dict[str, Any], top_k: int, texts: dict[str,
 
 def summary(grades: dict[str, dict[str, Any]], rows: list[dict[str, Any]]) -> None:
     """Zestawienie ocen: wszystkie pytania i osobno każdy tag."""
-    tags = sorted({tag for row in rows for tag in row["tags"]})
-    groups = [("wszystkie", rows), *((t, [r for r in rows if t in r["tags"]]) for t in tags)]
-    for name, group in groups:
-        counts = Counter(grades[r["id"]]["grade"] for r in group if r["id"] in grades)
-        graded = sum(counts.values())
-        parts = [f"{g} {counts[g]} ({counts[g] / graded:.0%})" for g in GRADES.values() if graded]
-        print(f"{name}: ocenione {graded}/{len(group)}" + "".join(f" · {p}" for p in parts))
+    for line in grade_summary(grades, rows):
+        print(line)
 
 
 def main() -> None:
@@ -130,11 +118,7 @@ def main() -> None:
             continue
         note = input("Uwaga (opcjonalnie, Enter = brak): ").strip()
         grades[row["id"]] = {"id": row["id"], "grade": GRADES[choice], "note": note}
-        # zapis od razu i w kolejności pytań z wyników (a nie oceniania), żeby plik był czytelny
-        ordered = [grades[r["id"]] for r in rows if r["id"] in grades]
-        out.write_text(
-            "".join(json.dumps(g, ensure_ascii=False) + "\n" for g in ordered), encoding="utf-8"
-        )
+        write_grades(out, grades, rows)  # zapis od razu – przerwanie nic nie traci
     print()
     summary(grades, rows)
 

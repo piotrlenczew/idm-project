@@ -149,6 +149,34 @@ def cmd_eval(args: argparse.Namespace) -> None:
     console.print(f"[dim]Zapisano: {path}[/]")
 
 
+def cmd_judge(args: argparse.Namespace) -> None:
+    from rag.grades import grade_summary
+    from rag.judge import judge_results
+
+    settings = get_settings()
+    seed = settings.judge_seed if args.seed is None else args.seed
+    console.print(f"Sędzia: {settings.judge_model} · thinking {settings.judge_thinking_level}")
+    out, grades, rows = judge_results(
+        Path(args.results),
+        Path(args.golden),
+        settings,
+        seed,
+        report=lambda m: console.print(escape(m)),
+    )
+    console.print()
+    for line in grade_summary(grades, rows):
+        console.print(line)
+    tokens = {
+        key: sum(g["tokens"][key] for g in grades.values())
+        for key in ("input", "output", "thinking")
+    }
+    console.print(
+        f"[dim]Tokeny (cały plik): wejście {tokens['input']} · wyjście {tokens['output']} · "
+        f"thinking {tokens['thinking']} (koszt: cennik Gemini, thinking liczony jak wyjście)[/]"
+    )
+    console.print(f"[dim]Zapisano: {out}[/]")
+
+
 def cmd_check(_: argparse.Namespace) -> None:
     from rag.check import run_checks
 
@@ -193,6 +221,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--generate", action="store_true", help="oceniaj też odpowiedzi (wolniej)")
     p.add_argument("--collection")
     p.set_defaults(func=cmd_eval)
+
+    p = sub.add_parser("judge", help="ocena odpowiedzi przez LLM-as-a-judge (Gemini)")
+    p.add_argument("results", help="plik wyników `rag eval --generate` (.json)")
+    p.add_argument("--seed", type=int, help="seed sędziego (domyślnie JUDGE_SEED z .env)")
+    p.add_argument("--golden", default="eval/golden.jsonl", help="złoty zbiór (JSONL)")
+    p.set_defaults(func=cmd_judge)
 
     p = sub.add_parser("check", help="smoke test środowiska")
     p.set_defaults(func=cmd_check)

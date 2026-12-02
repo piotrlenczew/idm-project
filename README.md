@@ -132,6 +132,42 @@ uv run python scripts/grade_answers.py eval/first_version/<wyniki>.json
 Oceny trafiają od razu do pliku obok wyników (`<wyniki>.grades.jsonl`, linia
 `{"id", "grade", "note"}`), a kolejne uruchomienie pokazuje tylko pytania jeszcze nieocenione. `--summary` zlicza oceny łącznie i dla każdego tagu.
 
+### LLM-as-a-judge
+
+W kolejnych etapach odpowiedzi ocenia automatycznie sędzia – Gemini przez natywne API
+(`google-genai`), z tymi samymi ocenami co ocena ręczna:
+
+```bash
+make judge ARGS="eval/first_version/<wyniki>.json --seed 0"   # uv run rag judge <wyniki>.json --seed 0
+```
+
+- Pytania z materiałów: sędzia dostaje pytanie, odpowiedź wzorcową i odpowiedź modelu. Pytanie
+  wyznacza, czego wymagamy, a wzorzec – co jest prawdą. `poprawna`: każda część pytania ma
+  odpowiedź zgodną co do sensu ze wzorcem (mniej szczegółów albo dodatkowe poprawne informacje są
+  akceptowalne). `błędna`: sprzeczność ze wzorcem w czymś, o co pytano, pominięta część pytania,
+  odmowa albo odpowiedź urwana.
+- Pytania spoza materiałów: sędzia sprawdza tylko, czy model odmówił (`poprawna_odmowa` /
+  `błędna`) – także wtedy, gdy mimo odmowy coś zacytował (`refusal_ok` liczy to jako odpowiedź).
+- Sędzia najpierw pisze krótkie uzasadnienie, potem decyzję; uzasadnienie trafia do `note`.
+
+Oceny trafiają do `<wyniki>.judge-seed<N>.jsonl` (format pliku ocen ręcznych plus
+`model_version`, `seed` i tokeny), a kolejne uruchomienie z tym samym `seed` ocenia tylko brakujące
+pytania. Na koniec komenda zlicza oceny łącznie i dla każdego tagu oraz zużyte tokeny.
+
+Powtarzalność: od Gemini 3.5 Flash-Lite `temperature` jest ignorowana, a thinkingu nie da się
+wyłączyć, więc sędzia używa najniższego poziomu thinkingu i stałego `seed`. `seed` ustala
+losowanie, ale nie gwarantuje identycznego wyniku (różnice numeryczne po stronie serwera) – dlatego
+przy każdej ocenie zapisujemy `seed` i wersję modelu, a pliki ocen są źródłem prawdy.
+
+Ustawienia w `.env`:
+
+| zmienna | domyślnie | opis |s
+|---|---|---|
+| `JUDGE_API_KEY` | – | klucz z [AI Studio](https://aistudio.google.com/apikey) na projekcie z płatnym kontem (kredyty); płatny tier nie używa danych do trenowania |
+| `JUDGE_MODEL` | `gemini-3.5-flash-lite` | model sędziego |
+| `JUDGE_THINKING_LEVEL` | `minimal` | `minimal` / `low` / `medium` / `high` |
+| `JUDGE_SEED` | `0` | seed sędziego (nadpisuje go `--seed`) |
+
 ## Etap 1: system bazowy
 
 ### Temat i dane

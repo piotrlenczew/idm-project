@@ -1,7 +1,7 @@
 # Cienkie wrappery na `uv run rag ...` – na Windowsie bez make wpisz komendę z prawej strony.
 # Dodatkowe argumenty: make ingest ARGS="--chunking fixed --recreate"
 
-.PHONY: help setup pull up down check ingest ask agent eval test lint reset-cache
+.PHONY: help setup pull up down check ingest ask agent eval judge test lint reset-cache
 
 DATA ?=
 Q ?=
@@ -39,6 +39,9 @@ agent: ## agent z tool callingiem (interaktywnie albo Q="...")
 
 eval: ## recall@k i MRR na złotym zbiorze (ARGS=--generate ocenia też odpowiedzi)
 	uv run rag eval $(ARGS)
+
+judge: ## ocena odpowiedzi przez Gemini: make judge ARGS="<wyniki.json> --seed 1"
+	uv run rag judge $(ARGS)
 
 reset-cache: ## wykryj tryb structured output od nowa (np. po aktualizacji Ollamy)
 	uv run rag reset-cache
