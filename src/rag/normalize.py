@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from collections import Counter
+from collections import Counter, defaultdict
 
 LIGATURES = {"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl"}
 
@@ -138,3 +138,109 @@ def join_split_words(text: str, vocab: Counter[str]) -> str:
     for _ in range(2):
         text = _SPLIT_PAIR.sub(repl, text)
     return text
+
+
+# --------------------------------------------------------------------------- zepsute ligatury
+#
+# Część PDF-ów (np. slajdy z PowerPointa zapisane przez Quartz na macOS) ma błędną tabelę
+# ToUnicode: glif ligatury „ti” albo „ft” jest opisany jako zwykły znak – „A”, „S”, „;”, „_”…
+# („operaAons”, „exponen;al”, „a_er”). Każda biblioteka czytająca ToUnicode dostaje ten sam błąd,
+# więc naprawiamy tekst. Znak zastępczy zależy od fontu, dlatego mapowanie „znak → ligatura”
+# uczymy osobno dla każdego pliku, na słowniku z całego korpusu.
+
+LIGATURE_CANDIDATES = ("ti", "ft", "tt", "fi", "fl", "ff", "ffi", "ffl")
+# Minimalna liczba różnych dowodów (słów naprawionych do słowa ze słownika), żeby przyjąć mapowanie.
+_MIN_LIGATURE_HITS = 3
+# Znaki, które poza ligaturami są też zwykłym tekstem lub kodem (`merge_sort`, `break!`) –
+# zamieniamy je tylko wtedy, gdy wynik jest w słowniku.
+_UNSAFE_LIGATURE_CHARS = {"_", "!"}
+# Kandydat do uczenia: słowo z małych liter z jednym nietypowym znakiem (także na brzegu).
+_LIGATURE_CANDIDATE = re.compile(r"(?<![\w;!])([a-z]*)([^a-z\s\d])([a-z]*)(?![\w;!])")
+
+
+def learn_ligature_map(text: str, vocab: Counter[str]) -> dict[str, str]:
+    """Uczy, które znaki w tym dokumencie zastępują ligatury (np. `{"A": "ti", "_": "ft"}`).
+
+    Dla każdego nietypowego znaku w słowie z małych liter sprawdza, która ligatura zamienia słowo
+    w słowo ze słownika korpusu (`operaAons` → `operations`). Mapowanie przyjmujemy, gdy ta sama
+    ligatura wygrywa w co najmniej `_MIN_LIGATURE_HITS` wystąpieniach.
+
+    Args:
+        text: tekst całego dokumentu po `basic_clean`.
+        vocab: licznik słów (lowercase) z całego korpusu (`word_counts`).
+    """
+    hits: defaultdict[str, Counter[str]] = defaultdict(Counter)
+    for match in _LIGATURE_CANDIDATE.finditer(text):
+        before, char, after = match.groups()
+        if len(before) + len(after) < 2:
+            continue
+        for ligature in LIGATURE_CANDIDATES:
+            if vocab.get(before + ligature + after, 0) > 0:
+                hits[char][ligature] += 1
+    mapping = {}
+    for char, counts in hits.items():
+        ligature, count = counts.most_common(1)[0]
+        if count >= _MIN_LIGATURE_HITS:
+            mapping[char] = ligature
+    return mapping
+
+
+def _fix_ligature_token(token: str, mapping: dict[str, str], vocab: Counter[str]) -> str:
+    """Naprawia jedno słowo albo zwraca je bez zmian (szczegóły w `fix_ligatures`)."""
+    # Pozycje znaków z mapowania (mała litera nigdy nie jest znakiem zastępczym).
+    positions = {i for i, c in enumerate(token) if c in mapping and not c.islower()}
+    # Co najmniej dwie zwykłe litery – samo „A” (przedimek) zostaje.
+    if not positions or len(token) - len(positions) < 2:
+        return token
+    # Pozostałe znaki muszą być małymi literami (pierwszy może być wielką) – inaczej to raczej
+    # camelCase, skrót albo kod.
+    for i, c in enumerate(token):
+        if i not in positions and not (c.islower() or (i == 0 and c.isupper())):
+            return token
+    fixed = "".join(mapping[c] if i in positions else c for i, c in enumerate(token))
+    if vocab.get(fixed.lower(), 0) > 0:
+        return fixed
+    # Reguła bez słownika: znak bezpieczny, otoczony z obu stron małymi literami
+    # (`memoizaAon`, `sequen;al`) – słowo, którego nie ma nigdzie indziej w korpusie.
+    for i in positions:
+        inside = 0 < i < len(token) - 1 and token[i - 1].islower() and token[i + 1].islower()
+        if not inside or token[i] in _UNSAFE_LIGATURE_CHARS:
+            return token
+    return fixed
+
+
+def _ligature_token_pattern(mapping: dict[str, str]) -> re.Pattern[str]:
+    """Słowo: litery i znaki zastępcze z mapowania (np. `_` w `a_er`)."""
+    extra = "".join(re.escape(c) for c in mapping if not c.isalpha())
+    return re.compile(rf"[A-Za-z{extra}]+")
+
+
+def fix_ligatures(text: str, mapping: dict[str, str], vocab: Counter[str]) -> str:
+    """Zamienia znaki zastępcze na ligatury według `mapping` (z `learn_ligature_map`).
+
+    Słowo zmieniamy, gdy:
+    - po zamianie jest w słowniku korpusu (`operaAons` → `operations`, `a_er` → `after`), albo
+    - każdy znak zastępczy stoi między małymi literami i nie jest `_` ani `!`
+      (`memoizaAon` → `memoization`, choć „memoization” nie występuje nigdzie indziej).
+    Nie zmieniamy słów z innymi wielkimi literami (camelCase), identyfikatorów (`merge_sort`)
+    ani interpunkcji (`break!`).
+    """
+    if not mapping:
+        return text
+    pattern = _ligature_token_pattern(mapping)
+    return pattern.sub(lambda m: _fix_ligature_token(m.group(0), mapping, vocab), text)
+
+
+def ligature_changes(
+    text: str, mapping: dict[str, str], vocab: Counter[str]
+) -> Counter[tuple[str, str]]:
+    """Lista zamian, które zrobiłaby `fix_ligatures` (do przeglądu w `scripts/show_blocks.py`)."""
+    changes: Counter[tuple[str, str]] = Counter()
+    if not mapping:
+        return changes
+    for match in _ligature_token_pattern(mapping).finditer(text):
+        token = match.group(0)
+        fixed = _fix_ligature_token(token, mapping, vocab)
+        if fixed != token:
+            changes[(token, fixed)] += 1
+    return changes

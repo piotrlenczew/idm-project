@@ -22,17 +22,21 @@ import json
 from pathlib import Path
 from typing import Any
 
-from rag.ingest import discover_files, load_file, normalize_blocks, source_ids_for
 from rag.grades import grade_summary, read_jsonl, write_grades
+from rag.ingest import load_corpus, source_ids_for
 
 GRADES = {"p": "poprawna", "b": "błędna", "o": "poprawna_odmowa"}
 
 
-def block_texts(data_dir: Path) -> dict[str, str]:
-    """Tekst bloków korpusu po `source_id` – ten sam, w którym liczone są `start`/`length`."""
+def block_texts(data_dir: Path, fix_pdf_ligatures: bool) -> dict[str, str]:
+    """Tekst bloków korpusu po `source_id` – ten sam, w którym liczone są `start`/`length`.
+
+    Normalizacja musi być taka jak w przebiegu (`fix_pdf_ligatures` z pola `config` wyników;
+    starsze przebiegi go nie mają, czyli bez naprawy ligatur).
+    """
     texts = {}
-    for path in discover_files([data_dir]):
-        for block in normalize_blocks(load_file(path)):
+    for _, blocks in load_corpus([data_dir], fix_pdf_ligatures):
+        for block in blocks:
             texts[source_ids_for(block.metadata)[0]] = block.text
     return texts
 
@@ -98,7 +102,8 @@ def main() -> None:
         return
 
     gold = {item["id"]: item for item in read_jsonl(args.golden)}
-    texts = block_texts(Path(data["config"]["data_dir"]))
+    config = data["config"]
+    texts = block_texts(Path(config["data_dir"]), config.get("fix_pdf_ligatures", False))
     todo = [r for r in rows if r["id"] not in grades]
     for number, row in enumerate(todo, start=1):
         print(f"\n===== [{number}/{len(todo)}] {row['id']}  ({', '.join(row['tags'])})")

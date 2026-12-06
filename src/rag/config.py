@@ -49,6 +49,8 @@ class Settings:
 
     # --- Dane ---
     data_dir: str
+    # Naprawa zepsutych ligatur w PDF-ach („operaAons” → „operations”, `normalize.fix_ligatures`).
+    fix_pdf_ligatures: bool
 
     # --- Vector store ---
     qdrant_url: str
@@ -131,6 +133,7 @@ def load_settings(env_file: str | None = ".env") -> Settings:
             "Given a question, retrieve passages from the documents that answer it",
         ),
         data_dir=_env("DATA_DIR", "data/raw"),
+        fix_pdf_ligatures=_env("FIX_PDF_LIGATURES", "false").lower() in ("1", "true", "yes"),
         qdrant_url=_env("QDRANT_URL", "http://localhost:6333"),
         collection=_env("COLLECTION", "docs"),
         top_k=int(_env("TOP_K", "5")),

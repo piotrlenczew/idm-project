@@ -354,13 +354,14 @@ Wiersze z poprawkami są kumulatywne: każda kolejna jest mierzona razem z poprz
 `retrieval [s]` to średni czas retrievalu jednego pytania (`retrieve_s`, mierzony od
 wprowadzenia BM25); różnice poniżej sekundy to głównie szum embeddingu zapytania w Ollamie.
 
-Ustawienia retrievalu dodane w E2 (w `.env`; domyślne wartości odtwarzają E1):
+Ustawienia dodane w E2 (w `.env`; domyślne wartości odtwarzają E1):
 
 | zmienna | domyślnie | opis |
 |---|---|---|
 | `RETRIEVAL` | `dense` | `dense` – embeddingi; `bm25` – wyszukiwanie leksykalne (`rag/bm25.py`); `hybrid` – obie listy połączone fuzją RRF (k = 60) |
 | `RETRIEVAL_CANDIDATES` | `20` | ilu kandydatów pobiera każda metoda przed fuzją (`hybrid`) i rerankingiem |
 | `RERANK_MODEL` | – | cross-encoder z FastEmbed (CPU, ONNX), np. `BAAI/bge-reranker-v2-m3-int8`; puste = bez rerankingu. Pierwsze użycie pobiera model do `.cache/fastembed/` |
+| `FIX_PDF_LIGATURES` | `false` | naprawa zepsutych ligatur w PDF-ach (`operaAons` → `operations`); zmienia tekst bloków, więc po przełączeniu `make ingest ARGS=--recreate`. Podgląd zamian: `uv run python scripts/show_blocks.py --ligatures` |
 
 Kolekcja musi mieć wektor sparse `bm25` – kolekcję sprzed tej zmiany trzeba zbudować od nowa
 (`make ingest ARGS=--recreate`).

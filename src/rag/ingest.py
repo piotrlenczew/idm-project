@@ -20,7 +20,13 @@ from rag import bm25
 from rag.chunking import Block, Chunk, chunk_blocks, drop_duplicate_blocks
 from rag.config import Settings, get_settings
 from rag.embeddings import embed_documents
-from rag.normalize import basic_clean, join_split_words, word_counts
+from rag.normalize import (
+    basic_clean,
+    fix_ligatures,
+    join_split_words,
+    learn_ligature_map,
+    word_counts,
+)
 from rag.store import ensure_collection, get_client, upsert_chunks
 
 log = logging.getLogger(__name__)
@@ -118,9 +124,26 @@ def source_ids_for(metadata: dict[str, Any]) -> list[str]:
     return [source]
 
 
-def normalize_blocks(blocks: list[Block]) -> list[Block]:
-    """Normalizuje tekst bloków; słownik do sklejania słów liczymy z całego dokumentu."""
+def corpus_vocab(blocks: list[Block]) -> Counter[str]:
+    """Słownik (licznik słów, lowercase) z całego korpusu po `basic_clean` – do naprawy ligatur."""
+    return word_counts("\n".join(basic_clean(b.text) for b in blocks))
+
+
+def normalize_blocks(
+    blocks: list[Block], ligature_vocab: Counter[str] | None = None
+) -> list[Block]:
+    """Normalizuje tekst bloków jednego dokumentu.
+
+    Słownik do sklejania słów liczymy z całego dokumentu. Z `ligature_vocab` (słownik korpusu,
+    `corpus_vocab`) w PDF-ach naprawiamy też zepsute ligatury – przed sklejaniem słów, żeby
+    słownik dokumentu był już naprawiony.
+    """
     cleaned = [basic_clean(b.text) for b in blocks]
+    if ligature_vocab is not None and blocks and "page" in blocks[0].metadata:
+        mapping = learn_ligature_map("\n".join(cleaned), ligature_vocab)
+        if mapping:
+            log.info("%s: ligatury %s", blocks[0].metadata["source"], mapping)
+        cleaned = [fix_ligatures(text, mapping, ligature_vocab) for text in cleaned]
     vocab: Counter[str] = word_counts("\n".join(cleaned))
     return [
         Block(join_split_words(text, vocab), b.metadata)
@@ -129,13 +152,23 @@ def normalize_blocks(blocks: list[Block]) -> list[Block]:
     ]
 
 
+def load_corpus(paths: list[Path], fix_pdf_ligatures: bool) -> list[tuple[Path, list[Block]]]:
+    """Wczytuje i normalizuje pliki; zwraca pary (plik, bloki po normalizacji).
+
+    Naprawa ligatur potrzebuje słownika z CAŁEGO korpusu (słowo zepsute w jednym PDF-ie bywa
+    poprawne w innym pliku), dlatego najpierw wczytujemy wszystkie pliki, a potem normalizujemy.
+    """
+    files = [(path, load_file(path)) for path in discover_files(paths)]
+    vocab = corpus_vocab([b for _, blocks in files for b in blocks]) if fix_pdf_ligatures else None
+    return [(path, normalize_blocks(blocks, vocab)) for path, blocks in files]
+
+
 def build_chunks(paths: list[Path], settings: Settings, strategy: str | None = None) -> list[Chunk]:
     """Wczytuje pliki i zwraca chunki gotowe do embeddingu (bez wywołań sieciowych)."""
     strategy = strategy or settings.chunking
     chunks: list[Chunk] = []
     seen: set[str] = set()
-    for path in discover_files(paths):
-        all_blocks = normalize_blocks(load_file(path))
+    for path, all_blocks in load_corpus(paths, settings.fix_pdf_ligatures):
         blocks = drop_duplicate_blocks(all_blocks, seen)
         if len(blocks) < len(all_blocks):
             log.info(

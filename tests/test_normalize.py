@@ -1,4 +1,13 @@
-from rag.normalize import basic_clean, join_split_words, word_counts
+from collections import Counter
+
+from rag.normalize import (
+    basic_clean,
+    fix_ligatures,
+    join_split_words,
+    learn_ligature_map,
+    ligature_changes,
+    word_counts,
+)
 
 
 def normalize(text: str) -> str:
@@ -60,3 +69,45 @@ def test_hyphenation_with_space_before_dash():
 def test_letter_spaced_line_keeps_leading_enumerator():
     line = "5. W  p r o g r a m i e  s t u d i ó w  w  j ę z y k u  p o l s k i m"
     assert basic_clean(line) == "5. W programie studiów w języku polskim"
+
+
+# --------------------------------------------------------------------------- zepsute ligatury
+
+LIGATURE_VOCAB = Counter(
+    {w: 1 for w in ("operations", "function", "notation", "after", "left", "time", "the", "sort")}
+)
+
+
+def test_learn_ligature_map_finds_replacement_chars():
+    text = "operaAons on a funcAon, notaAon over Ame; a_er le_ and a_er, merge_sort"
+    # „A” → ti: 4 dowody; „_” → ft: tylko 3 (a_er ×2, le_) – też wystarczy.
+    assert learn_ligature_map(text, LIGATURE_VOCAB) == {"A": "ti", "_": "ft"}
+
+
+def test_learn_ligature_map_needs_enough_evidence():
+    assert learn_ligature_map("operaAons and funcAon", LIGATURE_VOCAB) == {}
+
+
+def test_fix_ligatures_uses_vocabulary_and_inner_rule():
+    mapping = {"A": "ti", "_": "ft", "!": "ti"}
+    text = "FuncAon: operaAons a_er memoizaAon. A list, merge_sort, break! genSubsets myDict"
+    assert fix_ligatures(text, mapping, LIGATURE_VOCAB) == (
+        # ze słownika: Function, operations, after; reguła bez słownika: memoization
+        "Function: operations after memoization. "
+        # bez zmian: przedimek „A”, identyfikator, interpunkcja, camelCase
+        "A list, merge_sort, break! genSubsets myDict"
+    )
+
+
+def test_fix_ligatures_unsafe_chars_need_vocabulary():
+    # „_” i „!” zamieniamy tylko na słowo ze słownika (nie ma reguły bez słownika).
+    assert fix_ligatures("bisect_ x_str", {"_": "ft"}, LIGATURE_VOCAB) == "bisect_ x_str"
+
+
+def test_ligature_changes_lists_replacements():
+    changes = ligature_changes("Ame and Ame, operaAons", {"A": "ti"}, LIGATURE_VOCAB)
+    assert changes == Counter({("Ame", "time"): 2, ("operaAons", "operations"): 1})
+
+
+def test_fix_ligatures_without_mapping_is_noop():
+    assert fix_ligatures("operaAons", {}, LIGATURE_VOCAB) == "operaAons"
