@@ -1,0 +1,6222 @@
+{
+  "config": {
+    "llm_base_url": "http://localhost:11434/v1",
+    "llm_api_key": "***",
+    "llm_model": "qwen3.5:4b",
+    "llm_reasoning_effort": "none",
+    "llm_temperature": 0.0,
+    "embed_base_url": "http://localhost:11434/v1",
+    "embed_api_key": "***",
+    "embed_model": "qwen3-embedding:0.6b",
+    "embed_query_instruction": "Given a question, retrieve passages from the documents that answer it",
+    "data_dir": "data/raw",
+    "qdrant_url": "http://localhost:6333",
+    "collection": "docs",
+    "top_k": 4,
+    "retrieval": "bm25",
+    "retrieval_candidates": 20,
+    "rerank_model": "",
+    "chunking": "recursive",
+    "chunk_size": 600,
+    "chunk_overlap": 100,
+    "structured_output": "auto",
+    "judge_api_key": "***",
+    "judge_model": "gemini-3.5-flash-lite",
+    "judge_thinking_level": "minimal",
+    "judge_seed": 0,
+    "judge_vertex_project": "***",
+    "judge_vertex_location": "global"
+  },
+  "rows": [
+    {
+      "id": "missing-semester/agentic-coding.md:easy-1",
+      "question": "Why do most AI coding tools raise privacy concerns in their standard configuration?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.139,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Privacy"
+          ],
+          "score": 26.647127,
+          "start": 0,
+          "length": 383
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#AI etiquette"
+          ],
+          "score": 13.410444,
+          "start": 0,
+          "length": 325
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md"
+          ],
+          "score": 13.396426,
+          "start": 0,
+          "length": 560
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Privacy"
+          ],
+          "score": 13.056486,
+          "start": 385,
+          "length": 257
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Advanced agents"
+          ],
+          "score": 12.312934,
+          "start": 4406,
+          "length": 412
+        }
+      ],
+      "ctx_chars": 1525,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/agentic-coding.md:easy-2",
+      "question": "How do chat apps and agents handle multi-turn conversations with an LLM?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.016,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#How AI models and agents work"
+          ],
+          "score": 32.315536,
+          "start": 1000,
+          "length": 571
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Advanced agents"
+          ],
+          "score": 18.103828,
+          "start": 2823,
+          "length": 495
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md"
+          ],
+          "score": 15.547731,
+          "start": 2159,
+          "length": 594
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Services & Orchestration"
+          ],
+          "score": 14.504522,
+          "start": 3300,
+          "length": 318
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#How AI models and agents work"
+          ],
+          "score": 10.238144,
+          "start": 410,
+          "length": 588
+        }
+      ],
+      "ctx_chars": 1978,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/agentic-coding.md:easy-3",
+      "question": "What is context compaction in coding agents?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.012,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Advanced agents"
+          ],
+          "score": 20.747358,
+          "start": 2823,
+          "length": 495
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Advanced agents"
+          ],
+          "score": 16.121305,
+          "start": 2251,
+          "length": 586
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Advanced agents"
+          ],
+          "score": 15.954603,
+          "start": 1751,
+          "length": 498
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Advanced agents"
+          ],
+          "score": 14.678555,
+          "start": 6177,
+          "length": 419
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Advanced agents"
+          ],
+          "score": 14.52636,
+          "start": 4802,
+          "length": 601
+        }
+      ],
+      "ctx_chars": 1998,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/agentic-coding.md:easy-4",
+      "question": "What does the lecture recommend doing about the risk of AI tools making mistakes in code?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.023,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#What to watch out for"
+          ],
+          "score": 20.06028,
+          "start": 0,
+          "length": 617
+        },
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Learning regex"
+          ],
+          "score": 14.452074,
+          "start": 0,
+          "length": 488
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#AI etiquette"
+          ],
+          "score": 14.404594,
+          "start": 1688,
+          "length": 531
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#AI etiquette"
+          ],
+          "score": 14.036908,
+          "start": 821,
+          "length": 460
+        },
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md"
+          ],
+          "score": 13.850627,
+          "start": 1062,
+          "length": 594
+        }
+      ],
+      "ctx_chars": 2096,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/agentic-coding.md:multi-1",
+      "question": "What are coding agents, and which of their capabilities does the lecture suggest practicing on an unfamiliar codebase?",
+      "tags": [
+        "multi",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.012,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Exercises"
+          ],
+          "score": 16.117846,
+          "start": 463,
+          "length": 432
+        },
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#Coding agents"
+          ],
+          "score": 15.768654,
+          "start": 0,
+          "length": 108
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Advanced agents"
+          ],
+          "score": 14.789233,
+          "start": 0,
+          "length": 573
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Advanced agents"
+          ],
+          "score": 14.583902,
+          "start": 6177,
+          "length": 419
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#AI for Debugging"
+          ],
+          "score": 14.43391,
+          "start": 1665,
+          "length": 531
+        }
+      ],
+      "ctx_chars": 1532,
+      "recall@1": 0.5,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/beyond-code.md:easy-1",
+      "question": "Besides coding at their own keyboard, what else takes up a sizeable chunk of an engineer's time according to the lecture?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.016,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#Collaboration"
+          ],
+          "score": 38.471786,
+          "start": 0,
+          "length": 308
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec2.pdf#p19"
+          ],
+          "score": 14.199228,
+          "start": 0,
+          "length": 274
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Class structure"
+          ],
+          "score": 13.214655,
+          "start": 540,
+          "length": 526
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#Reviewing"
+          ],
+          "score": 12.949222,
+          "start": 1346,
+          "length": 553
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#The shell language (bash)"
+          ],
+          "score": 12.86786,
+          "start": 0,
+          "length": 623
+        }
+      ],
+      "ctx_chars": 1661,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/beyond-code.md:easy-2",
+      "question": "Why should you disclose when AI meaningfully contributed to your work?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.024,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#AI etiquette"
+          ],
+          "score": 30.768288,
+          "start": 327,
+          "length": 565
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#AI etiquette"
+          ],
+          "score": 12.970464,
+          "start": 1283,
+          "length": 403
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md"
+          ],
+          "score": 11.039683,
+          "start": 803,
+          "length": 454
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#One-way communication"
+          ],
+          "score": 10.941282,
+          "start": 0,
+          "length": 490
+        },
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Exercises"
+          ],
+          "score": 10.627558,
+          "start": 0,
+          "length": 482
+        }
+      ],
+      "ctx_chars": 1912,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/beyond-code.md:easy-3",
+      "question": "What four questions should a good README answer, and in what order?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.013,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#One-way communication"
+          ],
+          "score": 21.162151,
+          "start": 2378,
+          "length": 502
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#One-way communication"
+          ],
+          "score": 13.637335,
+          "start": 3306,
+          "length": 409
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#Education"
+          ],
+          "score": 13.327299,
+          "start": 0,
+          "length": 577
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md"
+          ],
+          "score": 11.395857,
+          "start": 803,
+          "length": 454
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#Education"
+          ],
+          "score": 10.38285,
+          "start": 1116,
+          "length": 595
+        }
+      ],
+      "ctx_chars": 1942,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/beyond-code.md:easy-4",
+      "question": "Why does the lecture recommend stating your understanding first when asking a question?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.02,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#Education"
+          ],
+          "score": 13.297352,
+          "start": 579,
+          "length": 606
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#Contributing"
+          ],
+          "score": 12.596821,
+          "start": 3070,
+          "length": 364
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#Exercises"
+          ],
+          "score": 11.998654,
+          "start": 2074,
+          "length": 262
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#Contributing"
+          ],
+          "score": 11.547675,
+          "start": 4219,
+          "length": 325
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#One-way communication"
+          ],
+          "score": 10.269186,
+          "start": 0,
+          "length": 490
+        }
+      ],
+      "ctx_chars": 1557,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/beyond-code.md:multi-1",
+      "question": "The exercises ask you to practice creating a minimal reproducible example. Why are such examples valuable when reporting a bug?",
+      "tags": [
+        "multi",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.011,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#Exercises"
+          ],
+          "score": 28.0522,
+          "start": 1503,
+          "length": 569
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#Contributing"
+          ],
+          "score": 23.750172,
+          "start": 1568,
+          "length": 352
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Debuggers"
+          ],
+          "score": 16.209572,
+          "start": 0,
+          "length": 470
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#Education"
+          ],
+          "score": 15.731479,
+          "start": 579,
+          "length": 606
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p6"
+          ],
+          "score": 13.304554,
+          "start": 0,
+          "length": 388
+        }
+      ],
+      "ctx_chars": 1997,
+      "recall@1": 0.5,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/code-quality.md:easy-1",
+      "question": "Give an example of a set of strings that cannot be matched by a standard regular expression.",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.161,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Limitations"
+          ],
+          "score": 32.61839,
+          "start": 0,
+          "length": 504
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#What is available in the shell?"
+          ],
+          "score": 21.863636,
+          "start": 3502,
+          "length": 584
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Arguments"
+          ],
+          "score": 16.106213,
+          "start": 630,
+          "length": 319
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec3.pdf#p7"
+          ],
+          "score": 15.106083,
+          "start": 0,
+          "length": 187
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec6.pdf#p39"
+          ],
+          "score": 14.0269375,
+          "start": 0,
+          "length": 285
+        }
+      ],
+      "ctx_chars": 1594,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/code-quality.md:easy-2",
+      "question": "What is one major benefit of using a code auto-formatter?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.016,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Formatting"
+          ],
+          "score": 22.067043,
+          "start": 0,
+          "length": 518
+        },
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Formatting"
+          ],
+          "score": 12.537889,
+          "start": 936,
+          "length": 390
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Advanced agents"
+          ],
+          "score": 12.5331135,
+          "start": 5314,
+          "length": 452
+        },
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Continuous integration"
+          ],
+          "score": 11.8435,
+          "start": 807,
+          "length": 545
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Releases & Versioning"
+          ],
+          "score": 11.244499,
+          "start": 1347,
+          "length": 335
+        }
+      ],
+      "ctx_chars": 1905,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/code-quality.md:easy-3",
+      "question": "What approach to learning regular expressions does the lecture recommend?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.008,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Learning regex"
+          ],
+          "score": 14.094999,
+          "start": 0,
+          "length": 488
+        },
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Exercises"
+          ],
+          "score": 12.975758,
+          "start": 2636,
+          "length": 446
+        },
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md"
+          ],
+          "score": 12.221135,
+          "start": 587,
+          "length": 264
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#Contributing"
+          ],
+          "score": 11.134142,
+          "start": 4219,
+          "length": 325
+        },
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Exercises"
+          ],
+          "score": 10.968147,
+          "start": 1053,
+          "length": 558
+        }
+      ],
+      "ctx_chars": 1523,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/code-quality.md:easy-4",
+      "question": "What problem do command runners like just solve in a project?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.011,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Command runners"
+          ],
+          "score": 24.237106,
+          "start": 0,
+          "length": 509
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec6.pdf#p6"
+          ],
+          "score": 13.53931,
+          "start": 0,
+          "length": 484
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Exercises"
+          ],
+          "score": 13.206035,
+          "start": 949,
+          "length": 560
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec6.pdf#p19"
+          ],
+          "score": 13.004301,
+          "start": 0,
+          "length": 259
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec10.pdf#p4"
+          ],
+          "score": 12.77623,
+          "start": 0,
+          "length": 357
+        }
+      ],
+      "ctx_chars": 1812,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/code-quality.md:multi-1",
+      "question": "How can regular expressions be used when running tests, and what kinds of tests does the lecture distinguish by granularity?",
+      "tags": [
+        "multi",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.015,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md"
+          ],
+          "score": 21.088577,
+          "start": 587,
+          "length": 264
+        },
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Testing"
+          ],
+          "score": 16.543533,
+          "start": 246,
+          "length": 459
+        },
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Regular expressions"
+          ],
+          "score": 15.9712715,
+          "start": 0,
+          "length": 549
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p9"
+          ],
+          "score": 15.581476,
+          "start": 0,
+          "length": 307
+        },
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Exercises"
+          ],
+          "score": 14.7732525,
+          "start": 1053,
+          "length": 558
+        }
+      ],
+      "ctx_chars": 1579,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "missing-semester/command-line-environment.md:easy-1",
+      "question": "Why are terminal multiplexers like tmux especially convenient when working with remote machines?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.011,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Terminal Multiplexers"
+          ],
+          "score": 43.358162,
+          "start": 321,
+          "length": 493
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Terminal Multiplexers (2)"
+          ],
+          "score": 18.8985,
+          "start": 0,
+          "length": 267
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Remote Machines"
+          ],
+          "score": 15.477743,
+          "start": 0,
+          "length": 426
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md"
+          ],
+          "score": 14.136702,
+          "start": 803,
+          "length": 454
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Terminal Multiplexers"
+          ],
+          "score": 13.996038,
+          "start": 0,
+          "length": 319
+        }
+      ],
+      "ctx_chars": 1640,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/command-line-environment.md:easy-2",
+      "question": "What happens under the hood when you press Ctrl-C while a command is running in the terminal?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.028,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Signals"
+          ],
+          "score": 38.539146,
+          "start": 0,
+          "length": 487
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#What is the shell?"
+          ],
+          "score": 23.269276,
+          "start": 1071,
+          "length": 404
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Signals"
+          ],
+          "score": 23.19278,
+          "start": 1518,
+          "length": 311
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#VMs & Containers"
+          ],
+          "score": 20.218004,
+          "start": 1096,
+          "length": 508
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Signals"
+          ],
+          "score": 19.978575,
+          "start": 435,
+          "length": 543
+        }
+      ],
+      "ctx_chars": 1710,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/command-line-environment.md:easy-3",
+      "question": "When is it particularly useful to integrate an LLM into a shell pipeline?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.012,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#AI in the Shell"
+          ],
+          "score": 25.320465,
+          "start": 397,
+          "length": 221
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#The shell language (bash)"
+          ],
+          "score": 14.570168,
+          "start": 625,
+          "length": 354
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Debugging (2)"
+          ],
+          "score": 13.344221,
+          "start": 3053,
+          "length": 238
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#One-way communication"
+          ],
+          "score": 12.778902,
+          "start": 4672,
+          "length": 383
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#The shell language (bash)"
+          ],
+          "score": 12.624708,
+          "start": 3903,
+          "length": 411
+        }
+      ],
+      "ctx_chars": 1196,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/command-line-environment.md:easy-4",
+      "question": "In the SSH exercises, how can you access a web server running on port 8888 in your VM from your local machine?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.008,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Remote Machines (SSH)"
+          ],
+          "score": 41.843353,
+          "start": 492,
+          "length": 400
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Remote Machines (SSH)"
+          ],
+          "score": 24.789532,
+          "start": 894,
+          "length": 479
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Profiling (2)"
+          ],
+          "score": 23.463732,
+          "start": 1103,
+          "length": 317
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Remote Machines"
+          ],
+          "score": 19.523695,
+          "start": 2252,
+          "length": 557
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Remote Machines"
+          ],
+          "score": 18.398361,
+          "start": 2811,
+          "length": 594
+        }
+      ],
+      "ctx_chars": 1753,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/command-line-environment.md:easy-5",
+      "question": "What does the special `--` argument do in a command like `cmd --flag -- --notaflag`?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.019,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Arguments and Globs"
+          ],
+          "score": 30.814829,
+          "start": 0,
+          "length": 310
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Exercises"
+          ],
+          "score": 18.246445,
+          "start": 1454,
+          "length": 498
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Exercises"
+          ],
+          "score": 13.942854,
+          "start": 879,
+          "length": 573
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Navigating in the shell"
+          ],
+          "score": 13.700306,
+          "start": 3590,
+          "length": 477
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#The shell language (bash)"
+          ],
+          "score": 13.324612,
+          "start": 2228,
+          "length": 514
+        }
+      ],
+      "ctx_chars": 1858,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/command-line-environment.md:multi-1",
+      "question": "How does shell scripting differ from most programming languages, and how do the lecture's exercises suggest making your shell environment customized and reproducible across machines?",
+      "tags": [
+        "multi",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.009,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md"
+          ],
+          "score": 20.538357,
+          "start": 314,
+          "length": 397
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Arguments"
+          ],
+          "score": 17.189724,
+          "start": 1541,
+          "length": 455
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md"
+          ],
+          "score": 16.215998,
+          "start": 713,
+          "length": 377
+        },
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Continuous integration"
+          ],
+          "score": 15.5234375,
+          "start": 807,
+          "length": 545
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Dependencies & Environments"
+          ],
+          "score": 15.435734,
+          "start": 6557,
+          "length": 355
+        }
+      ],
+      "ctx_chars": 1774,
+      "recall@1": 0.5,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/command-line-environment.md:multi-2",
+      "question": "How does a command-line program report errors, both in its output streams and in its exit status, and how can the shell react to them?",
+      "tags": [
+        "multi",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.018,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Exercises"
+          ],
+          "score": 29.218151,
+          "start": 2522,
+          "length": 500
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Return Codes"
+          ],
+          "score": 25.649626,
+          "start": 0,
+          "length": 567
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Return codes"
+          ],
+          "score": 24.47968,
+          "start": 0,
+          "length": 486
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Streams"
+          ],
+          "score": 22.675854,
+          "start": 1575,
+          "length": 418
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md"
+          ],
+          "score": 20.989643,
+          "start": 713,
+          "length": 377
+        }
+      ],
+      "ctx_chars": 1971,
+      "recall@1": 0.0,
+      "recall@3": 0.5,
+      "recall@5": 1.0,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "missing-semester/course-shell.md:easy-1",
+      "question": "How is the Missing Semester class structured?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.016,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Who are we?"
+          ],
+          "score": 14.697762,
+          "start": 0,
+          "length": 318
+        },
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Continuous integration"
+          ],
+          "score": 13.197474,
+          "start": 1622,
+          "length": 383
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Class structure"
+          ],
+          "score": 12.603807,
+          "start": 1068,
+          "length": 475
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Use cases"
+          ],
+          "score": 12.591004,
+          "start": 1573,
+          "length": 583
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Motivation"
+          ],
+          "score": 12.282508,
+          "start": 514,
+          "length": 466
+        }
+      ],
+      "ctx_chars": 1759,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "missing-semester/course-shell.md:easy-2",
+      "question": "What problem is the Missing Semester class trying to address?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.024,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Motivation"
+          ],
+          "score": 17.270409,
+          "start": 514,
+          "length": 466
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Who are we?"
+          ],
+          "score": 14.697762,
+          "start": 0,
+          "length": 318
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Class structure"
+          ],
+          "score": 14.602675,
+          "start": 540,
+          "length": 526
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Class structure"
+          ],
+          "score": 13.381467,
+          "start": 1068,
+          "length": 475
+        },
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Continuous integration"
+          ],
+          "score": 13.197474,
+          "start": 1622,
+          "length": 383
+        }
+      ],
+      "ctx_chars": 1785,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/course-shell.md:easy-3",
+      "question": "Why does `cd` have to be built into the shell rather than be a standalone program?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.019,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Exercises"
+          ],
+          "score": 33.75775,
+          "start": 2522,
+          "length": 500
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Navigating in the shell"
+          ],
+          "score": 20.916164,
+          "start": 2191,
+          "length": 536
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Environment variables"
+          ],
+          "score": 14.188883,
+          "start": 2683,
+          "length": 574
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#The shell language (bash)"
+          ],
+          "score": 13.465771,
+          "start": 981,
+          "length": 358
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Exercises"
+          ],
+          "score": 13.123052,
+          "start": 702,
+          "length": 175
+        }
+      ],
+      "ctx_chars": 1968,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/course-shell.md:easy-4",
+      "question": "What will the lecture following the shell introduction cover?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.015,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md"
+          ],
+          "score": 11.47584,
+          "start": 0,
+          "length": 283
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md"
+          ],
+          "score": 10.159221,
+          "start": 713,
+          "length": 377
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Customizing the Shell"
+          ],
+          "score": 9.278332,
+          "start": 3614,
+          "length": 533
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Signals"
+          ],
+          "score": 9.011975,
+          "start": 435,
+          "length": 543
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Signals"
+          ],
+          "score": 8.638605,
+          "start": 0,
+          "length": 487
+        }
+      ],
+      "ctx_chars": 1736,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "missing-semester/course-shell.md:easy-5",
+      "question": "What is the difference between absolute and relative paths in the shell?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.015,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Navigating in the shell"
+          ],
+          "score": 22.97959,
+          "start": 3590,
+          "length": 477
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Navigating in the shell"
+          ],
+          "score": 17.017094,
+          "start": 2988,
+          "length": 600
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Exercises"
+          ],
+          "score": 12.597688,
+          "start": 1954,
+          "length": 566
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Basics"
+          ],
+          "score": 11.684631,
+          "start": 515,
+          "length": 311
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#References"
+          ],
+          "score": 11.132049,
+          "start": 940,
+          "length": 277
+        }
+      ],
+      "ctx_chars": 1954,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/course-shell.md:multi-1",
+      "question": "Why does the course focus on bash rather than other shells, and what does `set -euo pipefail` do in a bash script?",
+      "tags": [
+        "multi",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.011,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#The shell language (bash)"
+          ],
+          "score": 23.726109,
+          "start": 4833,
+          "length": 458
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#The shell language (bash)"
+          ],
+          "score": 22.324703,
+          "start": 3103,
+          "length": 524
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#What is the shell?"
+          ],
+          "score": 17.903934,
+          "start": 1477,
+          "length": 573
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Exercises"
+          ],
+          "score": 17.533644,
+          "start": 2522,
+          "length": 500
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Exercises"
+          ],
+          "score": 17.174799,
+          "start": 3618,
+          "length": 477
+        }
+      ],
+      "ctx_chars": 2055,
+      "recall@1": 0.5,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/debugging-profiling.md:easy-1",
+      "question": "How can you find out which process is using a given network port, e.g., 8080?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.022,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Resource Monitoring"
+          ],
+          "score": 35.354248,
+          "start": 1010,
+          "length": 409
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Profiling (2)"
+          ],
+          "score": 20.29353,
+          "start": 1103,
+          "length": 317
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Profiling (2)"
+          ],
+          "score": 16.965607,
+          "start": 532,
+          "length": 569
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#What is available in the shell?"
+          ],
+          "score": 16.208494,
+          "start": 519,
+          "length": 455
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Network Debugging"
+          ],
+          "score": 16.04228,
+          "start": 0,
+          "length": 358
+        }
+      ],
+      "ctx_chars": 1750,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/debugging-profiling.md:easy-2",
+      "question": "Why should you use profilers instead of optimizing code up front?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.011,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Profiling"
+          ],
+          "score": 16.009586,
+          "start": 0,
+          "length": 550
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#CPU Profilers"
+          ],
+          "score": 10.990656,
+          "start": 0,
+          "length": 406
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p32"
+          ],
+          "score": 10.658378,
+          "start": 0,
+          "length": 199
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Memory Profilers"
+          ],
+          "score": 10.157481,
+          "start": 0,
+          "length": 119
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec4.pdf#p2"
+          ],
+          "score": 10.013878,
+          "start": 0,
+          "length": 208
+        }
+      ],
+      "ctx_chars": 1274,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/debugging-profiling.md:easy-3",
+      "question": "What limitations should you keep in mind when using LLMs for debugging?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.009,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#AI for Debugging"
+          ],
+          "score": 24.819424,
+          "start": 1665,
+          "length": 531
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Navigating in the shell"
+          ],
+          "score": 17.077532,
+          "start": 3590,
+          "length": 477
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#AI etiquette"
+          ],
+          "score": 14.728432,
+          "start": 1283,
+          "length": 403
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Environment Variables"
+          ],
+          "score": 13.951767,
+          "start": 0,
+          "length": 551
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Printf Debugging and Logging"
+          ],
+          "score": 13.294697,
+          "start": 0,
+          "length": 406
+        }
+      ],
+      "ctx_chars": 1962,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/debugging-profiling.md:easy-4",
+      "question": "What does Valgrind's massif tool help you find?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.017,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Valgrind's Massif"
+          ],
+          "score": 26.608517,
+          "start": 0,
+          "length": 405
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Valgrind's Callgrind: the tracing profiler"
+          ],
+          "score": 14.6056,
+          "start": 0,
+          "length": 523
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Valgrind: When You Can't Recompile"
+          ],
+          "score": 13.176378,
+          "start": 0,
+          "length": 559
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#Exercises"
+          ],
+          "score": 11.703482,
+          "start": 1095,
+          "length": 406
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Customizing the Shell"
+          ],
+          "score": 10.929432,
+          "start": 6104,
+          "length": 561
+        }
+      ],
+      "ctx_chars": 1893,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/debugging-profiling.md:easy-5",
+      "question": "What kinds of memory errors does AddressSanitizer (ASan) detect?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.034,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Sanitizers"
+          ],
+          "score": 29.009693,
+          "start": 0,
+          "length": 467
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Debugging (2)"
+          ],
+          "score": 15.297058,
+          "start": 2516,
+          "length": 535
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p9"
+          ],
+          "score": 13.994588,
+          "start": 0,
+          "length": 307
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Valgrind: When You Can't Recompile"
+          ],
+          "score": 12.662777,
+          "start": 0,
+          "length": 559
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p6"
+          ],
+          "score": 8.93913,
+          "start": 0,
+          "length": 308
+        }
+      ],
+      "ctx_chars": 1868,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/debugging-profiling.md:multi-1",
+      "question": "How should you format debug print/log output so it is useful later, and what does the merge sort exercise suggest using instead of prints to find the bug?",
+      "tags": [
+        "multi",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.029,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Debugging (2)"
+          ],
+          "score": 22.557438,
+          "start": 0,
+          "length": 419
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Printf Debugging and Logging"
+          ],
+          "score": 21.789518,
+          "start": 981,
+          "length": 432
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Environment variables"
+          ],
+          "score": 21.268824,
+          "start": 776,
+          "length": 516
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Exercises"
+          ],
+          "score": 20.616182,
+          "start": 5421,
+          "length": 583
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Visualizing Performance Data"
+          ],
+          "score": 20.493364,
+          "start": 235,
+          "length": 569
+        }
+      ],
+      "ctx_chars": 1950,
+      "recall@1": 0.5,
+      "recall@3": 0.5,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/development-environment.md:easy-1",
+      "question": "How do you enter and leave Insert mode in Vim?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.01,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#Basics: inserting text"
+          ],
+          "score": 24.656092,
+          "start": 0,
+          "length": 364
+        },
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#Modal editing"
+          ],
+          "score": 20.874903,
+          "start": 342,
+          "length": 463
+        },
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#Modal editing"
+          ],
+          "score": 19.066914,
+          "start": 807,
+          "length": 318
+        },
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#Text editing and Vim"
+          ],
+          "score": 15.201037,
+          "start": 770,
+          "length": 571
+        },
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#Edits"
+          ],
+          "score": 14.143022,
+          "start": 297,
+          "length": 562
+        }
+      ],
+      "ctx_chars": 1716,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/development-environment.md:easy-2",
+      "question": "How does inline chat differ from AI autocomplete?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.013,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#Inline chat"
+          ],
+          "score": 24.195387,
+          "start": 0,
+          "length": 570
+        },
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#AI-powered development"
+          ],
+          "score": 19.164505,
+          "start": 0,
+          "length": 445
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Exercises"
+          ],
+          "score": 18.643143,
+          "start": 0,
+          "length": 462
+        },
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#Autocomplete"
+          ],
+          "score": 11.55268,
+          "start": 0,
+          "length": 552
+        },
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#Code intelligence and language servers"
+          ],
+          "score": 11.32309,
+          "start": 818,
+          "length": 506
+        }
+      ],
+      "ctx_chars": 2029,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/development-environment.md:easy-3",
+      "question": "How do you undo and redo changes in Vim?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.01,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#Edits"
+          ],
+          "score": 12.802499,
+          "start": 777,
+          "length": 260
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Undo"
+          ],
+          "score": 11.849628,
+          "start": 0,
+          "length": 135
+        },
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#Edits"
+          ],
+          "score": 10.291859,
+          "start": 0,
+          "length": 295
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Exercises"
+          ],
+          "score": 10.073511,
+          "start": 949,
+          "length": 560
+        },
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#Edits"
+          ],
+          "score": 9.226271,
+          "start": 297,
+          "length": 562
+        }
+      ],
+      "ctx_chars": 1250,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/development-environment.md:easy-4",
+      "question": "Which AI IDEs does the lecture recommend, and who can use GitHub Copilot for free?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.013,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#Recommended software"
+          ],
+          "score": 29.064964,
+          "start": 0,
+          "length": 418
+        },
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#AI-powered development"
+          ],
+          "score": 21.367973,
+          "start": 0,
+          "length": 445
+        },
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md"
+          ],
+          "score": 19.44499,
+          "start": 1062,
+          "length": 594
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Advanced agents"
+          ],
+          "score": 13.085993,
+          "start": 1196,
+          "length": 554
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Recommended software"
+          ],
+          "score": 12.781841,
+          "start": 0,
+          "length": 407
+        }
+      ],
+      "ctx_chars": 2011,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/development-environment.md:multi-1",
+      "question": "What is a key limitation of AI autocomplete, and how does the fizz buzz example use Vim to fix code that is not at the cursor, e.g., the missing call to `main`?",
+      "tags": [
+        "multi",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.014,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#Putting it all together"
+          ],
+          "score": 27.109837,
+          "start": 0,
+          "length": 400
+        },
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#Autocomplete"
+          ],
+          "score": 26.143179,
+          "start": 0,
+          "length": 552
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Advanced agents"
+          ],
+          "score": 23.358723,
+          "start": 3236,
+          "length": 668
+        },
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#Inline chat"
+          ],
+          "score": 21.515097,
+          "start": 0,
+          "length": 570
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Advanced agents"
+          ],
+          "score": 20.957405,
+          "start": 5314,
+          "length": 452
+        }
+      ],
+      "ctx_chars": 2190,
+      "recall@1": 0.5,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/shipping-code.md:easy-1",
+      "question": "What does the Python version specifier `~=2.1.0` mean?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.018,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Releases & Versioning"
+          ],
+          "score": 15.242071,
+          "start": 2743,
+          "length": 392
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Releases & Versioning"
+          ],
+          "score": 14.5333605,
+          "start": 1955,
+          "length": 511
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Releases & Versioning"
+          ],
+          "score": 14.225482,
+          "start": 2468,
+          "length": 273
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Benchmarking"
+          ],
+          "score": 13.562259,
+          "start": 0,
+          "length": 559
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Exercises"
+          ],
+          "score": 12.178932,
+          "start": 1454,
+          "length": 498
+        }
+      ],
+      "ctx_chars": 1735,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/shipping-code.md:easy-2",
+      "question": "What is \"dependency hell\", and how can virtual environments help with it?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.009,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#AI for Debugging"
+          ],
+          "score": 12.505857,
+          "start": 828,
+          "length": 317
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p7"
+          ],
+          "score": 12.377258,
+          "start": 0,
+          "length": 389
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md"
+          ],
+          "score": 12.285777,
+          "start": 881,
+          "length": 586
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#VMs & Containers"
+          ],
+          "score": 11.381191,
+          "start": 553,
+          "length": 541
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Releases & Versioning"
+          ],
+          "score": 11.2863655,
+          "start": 0,
+          "length": 425
+        }
+      ],
+      "ctx_chars": 1833,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "missing-semester/shipping-code.md:easy-3",
+      "question": "What does \"shipping code\" mean according to the lecture?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.01,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#Extensions and other IDE functionality"
+          ],
+          "score": 11.134245,
+          "start": 560,
+          "length": 386
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Exercises"
+          ],
+          "score": 11.115974,
+          "start": 1454,
+          "length": 498
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md"
+          ],
+          "score": 11.110838,
+          "start": 431,
+          "length": 449
+        },
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#Configuring language servers"
+          ],
+          "score": 10.541329,
+          "start": 0,
+          "length": 543
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md"
+          ],
+          "score": 10.264426,
+          "start": 396,
+          "length": 296
+        }
+      ],
+      "ctx_chars": 1876,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "missing-semester/shipping-code.md:easy-4",
+      "question": "What is the main difference between virtual machines and containers?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.016,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#VMs & Containers"
+          ],
+          "score": 15.903152,
+          "start": 553,
+          "length": 541
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md"
+          ],
+          "score": 14.585827,
+          "start": 881,
+          "length": 586
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Remote Machines (SSH)"
+          ],
+          "score": 12.870362,
+          "start": 0,
+          "length": 542
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Services & Orchestration"
+          ],
+          "score": 11.670715,
+          "start": 2835,
+          "length": 463
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Exercises"
+          ],
+          "score": 10.612663,
+          "start": 1954,
+          "length": 566
+        }
+      ],
+      "ctx_chars": 2132,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/shipping-code.md:easy-5",
+      "question": "What is a Python wheel and what does it contain?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.009,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Exercises"
+          ],
+          "score": 11.373849,
+          "start": 0,
+          "length": 586
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Artifacts & Packaging"
+          ],
+          "score": 11.319328,
+          "start": 2777,
+          "length": 296
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Publishing"
+          ],
+          "score": 11.002096,
+          "start": 2678,
+          "length": 583
+        },
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Regular expressions"
+          ],
+          "score": 10.900133,
+          "start": 1540,
+          "length": 349
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md"
+          ],
+          "score": 10.588817,
+          "start": 396,
+          "length": 296
+        }
+      ],
+      "ctx_chars": 1814,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "missing-semester/shipping-code.md:multi-1",
+      "question": "One exercise asks you to create and inspect a lockfile. What is a lock file, and why are exact pins appropriate for applications but not for libraries?",
+      "tags": [
+        "multi",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.02,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Exercises"
+          ],
+          "score": 24.965353,
+          "start": 0,
+          "length": 586
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Reproducibility"
+          ],
+          "score": 20.070042,
+          "start": 1888,
+          "length": 256
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Reproducibility"
+          ],
+          "score": 16.727629,
+          "start": 1349,
+          "length": 538
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Reproducibility"
+          ],
+          "score": 16.321245,
+          "start": 483,
+          "length": 596
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#One-way communication"
+          ],
+          "score": 16.131245,
+          "start": 0,
+          "length": 490
+        }
+      ],
+      "ctx_chars": 1976,
+      "recall@1": 0.5,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/version-control.md:easy-1",
+      "question": "What is the difference between `git fetch` and `git pull`?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.017,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Remotes"
+          ],
+          "score": 20.361618,
+          "start": 0,
+          "length": 454
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Miscellaneous"
+          ],
+          "score": 13.276575,
+          "start": 943,
+          "length": 483
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Exercises"
+          ],
+          "score": 10.612663,
+          "start": 1954,
+          "length": 566
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Use cases"
+          ],
+          "score": 10.353832,
+          "start": 3015,
+          "length": 600
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Reproducibility"
+          ],
+          "score": 10.285067,
+          "start": 1349,
+          "length": 538
+        }
+      ],
+      "ctx_chars": 2103,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/version-control.md:easy-2",
+      "question": "What types of objects does Git store, and how are they addressed?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.008,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Objects and content-addressing"
+          ],
+          "score": 26.112957,
+          "start": 0,
+          "length": 587
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Repositories"
+          ],
+          "score": 15.942192,
+          "start": 0,
+          "length": 326
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p7"
+          ],
+          "score": 13.820602,
+          "start": 0,
+          "length": 389
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#One-way communication"
+          ],
+          "score": 12.874782,
+          "start": 492,
+          "length": 491
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#One-way communication"
+          ],
+          "score": 11.878507,
+          "start": 2378,
+          "length": 502
+        }
+      ],
+      "ctx_chars": 1793,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/version-control.md:easy-3",
+      "question": "How do version control systems track changes to a folder?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.009,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/version-control.md"
+          ],
+          "score": 25.707134,
+          "start": 271,
+          "length": 530
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Customizing the Shell"
+          ],
+          "score": 17.390274,
+          "start": 5496,
+          "length": 168
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Advanced agents"
+          ],
+          "score": 14.703866,
+          "start": 980,
+          "length": 215
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Releases & Versioning"
+          ],
+          "score": 14.388212,
+          "start": 427,
+          "length": 564
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md"
+          ],
+          "score": 12.806143,
+          "start": 0,
+          "length": 269
+        }
+      ],
+      "ctx_chars": 1477,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/version-control.md:easy-4",
+      "question": "Which resource does the lecture highly recommend for learning to use Git proficiently, and which chapters should you read?",
+      "tags": [
+        "easy",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.014,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Resources"
+          ],
+          "score": 29.782648,
+          "start": 0,
+          "length": 599
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Exercises"
+          ],
+          "score": 16.255404,
+          "start": 475,
+          "length": 527
+        },
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Learning regex"
+          ],
+          "score": 14.801424,
+          "start": 0,
+          "length": 488
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Exercises"
+          ],
+          "score": 14.442514,
+          "start": 0,
+          "length": 564
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Git command-line interface"
+          ],
+          "score": 13.538843,
+          "start": 0,
+          "length": 262
+        }
+      ],
+      "ctx_chars": 2178,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "missing-semester/version-control.md:multi-1",
+      "question": "In the merge conflict exercise you create branches `salty` and `sweet`. What is a branch name like `master` in Git's data model, and how does it differ from a commit object?",
+      "tags": [
+        "multi",
+        "missing-semester"
+      ],
+      "retrieve_s": 0.017,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Exercises"
+          ],
+          "score": 59.050987,
+          "start": 2893,
+          "length": 563
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Exercises"
+          ],
+          "score": 40.857452,
+          "start": 2388,
+          "length": 587
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Branching and merging"
+          ],
+          "score": 31.384548,
+          "start": 0,
+          "length": 428
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Git's data model"
+          ],
+          "score": 28.95963,
+          "start": 0,
+          "length": 203
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Exercises"
+          ],
+          "score": 27.434383,
+          "start": 3383,
+          "length": 386
+        }
+      ],
+      "ctx_chars": 1781,
+      "recall@1": 0.5,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec1.pdf:easy-1",
+      "question": "What is the collaboration policy for problem sets in MIT 6.0001?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.026,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p3"
+          ],
+          "score": 12.187341,
+          "start": 0,
+          "length": 140
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec6.pdf#p6"
+          ],
+          "score": 11.415127,
+          "start": 0,
+          "length": 484
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p35"
+          ],
+          "score": 10.974687,
+          "start": 0,
+          "length": 214
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec3.pdf#p11"
+          ],
+          "score": 10.94038,
+          "start": 0,
+          "length": 169
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec6.pdf#p10"
+          ],
+          "score": 10.026134,
+          "start": 0,
+          "length": 253
+        }
+      ],
+      "ctx_chars": 1007,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec1.pdf:easy-2",
+      "question": "What can happen when a program has no semantic errors but means something different than the programmer intended?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.01,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p22"
+          ],
+          "score": 44.54502,
+          "start": 0,
+          "length": 386
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p21"
+          ],
+          "score": 31.33884,
+          "start": 0,
+          "length": 310
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Valgrind: When You Can't Recompile"
+          ],
+          "score": 17.241646,
+          "start": 0,
+          "length": 559
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p5"
+          ],
+          "score": 16.15085,
+          "start": 0,
+          "length": 258
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec4.pdf#p11"
+          ],
+          "score": 14.756674,
+          "start": 0,
+          "length": 321
+        }
+      ],
+      "ctx_chars": 1513,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec1.pdf:easy-3",
+      "question": "What is the difference between scalar and non-scalar objects?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.013,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p24"
+          ],
+          "score": 19.912298,
+          "start": 0,
+          "length": 360
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec2.pdf#p2"
+          ],
+          "score": 13.893852,
+          "start": 0,
+          "length": 124
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p9"
+          ],
+          "score": 13.612303,
+          "start": 0,
+          "length": 481
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p7"
+          ],
+          "score": 11.573498,
+          "start": 0,
+          "length": 389
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p25"
+          ],
+          "score": 11.340025,
+          "start": 0,
+          "length": 283
+        }
+      ],
+      "ctx_chars": 1354,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec1.pdf:multi-1",
+      "question": "Which topics does MIT 6.0001 Lecture 1 cover, and what is an example of a static semantic error in a programming language?",
+      "tags": [
+        "multi",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.014,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p20"
+          ],
+          "score": 34.996864,
+          "start": 0,
+          "length": 266
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p21"
+          ],
+          "score": 21.643677,
+          "start": 0,
+          "length": 310
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p22"
+          ],
+          "score": 19.513302,
+          "start": 0,
+          "length": 386
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md"
+          ],
+          "score": 17.835846,
+          "start": 396,
+          "length": 296
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p17"
+          ],
+          "score": 17.665493,
+          "start": 0,
+          "length": 271
+        }
+      ],
+      "ctx_chars": 1258,
+      "recall@1": 0.5,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec10.pdf:easy-1",
+      "question": "What complexity classes do loops and nested loops typically give rise to?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.01,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec10.pdf#p38"
+          ],
+          "score": 32.62274,
+          "start": 0,
+          "length": 248
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec10.pdf#p32"
+          ],
+          "score": 20.113037,
+          "start": 0,
+          "length": 124
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p33"
+          ],
+          "score": 14.895166,
+          "start": 0,
+          "length": 326
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec10.pdf#p22"
+          ],
+          "score": 14.000667,
+          "start": 0,
+          "length": 471
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p24"
+          ],
+          "score": 13.953627,
+          "start": 0,
+          "length": 239
+        }
+      ],
+      "ctx_chars": 1169,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec10.pdf:easy-2",
+      "question": "What happens to lower-order terms when adding complexities?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.015,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p38"
+          ],
+          "score": 11.304796,
+          "start": 0,
+          "length": 292
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Debuggers"
+          ],
+          "score": 10.433793,
+          "start": 0,
+          "length": 470
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Exercises"
+          ],
+          "score": 10.035438,
+          "start": 475,
+          "length": 527
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Exercises"
+          ],
+          "score": 10.021331,
+          "start": 949,
+          "length": 560
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p18"
+          ],
+          "score": 9.869259,
+          "start": 0,
+          "length": 397
+        }
+      ],
+      "ctx_chars": 1849,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec10.pdf:easy-3",
+      "question": "What complexity does finding out if a list is a subset of another list have?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.015,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#The shell language (bash)"
+          ],
+          "score": 12.483078,
+          "start": 1640,
+          "length": 586
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p10"
+          ],
+          "score": 11.373558,
+          "start": 0,
+          "length": 383
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec6.pdf#p49"
+          ],
+          "score": 10.564417,
+          "start": 0,
+          "length": 271
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p20"
+          ],
+          "score": 10.492747,
+          "start": 0,
+          "length": 142
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p3"
+          ],
+          "score": 10.468785,
+          "start": 0,
+          "length": 257
+        }
+      ],
+      "ctx_chars": 1382,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec10.pdf:easy-4",
+      "question": "What are the problems when trying to understand the efficiency of a program?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.009,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec10.pdf#p4"
+          ],
+          "score": 14.949099,
+          "start": 0,
+          "length": 357
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#System Call Tracing"
+          ],
+          "score": 14.833017,
+          "start": 0,
+          "length": 410
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec10.pdf#p3"
+          ],
+          "score": 14.209762,
+          "start": 0,
+          "length": 593
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#One-way communication"
+          ],
+          "score": 13.7404,
+          "start": 2882,
+          "length": 422
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p3"
+          ],
+          "score": 13.658256,
+          "start": 0,
+          "length": 394
+        }
+      ],
+      "ctx_chars": 1782,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec10.pdf:multi-1",
+      "question": "Provide me the complexities that are lower than the complexity of finding an intersection of two lists.",
+      "tags": [
+        "multi",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.028,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p27"
+          ],
+          "score": 13.443466,
+          "start": 0,
+          "length": 253
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec5.pdf#p17"
+          ],
+          "score": 12.910751,
+          "start": 0,
+          "length": 275
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p25"
+          ],
+          "score": 12.330399,
+          "start": 0,
+          "length": 329
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p20"
+          ],
+          "score": 12.287798,
+          "start": 0,
+          "length": 375
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#CPU Profilers"
+          ],
+          "score": 11.95186,
+          "start": 0,
+          "length": 406
+        }
+      ],
+      "ctx_chars": 1232,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec11.pdf:easy-1",
+      "question": "What game was given as example of exponential complexity?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.012,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p25"
+          ],
+          "score": 11.375357,
+          "start": 0,
+          "length": 329
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p9"
+          ],
+          "score": 10.389751,
+          "start": 0,
+          "length": 157
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p27"
+          ],
+          "score": 9.816178,
+          "start": 0,
+          "length": 486
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec6.pdf#p37"
+          ],
+          "score": 9.766847,
+          "start": 0,
+          "length": 183
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p31"
+          ],
+          "score": 9.623755,
+          "start": 0,
+          "length": 366
+        }
+      ],
+      "ctx_chars": 1155,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec11.pdf:easy-2",
+      "question": "Give me the complexity classes in order from lowest to highest.",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.015,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec10.pdf#p38"
+          ],
+          "score": 15.839993,
+          "start": 0,
+          "length": 248
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p5"
+          ],
+          "score": 14.131605,
+          "start": 0,
+          "length": 373
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p33"
+          ],
+          "score": 12.551042,
+          "start": 0,
+          "length": 326
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p3"
+          ],
+          "score": 11.792806,
+          "start": 0,
+          "length": 394
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p10"
+          ],
+          "score": 11.535369,
+          "start": 0,
+          "length": 383
+        }
+      ],
+      "ctx_chars": 1341,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec11.pdf:easy-3",
+      "question": "What is the third step of bisection algorithm?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.008,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p12"
+          ],
+          "score": 14.1008,
+          "start": 0,
+          "length": 194
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Exercises"
+          ],
+          "score": 11.561829,
+          "start": 5421,
+          "length": 583
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p15"
+          ],
+          "score": 11.120333,
+          "start": 0,
+          "length": 272
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p8"
+          ],
+          "score": 9.359937,
+          "start": 0,
+          "length": 305
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p11"
+          ],
+          "score": 9.100121,
+          "start": 0,
+          "length": 411
+        }
+      ],
+      "ctx_chars": 1354,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 1.0,
+      "mrr": 0.2
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec11.pdf:easy-4",
+      "question": "When can a loop be of constant complexity?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.011,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p19"
+          ],
+          "score": 13.62859,
+          "start": 0,
+          "length": 362
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec10.pdf#p31"
+          ],
+          "score": 13.534065,
+          "start": 0,
+          "length": 353
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec10.pdf#p34"
+          ],
+          "score": 13.017099,
+          "start": 0,
+          "length": 423
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec2.pdf#p23"
+          ],
+          "score": 11.306936,
+          "start": 0,
+          "length": 374
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p8"
+          ],
+          "score": 11.177574,
+          "start": 0,
+          "length": 278
+        }
+      ],
+      "ctx_chars": 1512,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 1.0,
+      "mrr": 0.2
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec11.pdf:multi-1",
+      "question": "The lecture says that quadratic complexity often arises from recursive function calls. Does recursive Fibonacci have that complexity?",
+      "tags": [
+        "multi",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.017,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p8"
+          ],
+          "score": 18.168037,
+          "start": 0,
+          "length": 278
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p33"
+          ],
+          "score": 17.605158,
+          "start": 0,
+          "length": 326
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p24"
+          ],
+          "score": 15.801074,
+          "start": 0,
+          "length": 239
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec6.pdf#p54"
+          ],
+          "score": 14.587774,
+          "start": 0,
+          "length": 197
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p36"
+          ],
+          "score": 13.697931,
+          "start": 0,
+          "length": 220
+        }
+      ],
+      "ctx_chars": 1040,
+      "recall@1": 0.0,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec12.pdf:easy-1",
+      "question": "How does monkey sort attempt to sort a collection of elements?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.019,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p12"
+          ],
+          "score": 15.809872,
+          "start": 0,
+          "length": 209
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p9"
+          ],
+          "score": 13.103502,
+          "start": 0,
+          "length": 425
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p31"
+          ],
+          "score": 10.915241,
+          "start": 0,
+          "length": 254
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p16"
+          ],
+          "score": 10.025946,
+          "start": 0,
+          "length": 369
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec5.pdf#p21"
+          ],
+          "score": 9.79137,
+          "start": 0,
+          "length": 158
+        }
+      ],
+      "ctx_chars": 1257,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec12.pdf:easy-2",
+      "question": "When is using binary search is a better approach than linear search?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.008,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p9"
+          ],
+          "score": 21.615252,
+          "start": 0,
+          "length": 425
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#Reviewing"
+          ],
+          "score": 11.700823,
+          "start": 862,
+          "length": 556
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p9"
+          ],
+          "score": 11.611723,
+          "start": 0,
+          "length": 157
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p5"
+          ],
+          "score": 11.552933,
+          "start": 0,
+          "length": 321
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec10.pdf#p29"
+          ],
+          "score": 11.551783,
+          "start": 0,
+          "length": 403
+        }
+      ],
+      "ctx_chars": 1459,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec12.pdf:easy-3",
+      "question": "What is the stop condition of bubble sort?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.012,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p14"
+          ],
+          "score": 14.983383,
+          "start": 0,
+          "length": 363
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p31"
+          ],
+          "score": 14.253749,
+          "start": 0,
+          "length": 254
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p23"
+          ],
+          "score": 12.281048,
+          "start": 0,
+          "length": 396
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec2.pdf#p16"
+          ],
+          "score": 10.923939,
+          "start": 0,
+          "length": 263
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p15"
+          ],
+          "score": 10.016575,
+          "start": 0,
+          "length": 391
+        }
+      ],
+      "ctx_chars": 1276,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec12.pdf:easy-4",
+      "question": "What are the three A's of computational thinking?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.01,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#What to watch out for"
+          ],
+          "score": 18.211123,
+          "start": 534,
+          "length": 126
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p36"
+          ],
+          "score": 17.281288,
+          "start": 0,
+          "length": 595
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p35"
+          ],
+          "score": 15.295177,
+          "start": 0,
+          "length": 436
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p37"
+          ],
+          "score": 12.385626,
+          "start": 0,
+          "length": 468
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p34"
+          ],
+          "score": 9.780962,
+          "start": 0,
+          "length": 277
+        }
+      ],
+      "ctx_chars": 1625,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec12.pdf:multi-1",
+      "question": "What approach to solving a problem is shared by both bisection search and merge sort?",
+      "tags": [
+        "multi",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.018,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p19"
+          ],
+          "score": 15.880335,
+          "start": 0,
+          "length": 336
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p5"
+          ],
+          "score": 14.986752,
+          "start": 0,
+          "length": 496
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p15"
+          ],
+          "score": 14.980505,
+          "start": 0,
+          "length": 272
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p21"
+          ],
+          "score": 14.823557,
+          "start": 0,
+          "length": 236
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p8"
+          ],
+          "score": 14.706892,
+          "start": 0,
+          "length": 305
+        }
+      ],
+      "ctx_chars": 1340,
+      "recall@1": 0.5,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec2.pdf:easy-1",
+      "question": "When does Python execute the expressions inside an if block?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.022,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec2.pdf#p11"
+          ],
+          "score": 12.76797,
+          "start": 0,
+          "length": 401
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec2.pdf#p16"
+          ],
+          "score": 12.739641,
+          "start": 0,
+          "length": 263
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#The shell language (bash)"
+          ],
+          "score": 11.836736,
+          "start": 1640,
+          "length": 586
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec2.pdf#p21"
+          ],
+          "score": 11.2719345,
+          "start": 0,
+          "length": 244
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#What is available in the shell?"
+          ],
+          "score": 11.25522,
+          "start": 0,
+          "length": 517
+        }
+      ],
+      "ctx_chars": 1494,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec2.pdf:easy-2",
+      "question": "Is it always possible to use while loop instead of for loop?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.011,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec2.pdf#p23"
+          ],
+          "score": 16.269562,
+          "start": 0,
+          "length": 374
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec2.pdf#p21"
+          ],
+          "score": 12.682841,
+          "start": 0,
+          "length": 244
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#The shell language (bash)"
+          ],
+          "score": 12.4783,
+          "start": 3103,
+          "length": 524
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Dependencies & Environments"
+          ],
+          "score": 12.107839,
+          "start": 4841,
+          "length": 253
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#One-way communication"
+          ],
+          "score": 11.78993,
+          "start": 931,
+          "length": 620
+        }
+      ],
+      "ctx_chars": 1395,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec2.pdf:easy-3",
+      "question": "What happens with the value in for loop every iteration?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.013,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec2.pdf#p19"
+          ],
+          "score": 12.428806,
+          "start": 0,
+          "length": 274
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#The shell language (bash)"
+          ],
+          "score": 11.945314,
+          "start": 2706,
+          "length": 395
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec10.pdf#p22"
+          ],
+          "score": 11.94173,
+          "start": 0,
+          "length": 471
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec3.pdf#p8"
+          ],
+          "score": 11.533421,
+          "start": 0,
+          "length": 417
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p23"
+          ],
+          "score": 11.259975,
+          "start": 0,
+          "length": 396
+        }
+      ],
+      "ctx_chars": 1557,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec2.pdf:multi-1",
+      "question": "How does Python know which statements belong to a block of code, and what is the body of the for loop that prints numbers from 0 to 4 in the lecture's example?",
+      "tags": [
+        "multi",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.014,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#The shell language (bash)"
+          ],
+          "score": 24.006695,
+          "start": 2706,
+          "length": 395
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p9"
+          ],
+          "score": 23.223206,
+          "start": 0,
+          "length": 481
+        },
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Linting"
+          ],
+          "score": 22.395544,
+          "start": 455,
+          "length": 491
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec3.pdf#p8"
+          ],
+          "score": 22.16904,
+          "start": 0,
+          "length": 417
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Environment variables"
+          ],
+          "score": 21.352089,
+          "start": 776,
+          "length": 516
+        }
+      ],
+      "ctx_chars": 1784,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec3.pdf:easy-1",
+      "question": "How to create a reverse of a string using slicing?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.013,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p10"
+          ],
+          "score": 12.502863,
+          "start": 0,
+          "length": 311
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p3"
+          ],
+          "score": 10.498115,
+          "start": 0,
+          "length": 353
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Record-Replay Debugging"
+          ],
+          "score": 8.850963,
+          "start": 1015,
+          "length": 561
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec5.pdf#p20"
+          ],
+          "score": 8.59808,
+          "start": 0,
+          "length": 99
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p20"
+          ],
+          "score": 8.424217,
+          "start": 0,
+          "length": 403
+        }
+      ],
+      "ctx_chars": 1324,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec3.pdf:easy-2",
+      "question": "Is there a difference between using big and small letters in strings?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.016,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec2.pdf#p4"
+          ],
+          "score": 17.573393,
+          "start": 0,
+          "length": 304
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec10.pdf#p7"
+          ],
+          "score": 12.149607,
+          "start": 0,
+          "length": 375
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Reproducibility"
+          ],
+          "score": 10.894251,
+          "start": 1349,
+          "length": 538
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec3.pdf#p9"
+          ],
+          "score": 10.390077,
+          "start": 0,
+          "length": 296
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Releases & Versioning"
+          ],
+          "score": 10.002052,
+          "start": 0,
+          "length": 425
+        }
+      ],
+      "ctx_chars": 1513,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec3.pdf:easy-3",
+      "question": "What fraction of the original search space is still considered after second guess in bisection search?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.016,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec3.pdf#p19"
+          ],
+          "score": 27.143955,
+          "start": 0,
+          "length": 383
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec3.pdf#p17"
+          ],
+          "score": 19.336018,
+          "start": 0,
+          "length": 155
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec3.pdf#p18"
+          ],
+          "score": 17.285772,
+          "start": 0,
+          "length": 352
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p17"
+          ],
+          "score": 16.907034,
+          "start": 0,
+          "length": 491
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p11"
+          ],
+          "score": 14.28772,
+          "start": 0,
+          "length": 411
+        }
+      ],
+      "ctx_chars": 1381,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec4.pdf:easy-1",
+      "question": "What can we use to hide implementation details of a piece of code?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.012,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec4.pdf#p10"
+          ],
+          "score": 23.609514,
+          "start": 0,
+          "length": 388
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec4.pdf#p4"
+          ],
+          "score": 15.276218,
+          "start": 0,
+          "length": 406
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p4"
+          ],
+          "score": 11.350944,
+          "start": 0,
+          "length": 393
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#One-way communication"
+          ],
+          "score": 10.773711,
+          "start": 0,
+          "length": 490
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md"
+          ],
+          "score": 9.74848,
+          "start": 396,
+          "length": 296
+        }
+      ],
+      "ctx_chars": 1677,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec4.pdf:easy-2",
+      "question": "What can a function have?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.016,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p17"
+          ],
+          "score": 8.481306,
+          "start": 0,
+          "length": 472
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec4.pdf#p20"
+          ],
+          "score": 8.416299,
+          "start": 0,
+          "length": 461
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Record-Replay Debugging"
+          ],
+          "score": 7.996297,
+          "start": 1015,
+          "length": 561
+        },
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#Autocomplete"
+          ],
+          "score": 7.4809875,
+          "start": 482,
+          "length": 567
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p21"
+          ],
+          "score": 7.393346,
+          "start": 0,
+          "length": 310
+        }
+      ],
+      "ctx_chars": 2061,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec4.pdf:easy-3",
+      "question": "What happens to code after return statement in function?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.023,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec4.pdf#p20"
+          ],
+          "score": 22.613054,
+          "start": 0,
+          "length": 461
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec2.pdf#p22"
+          ],
+          "score": 14.43878,
+          "start": 0,
+          "length": 191
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p17"
+          ],
+          "score": 11.232122,
+          "start": 0,
+          "length": 472
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Debugging (2)"
+          ],
+          "score": 11.195295,
+          "start": 1914,
+          "length": 600
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Exercises"
+          ],
+          "score": 10.758372,
+          "start": 0,
+          "length": 586
+        }
+      ],
+      "ctx_chars": 1724,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec4.pdf:multi-1",
+      "question": "What two ideas are explained in the slides using projector example?",
+      "tags": [
+        "multi",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.018,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p9"
+          ],
+          "score": 11.425964,
+          "start": 0,
+          "length": 481
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec4.pdf#p6"
+          ],
+          "score": 11.199894,
+          "start": 0,
+          "length": 344
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec4.pdf#p9"
+          ],
+          "score": 10.837981,
+          "start": 0,
+          "length": 358
+        },
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#Basics: inserting text"
+          ],
+          "score": 10.768308,
+          "start": 0,
+          "length": 364
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec4.pdf#p7"
+          ],
+          "score": 10.44127,
+          "start": 0,
+          "length": 321
+        }
+      ],
+      "ctx_chars": 1547,
+      "recall@1": 0.0,
+      "recall@3": 0.5,
+      "recall@5": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec5.pdf:easy-1",
+      "question": "Does sorted(x) mutate x?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.013,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec5.pdf#p21"
+          ],
+          "score": 17.242168,
+          "start": 0,
+          "length": 158
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec5.pdf#p15"
+          ],
+          "score": 9.951693,
+          "start": 0,
+          "length": 270
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p3"
+          ],
+          "score": 9.783885,
+          "start": 0,
+          "length": 257
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p22"
+          ],
+          "score": 7.6979365,
+          "start": 0,
+          "length": 181
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p9"
+          ],
+          "score": 7.6844044,
+          "start": 0,
+          "length": 425
+        }
+      ],
+      "ctx_chars": 866,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec5.pdf:easy-2",
+      "question": "Is mutating a list inside a for loop that iterates over it always a good idea?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.01,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec3.pdf#p8"
+          ],
+          "score": 28.112068,
+          "start": 0,
+          "length": 417
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec5.pdf#p23"
+          ],
+          "score": 20.62658,
+          "start": 0,
+          "length": 531
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec2.pdf#p23"
+          ],
+          "score": 13.328625,
+          "start": 0,
+          "length": 374
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec6.pdf#p50"
+          ],
+          "score": 12.448847,
+          "start": 0,
+          "length": 593
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec10.pdf#p22"
+          ],
+          "score": 10.923634,
+          "start": 0,
+          "length": 471
+        }
+      ],
+      "ctx_chars": 1915,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec5.pdf:easy-3",
+      "question": "Is it possible to iterate over tuples?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.015,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec5.pdf#p6"
+          ],
+          "score": 15.128433,
+          "start": 0,
+          "length": 390
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec3.pdf#p8"
+          ],
+          "score": 13.231574,
+          "start": 0,
+          "length": 417
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec5.pdf#p10"
+          ],
+          "score": 10.152908,
+          "start": 0,
+          "length": 312
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md"
+          ],
+          "score": 8.83789,
+          "start": 2159,
+          "length": 594
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p24"
+          ],
+          "score": 8.481958,
+          "start": 523,
+          "length": 147
+        }
+      ],
+      "ctx_chars": 1713,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec6.pdf:easy-1",
+      "question": "What error is raised when we use not existing key in dictionary lookup?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.015,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec6.pdf#p45"
+          ],
+          "score": 19.689362,
+          "start": 0,
+          "length": 347
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec6.pdf#p43"
+          ],
+          "score": 14.316525,
+          "start": 0,
+          "length": 282
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p22"
+          ],
+          "score": 13.572319,
+          "start": 0,
+          "length": 387
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec6.pdf#p49"
+          ],
+          "score": 13.464878,
+          "start": 0,
+          "length": 271
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Exercises"
+          ],
+          "score": 12.307669,
+          "start": 949,
+          "length": 560
+        }
+      ],
+      "ctx_chars": 1287,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec6.pdf:easy-2",
+      "question": "What does recursion do to the problem?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.01,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec6.pdf#p6"
+          ],
+          "score": 13.614214,
+          "start": 0,
+          "length": 484
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#One-way communication"
+          ],
+          "score": 12.106265,
+          "start": 2378,
+          "length": 502
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md"
+          ],
+          "score": 10.83074,
+          "start": 396,
+          "length": 296
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p9"
+          ],
+          "score": 10.824055,
+          "start": 0,
+          "length": 307
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p34"
+          ],
+          "score": 10.4325905,
+          "start": 0,
+          "length": 277
+        }
+      ],
+      "ctx_chars": 1589,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec6.pdf:easy-3",
+      "question": "Is recursion always faster then iteration?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.017,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec6.pdf#p13"
+          ],
+          "score": 11.946701,
+          "start": 0,
+          "length": 336
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p8"
+          ],
+          "score": 10.228827,
+          "start": 0,
+          "length": 315
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec6.pdf#p5"
+          ],
+          "score": 8.353955,
+          "start": 0,
+          "length": 96
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p30"
+          ],
+          "score": 7.5820694,
+          "start": 0,
+          "length": 416
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Return codes"
+          ],
+          "score": 7.236118,
+          "start": 1020,
+          "length": 500
+        }
+      ],
+      "ctx_chars": 1163,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec6.pdf:easy-4",
+      "question": "What is the formula for a sum of numbers from 0 to n?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.014,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec5.pdf#p10"
+          ],
+          "score": 17.237127,
+          "start": 0,
+          "length": 312
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec2.pdf#p18"
+          ],
+          "score": 13.831221,
+          "start": 0,
+          "length": 217
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Artifacts & Packaging"
+          ],
+          "score": 12.5324135,
+          "start": 2777,
+          "length": 296
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Profiling (2)"
+          ],
+          "score": 12.103834,
+          "start": 0,
+          "length": 530
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec10.pdf#p18"
+          ],
+          "score": 11.614024,
+          "start": 0,
+          "length": 485
+        }
+      ],
+      "ctx_chars": 1355,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec6.pdf:multi-1",
+      "question": "In the example of recursive multiplication that is used for explaining the relevance of induction in coding the addition step guarantees correctness for size b. What plays that role in recursive factorial?",
+      "tags": [
+        "multi",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.016,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec6.pdf#p17"
+          ],
+          "score": 26.567793,
+          "start": 0,
+          "length": 435
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec6.pdf#p9"
+          ],
+          "score": 21.869219,
+          "start": 0,
+          "length": 394
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Navigating in the shell"
+          ],
+          "score": 15.739374,
+          "start": 1906,
+          "length": 283
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p22"
+          ],
+          "score": 15.002215,
+          "start": 0,
+          "length": 467
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec6.pdf#p16"
+          ],
+          "score": 14.263056,
+          "start": 0,
+          "length": 387
+        }
+      ],
+      "ctx_chars": 1579,
+      "recall@1": 0.5,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec7.pdf:easy-1",
+      "question": "How to catch different exceptions separately?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.008,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p6"
+          ],
+          "score": 11.644415,
+          "start": 0,
+          "length": 308
+        },
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Continuous integration"
+          ],
+          "score": 7.655,
+          "start": 441,
+          "length": 364
+        },
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Testing"
+          ],
+          "score": 7.4813595,
+          "start": 246,
+          "length": 459
+        },
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Continuous integration"
+          ],
+          "score": 7.3758264,
+          "start": 807,
+          "length": 545
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p20"
+          ],
+          "score": 7.0907187,
+          "start": 0,
+          "length": 375
+        }
+      ],
+      "ctx_chars": 1676,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec7.pdf:easy-2",
+      "question": "What error is raised when assumptions are not met in assert statement?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.015,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p31"
+          ],
+          "score": 31.309803,
+          "start": 0,
+          "length": 233
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p20"
+          ],
+          "score": 15.162491,
+          "start": 0,
+          "length": 375
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p22"
+          ],
+          "score": 13.572319,
+          "start": 0,
+          "length": 387
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p23"
+          ],
+          "score": 11.424046,
+          "start": 0,
+          "length": 396
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Debuggers"
+          ],
+          "score": 10.54587,
+          "start": 472,
+          "length": 232
+        }
+      ],
+      "ctx_chars": 1391,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec7.pdf:easy-3",
+      "question": "How tests are designed when using glass box approach?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.018,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p7"
+          ],
+          "score": 16.071852,
+          "start": 0,
+          "length": 479
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p10"
+          ],
+          "score": 12.313402,
+          "start": 0,
+          "length": 334
+        },
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Code coverage"
+          ],
+          "score": 11.392936,
+          "start": 0,
+          "length": 575
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p11"
+          ],
+          "score": 10.531065,
+          "start": 0,
+          "length": 303
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec4.pdf#p6"
+          ],
+          "score": 9.527188,
+          "start": 0,
+          "length": 344
+        }
+      ],
+      "ctx_chars": 1691,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec7.pdf:multi-1",
+      "question": "What should my function do when the user passes bad input, and why not just return an error value?",
+      "tags": [
+        "multi",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.014,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p23"
+          ],
+          "score": 34.79131,
+          "start": 0,
+          "length": 396
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p3"
+          ],
+          "score": 20.882484,
+          "start": 0,
+          "length": 373
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p24"
+          ],
+          "score": 20.34751,
+          "start": 0,
+          "length": 326
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec4.pdf#p20"
+          ],
+          "score": 15.761984,
+          "start": 0,
+          "length": 461
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec4.pdf#p19"
+          ],
+          "score": 15.079367,
+          "start": 0,
+          "length": 227
+        }
+      ],
+      "ctx_chars": 1556,
+      "recall@1": 0.5,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec8.pdf:easy-1",
+      "question": "What are the two ways of using a class method with parameter \"self\"?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.013,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p24"
+          ],
+          "score": 21.71103,
+          "start": 0,
+          "length": 593
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p10"
+          ],
+          "score": 19.393028,
+          "start": 0,
+          "length": 311
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p16"
+          ],
+          "score": 18.505253,
+          "start": 0,
+          "length": 352
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p13"
+          ],
+          "score": 18.33521,
+          "start": 0,
+          "length": 407
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p12"
+          ],
+          "score": 17.830553,
+          "start": 0,
+          "length": 349
+        }
+      ],
+      "ctx_chars": 1663,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec8.pdf:easy-2",
+      "question": "What will happen to an object when it is no longer accesible?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.024,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p15"
+          ],
+          "score": 13.492418,
+          "start": 0,
+          "length": 402
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p7"
+          ],
+          "score": 12.238062,
+          "start": 0,
+          "length": 389
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p23"
+          ],
+          "score": 11.62847,
+          "start": 0,
+          "length": 396
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md"
+          ],
+          "score": 11.561203,
+          "start": 1513,
+          "length": 422
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec5.pdf#p17"
+          ],
+          "score": 11.470772,
+          "start": 0,
+          "length": 275
+        }
+      ],
+      "ctx_chars": 1609,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec8.pdf:easy-3",
+      "question": "What attributes did fractions class example have?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.039,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p9"
+          ],
+          "score": 15.074705,
+          "start": 0,
+          "length": 481
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p7"
+          ],
+          "score": 12.158853,
+          "start": 0,
+          "length": 462
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p7"
+          ],
+          "score": 11.380781,
+          "start": 0,
+          "length": 389
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p10"
+          ],
+          "score": 11.340029,
+          "start": 0,
+          "length": 311
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p3"
+          ],
+          "score": 11.335796,
+          "start": 0,
+          "length": 353
+        }
+      ],
+      "ctx_chars": 1643,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "mrr": 0.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec8.pdf:multi-1",
+      "question": "What are the two parts of an object's data abstraction, and what are they for a Python list?",
+      "tags": [
+        "multi",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.009,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p4"
+          ],
+          "score": 21.630013,
+          "start": 0,
+          "length": 276
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p9"
+          ],
+          "score": 20.664043,
+          "start": 0,
+          "length": 481
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p7"
+          ],
+          "score": 20.106794,
+          "start": 0,
+          "length": 389
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec5.pdf#p11"
+          ],
+          "score": 18.349037,
+          "start": 0,
+          "length": 393
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Objects and content-addressing"
+          ],
+          "score": 17.406454,
+          "start": 0,
+          "length": 587
+        }
+      ],
+      "ctx_chars": 1539,
+      "recall@1": 0.5,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec9.pdf:easy-1",
+      "question": "What happens if you try to create an attribute for a class instance outside of class definition?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.022,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p12"
+          ],
+          "score": 33.221416,
+          "start": 0,
+          "length": 351
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p11"
+          ],
+          "score": 26.788813,
+          "start": 0,
+          "length": 442
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p4"
+          ],
+          "score": 24.791391,
+          "start": 0,
+          "length": 599
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p10"
+          ],
+          "score": 19.64244,
+          "start": 0,
+          "length": 311
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p18"
+          ],
+          "score": 19.584103,
+          "start": 0,
+          "length": 346
+        }
+      ],
+      "ctx_chars": 1703,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec9.pdf:easy-2",
+      "question": "What does a class that inherits get?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.009,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p15"
+          ],
+          "score": 12.414284,
+          "start": 0,
+          "length": 223
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p8"
+          ],
+          "score": 12.242952,
+          "start": 0,
+          "length": 460
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p15"
+          ],
+          "score": 10.92021,
+          "start": 0,
+          "length": 402
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p9"
+          ],
+          "score": 8.978922,
+          "start": 0,
+          "length": 307
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p11"
+          ],
+          "score": 8.683597,
+          "start": 0,
+          "length": 300
+        }
+      ],
+      "ctx_chars": 1392,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec9.pdf:easy-3",
+      "question": "What notation is used to get class attributes?",
+      "tags": [
+        "easy",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.008,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p10"
+          ],
+          "score": 18.855602,
+          "start": 0,
+          "length": 270
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p9"
+          ],
+          "score": 14.030538,
+          "start": 0,
+          "length": 481
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p3"
+          ],
+          "score": 12.637548,
+          "start": 0,
+          "length": 353
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p8"
+          ],
+          "score": 12.355764,
+          "start": 0,
+          "length": 460
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p11"
+          ],
+          "score": 12.183552,
+          "start": 0,
+          "length": 442
+        }
+      ],
+      "ctx_chars": 1564,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "mit-6-0001/MIT6_0001F16_Lec9.pdf:multi-1",
+      "question": "Values of what kind of attributes change and of what kind do not change between two instances of the same class?",
+      "tags": [
+        "multi",
+        "mit-6-0001"
+      ],
+      "retrieve_s": 0.013,
+      "retrieved": [
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p3"
+          ],
+          "score": 23.445728,
+          "start": 0,
+          "length": 353
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p9"
+          ],
+          "score": 23.327396,
+          "start": 0,
+          "length": 481
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p7"
+          ],
+          "score": 21.098455,
+          "start": 0,
+          "length": 462
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p7"
+          ],
+          "score": 20.967445,
+          "start": 0,
+          "length": 389
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p23"
+          ],
+          "score": 20.06771,
+          "start": 0,
+          "length": 505
+        }
+      ],
+      "ctx_chars": 1685,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 0.5,
+      "mrr": 0.25
+    },
+    {
+      "id": "out_of_scope-1",
+      "question": "Who is the president of Peru?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "retrieve_s": 0.015,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#One-way communication"
+          ],
+          "score": 9.675642,
+          "start": 0,
+          "length": 490
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Who are we?"
+          ],
+          "score": 7.510657,
+          "start": 0,
+          "length": 318
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Users, Files and Permissions"
+          ],
+          "score": 6.1928444,
+          "start": 876,
+          "length": 554
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md"
+          ],
+          "score": 6.0898566,
+          "start": 1177,
+          "length": 480
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Advanced Git"
+          ],
+          "score": 5.954103,
+          "start": 0,
+          "length": 565
+        }
+      ],
+      "ctx_chars": 1842
+    },
+    {
+      "id": "out_of_scope-2",
+      "question": "What is the difference between == and === in JavaScript?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "retrieve_s": 0.013,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Reproducibility"
+          ],
+          "score": 10.941002,
+          "start": 1349,
+          "length": 538
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Exercises"
+          ],
+          "score": 10.612663,
+          "start": 1954,
+          "length": 566
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md"
+          ],
+          "score": 9.253463,
+          "start": 881,
+          "length": 586
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p9"
+          ],
+          "score": 8.295927,
+          "start": 0,
+          "length": 481
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p7"
+          ],
+          "score": 7.994012,
+          "start": 0,
+          "length": 389
+        }
+      ],
+      "ctx_chars": 2171
+    },
+    {
+      "id": "out_of_scope-3",
+      "question": "What is a nullptr?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "retrieve_s": 0.016,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Exercises"
+          ],
+          "score": 4.770987,
+          "start": 1454,
+          "length": 498
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md"
+          ],
+          "score": 4.7300553,
+          "start": 881,
+          "length": 586
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md"
+          ],
+          "score": 4.5470576,
+          "start": 396,
+          "length": 296
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#One-way communication"
+          ],
+          "score": 4.5315976,
+          "start": 0,
+          "length": 490
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p12"
+          ],
+          "score": 4.4894037,
+          "start": 0,
+          "length": 194
+        }
+      ],
+      "ctx_chars": 1870
+    },
+    {
+      "id": "out_of_scope-4",
+      "question": "What is pydantic library for?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "retrieve_s": 0.009,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Advanced agents"
+          ],
+          "score": 8.573284,
+          "start": 5314,
+          "length": 452
+        },
+        {
+          "source_ids": [
+            "missing-semester/agentic-coding.md#Advanced agents"
+          ],
+          "score": 8.505172,
+          "start": 3236,
+          "length": 668
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Artifacts & Packaging"
+          ],
+          "score": 7.4684997,
+          "start": 1877,
+          "length": 578
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Releases & Versioning"
+          ],
+          "score": 6.628187,
+          "start": 427,
+          "length": 564
+        },
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Dependencies & Environments"
+          ],
+          "score": 6.406359,
+          "start": 785,
+          "length": 268
+        }
+      ],
+      "ctx_chars": 2262
+    },
+    {
+      "id": "out_of_scope-5",
+      "question": "Who invented steam engine?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "retrieve_s": 0.029,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#One-way communication"
+          ],
+          "score": 6.7451715,
+          "start": 0,
+          "length": 490
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Who are we?"
+          ],
+          "score": 6.6299067,
+          "start": 0,
+          "length": 318
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Users, Files and Permissions"
+          ],
+          "score": 4.3472853,
+          "start": 1348,
+          "length": 360
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md"
+          ],
+          "score": 4.193994,
+          "start": 1177,
+          "length": 480
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md"
+          ],
+          "score": 4.0976677,
+          "start": 271,
+          "length": 530
+        }
+      ],
+      "ctx_chars": 1648
+    },
+    {
+      "id": "out_of_scope-6",
+      "question": "What is the pivot for in quicksort?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "retrieve_s": 0.017,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Linting"
+          ],
+          "score": 6.7225714,
+          "start": 455,
+          "length": 491
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#What is the shell?"
+          ],
+          "score": 6.601406,
+          "start": 1477,
+          "length": 573
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#One-way communication"
+          ],
+          "score": 6.429139,
+          "start": 0,
+          "length": 490
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#Contributing"
+          ],
+          "score": 6.24583,
+          "start": 563,
+          "length": 516
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md"
+          ],
+          "score": 5.8276825,
+          "start": 396,
+          "length": 296
+        }
+      ],
+      "ctx_chars": 2070
+    },
+    {
+      "id": "out_of_scope-7",
+      "question": "What does git cherry-pick do?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "retrieve_s": 0.008,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Exercises"
+          ],
+          "score": 10.769526,
+          "start": 949,
+          "length": 560
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md"
+          ],
+          "score": 10.108793,
+          "start": 396,
+          "length": 296
+        },
+        {
+          "source_ids": [
+            "missing-semester/beyond-code.md#Exercises"
+          ],
+          "score": 9.947576,
+          "start": 404,
+          "length": 483
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p9"
+          ],
+          "score": 9.611959,
+          "start": 0,
+          "length": 307
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Exercises"
+          ],
+          "score": 8.795397,
+          "start": 2893,
+          "length": 563
+        }
+      ],
+      "ctx_chars": 1646
+    },
+    {
+      "id": "out_of_scope-8",
+      "question": "What does HTTP status code 429 mean?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "retrieve_s": 0.019,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Exercises"
+          ],
+          "score": 11.514805,
+          "start": 2522,
+          "length": 500
+        },
+        {
+          "source_ids": [
+            "missing-semester/code-quality.md#Continuous integration"
+          ],
+          "score": 10.365141,
+          "start": 1354,
+          "length": 266
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Exercises"
+          ],
+          "score": 9.892878,
+          "start": 1454,
+          "length": 498
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Signals and Job Control"
+          ],
+          "score": 9.739713,
+          "start": 740,
+          "length": 510
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md"
+          ],
+          "score": 8.714077,
+          "start": 396,
+          "length": 296
+        }
+      ],
+      "ctx_chars": 1774
+    },
+    {
+      "id": "out_of_scope-9",
+      "question": "Which command displays the current Kubernetes pods?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "retrieve_s": 0.016,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/shipping-code.md#Services & Orchestration"
+          ],
+          "score": 10.677412,
+          "start": 2835,
+          "length": 463
+        },
+        {
+          "source_ids": [
+            "missing-semester/course-shell.md#Navigating in the shell"
+          ],
+          "score": 10.138338,
+          "start": 552,
+          "length": 324
+        },
+        {
+          "source_ids": [
+            "missing-semester/debugging-profiling.md#Resource Monitoring"
+          ],
+          "score": 10.028853,
+          "start": 561,
+          "length": 447
+        },
+        {
+          "source_ids": [
+            "missing-semester/command-line-environment.md#Customizing the Shell"
+          ],
+          "score": 9.222425,
+          "start": 2654,
+          "length": 539
+        },
+        {
+          "source_ids": [
+            "missing-semester/development-environment.md#Modifiers"
+          ],
+          "score": 8.7773285,
+          "start": 0,
+          "length": 375
+        }
+      ],
+      "ctx_chars": 1773
+    },
+    {
+      "id": "out_of_scope-10",
+      "question": "How do you undo the last Git commit while keeping the changes staged?",
+      "tags": [
+        "out_of_scope"
+      ],
+      "retrieve_s": 0.022,
+      "retrieved": [
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Undo"
+          ],
+          "score": 22.929762,
+          "start": 0,
+          "length": 135
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Exercises"
+          ],
+          "score": 16.744198,
+          "start": 949,
+          "length": 560
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Repositories"
+          ],
+          "score": 15.959337,
+          "start": 328,
+          "length": 408
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Exercises"
+          ],
+          "score": 15.626282,
+          "start": 475,
+          "length": 527
+        },
+        {
+          "source_ids": [
+            "missing-semester/version-control.md#Advanced Git"
+          ],
+          "score": 13.713168,
+          "start": 0,
+          "length": 565
+        }
+      ],
+      "ctx_chars": 1630
+    }
+  ],
+  "summary": {
+    "questions": 110,
+    "recall@1": 0.645,
+    "recall@3": 0.76,
+    "recall@5": 0.8,
+    "mrr": 0.765,
+    "ctx_chars": 1663.527,
+    "retrieve_s": 0.018,
+    "refusal_ok": null,
+    "citation_hit": null,
+    "inline_cited": null,
+    "latency_s": null
+  },
+  "by_tag": {
+    "easy": {
+      "questions": 80,
+      "recall@1": 0.725,
+      "recall@3": 0.812,
+      "recall@5": 0.838,
+      "mrr": 0.77,
+      "ctx_chars": 1636.713,
+      "retrieve_s": 0.018,
+      "refusal_ok": null,
+      "citation_hit": null,
+      "inline_cited": null,
+      "latency_s": null
+    },
+    "missing-semester": {
+      "questions": 50,
+      "recall@1": 0.78,
+      "recall@3": 0.91,
+      "recall@5": 0.93,
+      "mrr": 0.9,
+      "ctx_chars": 1807.22,
+      "retrieve_s": 0.021,
+      "refusal_ok": null,
+      "citation_hit": null,
+      "inline_cited": null,
+      "latency_s": null
+    },
+    "mit-6-0001": {
+      "questions": 50,
+      "recall@1": 0.51,
+      "recall@3": 0.61,
+      "recall@5": 0.67,
+      "mrr": 0.63,
+      "ctx_chars": 1478.82,
+      "retrieve_s": 0.015,
+      "refusal_ok": null,
+      "citation_hit": null,
+      "inline_cited": null,
+      "latency_s": null
+    },
+    "multi": {
+      "questions": 20,
+      "recall@1": 0.325,
+      "recall@3": 0.55,
+      "recall@5": 0.65,
+      "mrr": 0.746,
+      "ctx_chars": 1668.25,
+      "retrieve_s": 0.016,
+      "refusal_ok": null,
+      "citation_hit": null,
+      "inline_cited": null,
+      "latency_s": null
+    },
+    "out_of_scope": {
+      "questions": 10,
+      "recall@1": null,
+      "recall@3": null,
+      "recall@5": null,
+      "mrr": null,
+      "ctx_chars": 1868.6,
+      "retrieve_s": 0.016,
+      "refusal_ok": null,
+      "citation_hit": null,
+      "inline_cited": null,
+      "latency_s": null
+    }
+  }
+}

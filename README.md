@@ -342,12 +342,28 @@ mierzymy osobno na złotym zestawie, na tych samych ustawieniach co E1 (`CHUNK_S
 samym `make eval` (bez generacji odpowiedzi); odpowiedzi z sędzią ocenimy dla zestawu przyjętych
 poprawek.
 
-| poprawka | recall@1 | recall@3 | recall@5 | MRR | kontekst [znaki] | decyzja |
-|---|---|---|---|---|---|---|
-| E1 (punkt odniesienia) | 0.665 | 0.820 | 0.890 | 0.821 | 1436 | – |
-| [usunięcie powtarzających się chunków](#usunięcie-powtarzających-się-chunków) | 0.665 | 0.845 | 0.900 | 0.831 | 1466 | stosujemy |
+| poprawka | recall@1 | recall@3 | recall@5 | MRR | kontekst [znaki] | retrieval [s] | decyzja |
+|---|---|---|---|---|---|---|---|
+| E1 (punkt odniesienia) | 0.665 | 0.820 | 0.890 | 0.821 | 1436 | – | – |
+| [usunięcie powtarzających się chunków](#usunięcie-powtarzających-się-chunków) | 0.665 | 0.845 | 0.900 | 0.831 | 1466 | – | stosujemy |
+| ↳ ten sam stan, pomiar ponowny (poprawione pytanie `Lec12:multi-1`) | 0.665 | 0.850 | 0.900 | 0.831 | 1469 | 1.0 | – |
+| [wyszukiwanie hybrydowe (embeddingi + BM25)](#wyszukiwanie-hybrydowe-embeddingi--bm25) | 0.690 | 0.865 | 0.915 | 0.844 | 1553 | 0.4 | stosujemy |
+| [reranking cross-encoderem](#reranking-cross-encoderem) | 0.750 | 0.930 | 0.945 | 0.903 | 1626 | 11.1 | stosujemy |
 
 Wiersze z poprawkami są kumulatywne: każda kolejna jest mierzona razem z poprzednimi przyjętymi.
+`retrieval [s]` to średni czas retrievalu jednego pytania (`retrieve_s`, mierzony od
+wprowadzenia BM25); różnice poniżej sekundy to głównie szum embeddingu zapytania w Ollamie.
+
+Ustawienia retrievalu dodane w E2 (w `.env`; domyślne wartości odtwarzają E1):
+
+| zmienna | domyślnie | opis |
+|---|---|---|
+| `RETRIEVAL` | `dense` | `dense` – embeddingi; `bm25` – wyszukiwanie leksykalne (`rag/bm25.py`); `hybrid` – obie listy połączone fuzją RRF (k = 60) |
+| `RETRIEVAL_CANDIDATES` | `20` | ilu kandydatów pobiera każda metoda przed fuzją (`hybrid`) i rerankingiem |
+| `RERANK_MODEL` | – | cross-encoder z FastEmbed (CPU, ONNX), np. `BAAI/bge-reranker-v2-m3-int8`; puste = bez rerankingu. Pierwsze użycie pobiera model do `.cache/fastembed/` |
+
+Kolekcja musi mieć wektor sparse `bm25` – kolekcję sprzed tej zmiany trzeba zbudować od nowa
+(`make ingest ARGS=--recreate`).
 
 #### Usunięcie powtarzających się chunków
 
@@ -388,6 +404,69 @@ przesunęły się w obrębie top 3, a nie na pierwsze miejsce. Kontekst wydłuż
 bo krótkie chunki zastąpiły pełne fragmenty.
 
 Decyzja: **stosujemy** – zysk jest mały, ale bez żadnego pogorszenia i bez utraty tekstu.
+
+#### Wyszukiwanie hybrydowe (embeddingi + BM25)
+
+Problem: embedding gubi dokładne słowa – rzadkie nazwy, komendy i flagi rozmywają się
+w wektorze „znaczenia”. W analizie błędów E1 to kategoria „exact” (3 przypadki, np.
+`mit-6-0001/MIT6_0001F16_Lec4.pdf:multi-1` o przykładzie z projektorem: żaden z dwóch
+oczekiwanych slajdów nie trafił do top 5).
+
+Zmiana (`bm25.py`, `retrieve.py`, `store.py`, `RETRIEVAL=hybrid`):
+- **BM25** (bag of words) jako wektor sparse `bm25` w Qdrancie obok wektora `dense`. Tokenizacja
+  jest prosta: małe litery, ciągi liter, cyfr i `_` (`-fsanitize=thread` → `fsanitize`, `thread`),
+  bez stemmingu i stop words. W chunku zapisujemy część wzoru BM25 zależną od liczby wystąpień
+  słowa i długości chunka (k1 = 1.2, b = 0.75), a IDF dolicza Qdrant z całej kolekcji – dzięki temu
+  nie potrzeba zewnętrznego modelu ani pobierania plików,
+- **fuzja RRF**: obie metody zwracają po 20 kandydatów, chunk dostaje 1 / (60 + pozycja) z każdej
+  listy, na której jest. Listy łączymy po pozycjach, a nie po wynikach, bo cosine similarity
+  i wynik BM25 mają nieporównywalne skale.
+
+Wynik ([`eval/hybrid/`](eval/hybrid/README.md)), względem ponownego pomiaru poprzedniego stanu:
+18 pytań lepiej, 12 gorzej. Zysk jest mały w średnich (MRR +0.013), ale wyraźny dla pytań
+`multi`: recall@5 0.600 → 0.725, recall@3 0.500 → 0.625. Przypadek „exact” z projektorem
+(`Lec4.pdf:multi-1`) przechodzi z recall@5 = 0 na oba slajdy na pozycjach 1 i 2.
+
+Pogorszenia (np. `Lec7.pdf:easy-1` „How to catch different exceptions separately?”: właściwy
+slajd z [1] wypada poza top 5) biorą się z szumu BM25: bez stemmingu „exceptions” nie pasuje do
+„exception”, a częste słowa pytania („how”, „to”) dają punkty przypadkowym chunkom. Sam BM25 (bez
+embeddingów, przebieg dodatkowy) jest wyraźnie gorszy od embeddingów na MIT 6.0001 (recall@5
+0.86 → 0.67, m.in. przez zepsute ligatury w PDF-ach), a na Missing Semester wypada podobnie –
+dlatego tylko w połączeniu.
+
+Decyzja: **stosujemy** – poprawia pytania `multi`, najsłabszy punkt E1, kosztuje ułamek sekundy
+na pytanie i nie wymaga dodatkowego modelu. Ten sam indeks BM25 przyda się w E3 jako narzędzie
+`keyword_search`.
+
+#### Reranking cross-encoderem
+
+Problem: embedding koduje pytanie i chunk osobno, więc kolejność kandydatów bywa zła, choć
+właściwy chunk jest w puli – w E1 przypadki „sąsiedzi” (oczekiwany slajd o 0,005 niżej),
+„parafraza” i „rozmycie”, gdzie oczekiwany chunk przegrywał niewielką różnicą.
+
+Zmiana (`rerank.py`, `RERANK_MODEL`): cross-encoder czyta pytanie razem z każdym z 20 kandydatów
+(`RETRIEVAL_CANDIDATES`) i ustala nową kolejność; do kontekstu trafia top-k. Model
+`BAAI/bge-reranker-v2-m3-int8` (568M parametrów, wersja int8, ~0,6 GB) działa lokalnie na CPU
+przez FastEmbed (ONNX Runtime) – Ollama nie ma endpointu do rerankingu. Przy pierwszym użyciu
+model pobiera się do `.cache/fastembed/`.
+
+Wynik ([`eval/rerank/`](eval/rerank/README.md)), kumulatywnie na wyszukiwaniu hybrydowym:
+22 pytania lepiej, 7 gorzej. To największy zysk w E2: recall@1 0.690 → 0.750, recall@3
+0.865 → 0.930, MRR 0.844 → 0.903; dla MIT 6.0001 recall@1 0.60 → 0.69, dla pytań `multi`
+recall@5 0.725 → 0.775. Reranking usuwa też większość pogorszeń z BM25 (`Lec7.pdf:easy-1`,
+`Lec3.pdf:easy-1`, `Lec10.pdf:easy-3` wracają na pozycję 1).
+
+Wariant dodatkowy – reranking bez BM25 (`RETRIEVAL=dense`): recall@1 0.765, recall@3 0.905,
+recall@5 0.935, MRR 0.902. Przy rerankingu BM25 wnosi już niewiele w średnich (recall@3/5
++0.01–0.025, recall@1 −0.015, czyli 1–3 pytania), ale nadal pomaga pytaniom `multi` (recall@3
+0.675 → 0.750, recall@5 0.725 → 0.775).
+
+Koszt: ~11 s retrievalu na pytanie (4 rdzenie CPU w WSL2) zamiast poniżej 1 s – tyle samo
+dłużej trwa każde `make ask`. Do sprawdzenia lżejszy reranker
+(`Xenova/ms-marco-MiniLM-L-6-v2`, ~0,1 GB), który powinien być kilkukrotnie szybszy.
+
+Decyzja: **stosujemy** – największa poprawa jakości retrievalu w E2; czas odpowiedzi zmierzymy
+w przebiegu z generacją.
 
 ## Starter
 
