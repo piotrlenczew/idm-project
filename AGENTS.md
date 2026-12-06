@@ -27,9 +27,9 @@ Wybieraj proste, jawne rozwiązania zamiast sprytnych abstrakcji. Repo musi dzia
 ## Architektura
 
 ```
-cli.py ──► ingest.py ──► normalize.py ──► chunking.py ──► embeddings.py ──► store.py (Qdrant)
+cli.py ──► ingest.py ──► normalize.py ──► chunking.py ──► embeddings.py, bm25.py ──► store.py (Qdrant)
    │
-   ├─► generate.py ──► retrieve.py ──► embeddings.py, store.py
+   ├─► generate.py ──► retrieve.py ──► embeddings.py, bm25.py, store.py, rerank.py (FastEmbed)
    │        └────────► structured.py ──► llm.py (OpenAI SDK, base_url z .env)
    ├─► agent.py ────► retrieve.py (narzędzie search_docs), llm.py
    ├─► eval.py ─────► retrieve.py, generate.py
@@ -52,8 +52,8 @@ Dane i skrypty:
 
 Kluczowe kontrakty:
 - **Chunk payload** w Qdrancie: `text`, `source`, `page`|`section`, `source_ids` (lista), `chunking`,
-  `chunk_index`, `start` i `length` (położenie chunka w tekście bloku), `embed_model`. Wektor
-  nazwany `dense` (miejsce na sparse `bm25`).
+  `chunk_index`, `start` i `length` (położenie chunka w tekście bloku), `embed_model`. Wektory
+  nazwane `dense` (embedding) i `bm25` (sparse, wartości z `bm25.document_vector`, IDF liczy Qdrant).
 - **`source_ids`** są niezależne od chunkingu (`plik.pdf#p3`, `plik.md#Sekcja`, `plik.txt`, gdzie
   `plik` to ścieżka względem `DATA_DIR` – `ingest.source_name`, np. `mit-6-0001/MIT6_0001F16_Lec1.pdf#p3`;
   powtórzony w pliku nagłówek dostaje numer: `plik.md#Debugging (2)`);

@@ -16,3 +16,9 @@ def test_invalid_structured_mode(monkeypatch):
     monkeypatch.setenv("STRUCTURED_OUTPUT", "magic")
     with pytest.raises(ValueError, match="STRUCTURED_OUTPUT"):
         load_settings(env_file=None)
+
+
+def test_invalid_retrieval_mode(monkeypatch):
+    monkeypatch.setenv("RETRIEVAL", "sparse")
+    with pytest.raises(ValueError, match="RETRIEVAL"):
+        load_settings(env_file=None)

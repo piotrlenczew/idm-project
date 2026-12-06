@@ -1,4 +1,11 @@
-"""Retrieval: zapytanie → embedding → top-k chunków z Qdranta.
+"""Retrieval: zapytanie → top-k chunków z Qdranta.
+
+Tryby (`RETRIEVAL`):
+- `dense`  – najbliższe embeddingi (cosine similarity),
+- `bm25`   – wyszukiwanie leksykalne (bag of words, `rag.bm25`): dokładne słowa, komendy, flagi,
+- `hybrid` – obie listy po `RETRIEVAL_CANDIDATES` kandydatów połączone fuzją RRF.
+Opcjonalnie (`RERANK_MODEL`) cross-encoder przesortowuje kandydatów i zostawia top-k
+(`rag.rerank`).
 
 Tu są też miejsca do rozbudowy (TODO) – kolejne techniki poprawy retrievalu omawiane na kursie.
 Każde TODO jest opisane: co zrobić, gdzie, jak sprawdzić efekt (`make eval`).
@@ -11,18 +18,29 @@ from typing import Any
 
 from qdrant_client import models
 
+from rag import bm25
 from rag.config import Settings
 from rag.embeddings import embed_query
-from rag.store import get_client, search
+from rag.rerank import rerank
+from rag.store import BM25, DENSE, get_client, search
+
+# Stała w RRF: 1 / (RRF_K + pozycja). 60 to wartość z oryginalnej pracy (Cormack i in., 2009) –
+# wygładza różnice między czołowymi pozycjami, więc liczy się zgodność obu list.
+RRF_K = 60
 
 
 @dataclass
 class Hit:
-    """Wynik retrievalu: chunk z metadanymi i podobieństwem (cosine similarity)."""
+    """Wynik retrievalu: chunk z metadanymi i wynikiem.
+
+    `score` zależy od trybu: cosine similarity (`dense`), wynik BM25 (`bm25`), suma RRF
+    (`hybrid`) albo wynik cross-encodera (po rerankingu). Porównywalny tylko w obrębie trybu.
+    """
 
     text: str
     score: float
     metadata: dict[str, Any]
+    id: str = ""  # id punktu w Qdrancie (klucz przy fuzji list)
 
     @property
     def source_ids(self) -> list[str]:
@@ -46,22 +64,85 @@ def retrieve(
     collection: str | None = None,
     filters: dict[str, Any] | None = None,
 ) -> list[Hit]:
-    """Zwraca top-k chunków najbardziej podobnych do zapytania."""
+    """Zwraca top-k chunków dla zapytania (tryb `RETRIEVAL`, opcjonalnie z rerankingiem)."""
     k = k or settings.top_k
     collection = collection or settings.collection
-    client = get_client(settings.qdrant_url)
+    # Fuzja i reranking potrzebują szerszej puli kandydatów niż k.
+    widen = settings.retrieval == "hybrid" or bool(settings.rerank_model)
+    n = max(k, settings.retrieval_candidates) if widen else k
+    query_filter = build_filter(filters)
 
     # TODO(query-rewriting): query = rewrite_query(query, settings)
-    vector = embed_query(query, settings)
-    points = search(client, collection, vector, k=k, query_filter=build_filter(filters))
-    # TODO(hybrid): zamiast `search` wywołaj `hybrid_search(...)`.
-    # TODO(reranking): pobierz więcej kandydatów (np. 20) i wywołaj `rerank(query, hits, k)`.
+    if settings.retrieval == "dense":
+        hits = dense_search(query, settings, collection, n, query_filter)
+    elif settings.retrieval == "bm25":
+        hits = bm25_search(query, settings, collection, n, query_filter)
+    else:
+        hits = rrf_fuse(
+            [
+                dense_search(query, settings, collection, n, query_filter),
+                bm25_search(query, settings, collection, n, query_filter),
+            ],
+            n,
+        )
+    if settings.rerank_model:
+        hits = rerank(query, hits, k, settings.rerank_model)
+    return hits[:k]
 
+
+def dense_search(
+    query: str,
+    settings: Settings,
+    collection: str,
+    n: int,
+    query_filter: models.Filter | None = None,
+) -> list[Hit]:
+    """Top-n chunków o embeddingu najbliższym embeddingowi zapytania."""
+    client = get_client(settings.qdrant_url)
+    vector = embed_query(query, settings)
+    points = search(client, collection, vector, k=n, query_filter=query_filter, using=DENSE)
+    hits = _to_hits(points)
+    _check_embed_model(hits, settings)
+    return hits
+
+
+def bm25_search(
+    query: str,
+    settings: Settings,
+    collection: str,
+    n: int,
+    query_filter: models.Filter | None = None,
+) -> list[Hit]:
+    """Top-n chunków według BM25 (bez embeddingu – tylko wspólne słowa z zapytaniem)."""
+    vector = bm25.query_vector(query)
+    if not vector.indices:  # pytanie bez słów (np. same znaki interpunkcyjne)
+        return []
+    client = get_client(settings.qdrant_url)
+    points = search(client, collection, vector, k=n, query_filter=query_filter, using=BM25)
+    return _to_hits(points)
+
+
+def rrf_fuse(rankings: list[list[Hit]], n: int) -> list[Hit]:
+    """Reciprocal Rank Fusion: score = Σ 1 / (RRF_K + pozycja) po listach, w których chunk jest.
+
+    Łączy listy po pozycjach, a nie po wynikach – cosine similarity i BM25 mają różne skale.
+    """
+    fused: dict[str, Hit] = {}
+    scores: dict[str, float] = {}
+    for ranking in rankings:
+        for rank, hit in enumerate(ranking, start=1):
+            fused.setdefault(hit.id, hit)
+            scores[hit.id] = scores.get(hit.id, 0.0) + 1.0 / (RRF_K + rank)
+    order = sorted(fused, key=lambda hit_id: scores[hit_id], reverse=True)[:n]
+    return [Hit(fused[i].text, scores[i], fused[i].metadata, i) for i in order]
+
+
+def _to_hits(points: list[models.ScoredPoint]) -> list[Hit]:
     hits = []
     for p in points:
         payload = dict(p.payload or {})
-        hits.append(Hit(text=payload.pop("text", ""), score=p.score, metadata=payload))
-    _check_embed_model(hits, settings)
+        text = payload.pop("text", "")
+        hits.append(Hit(text=text, score=p.score, metadata=payload, id=str(p.id)))
     return hits
 
 
@@ -101,48 +182,6 @@ def build_filter(filters: dict[str, Any] | None) -> models.Filter | None:
             for key, value in filters.items()
         ]
     )
-
-
-def hybrid_search(query: str, settings: Settings, k: int) -> list[Hit]:
-    """TODO(hybrid): hybrid search = dense (embeddingi) + sparse (BM25), fuzja RRF.
-
-    Dlaczego: embeddingi gubią dokładne dopasowania (numery paragrafów, nazwy własne, skróty),
-    a BM25 (bag of words) radzi sobie z nimi świetnie. Połączenie zwykle poprawia recall.
-
-    Co zrobić:
-    1. `uv add fastembed` (dopisuje zależność do pyproject.toml).
-    2. W `store.ensure_collection` dodaj `sparse_vectors_config={"bm25":
-       models.SparseVectorParams(modifier=models.Modifier.IDF)}`.
-    3. W ingeście licz wektory sparse: `from fastembed import SparseTextEmbedding;
-       SparseTextEmbedding("Qdrant/bm25")` i zapisuj je obok dense:
-       `vector={"dense": [...], "bm25": models.SparseVector(indices=..., values=...)}`.
-       Uwaga: model "Qdrant/bm25" domyślnie używa stemmera angielskiego – sprawdź parametr
-       `language` i porównaj wyniki dla polskiego tekstu.
-    4. Tutaj użyj Query API z fuzją:
-       `client.query_points(collection, prefetch=[models.Prefetch(query=dense, using="dense",
-       limit=20), models.Prefetch(query=sparse, using="bm25", limit=20)],
-       query=models.FusionQuery(fusion=models.Fusion.RRF), limit=k)`.
-    Jak sprawdzić: `make eval` przed i po – szczególnie pytania z numerami/nazwami.
-    """
-    raise NotImplementedError("TODO(hybrid): zobacz docstring hybrid_search()")
-
-
-def rerank(query: str, hits: list[Hit], k: int) -> list[Hit]:
-    """TODO(reranking): przesortuj kandydatów cross-encoderem `BAAI/bge-reranker-v2-m3`.
-
-    Dlaczego: bi-encoder (embedding) koduje pytanie i chunk osobno; cross-encoder czyta je
-    RAZEM, więc ocenia trafność dokładniej – ale jest wolny, dlatego stosujemy go tylko do
-    top-N (np. 20) kandydatów z retrievalu.
-
-    Co zrobić:
-    1. Wybierz backend: `fastembed.rerank.cross_encoder.TextCrossEncoder` (jeśli wspiera
-       ten model w Twojej wersji) albo `sentence-transformers` `CrossEncoder(...)` (cięższy, torch).
-    2. Policz `scores = model.rerank(query, [h.text for h in hits])`.
-    3. Zwróć `k` hitów o najwyższym score (nadpisz `Hit.score`).
-    4. W `retrieve()` pobieraj `k * 4` kandydatów i wywołuj `rerank`.
-    Jak sprawdzić: MRR w `make eval` powinien wzrosnąć; zmierz też narzut czasowy.
-    """
-    raise NotImplementedError("TODO(reranking): zobacz docstring rerank()")
 
 
 def rewrite_query(query: str, settings: Settings) -> str:

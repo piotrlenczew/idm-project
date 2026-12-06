@@ -11,6 +11,7 @@ from collections.abc import Callable
 import httpx
 from rich.console import Console
 
+from rag import bm25
 from rag.agent import SEARCH_DOCS_TOOL
 from rag.chunking import Chunk
 from rag.config import Settings
@@ -114,7 +115,9 @@ def check_rag(settings: Settings) -> str:
     client = get_client(settings.qdrant_url)
     vectors = embed_documents(texts, settings)
     ensure_collection(client, CHECK_COLLECTION, dim=len(vectors[0]), recreate=True)
-    upsert_chunks(client, CHECK_COLLECTION, chunks, vectors, settings.embed_model)
+    avg_len = bm25.average_length(texts)
+    sparse = [bm25.document_vector(t, avg_len) for t in texts]
+    upsert_chunks(client, CHECK_COLLECTION, chunks, vectors, settings.embed_model, sparse)
     try:
         result = answer_question(
             "W jakim języku napisano Qdranta?", settings, k=2, collection=CHECK_COLLECTION

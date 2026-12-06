@@ -16,6 +16,7 @@ import marko
 from marko import block
 from pypdf import PdfReader
 
+from rag import bm25
 from rag.chunking import Block, Chunk, chunk_blocks, drop_duplicate_blocks
 from rag.config import Settings, get_settings
 from rag.embeddings import embed_documents
@@ -166,11 +167,17 @@ def ingest(
     if not chunks:
         raise RuntimeError(f"Brak dokumentów do zaindeksowania w: {[str(p) for p in paths]}")
     t1 = time.perf_counter()
-    vectors = embed_documents([c.text for c in chunks], settings)
+    texts = [c.text for c in chunks]
+    vectors = embed_documents(texts, settings)
+    # avgdl liczymy z chunków tego ingestu – przy ingeście całego korpusu to średnia korpusu.
+    avg_len = bm25.average_length(texts)
+    sparse_vectors = [bm25.document_vector(t, avg_len) for t in texts]
     t2 = time.perf_counter()
     client = get_client(settings.qdrant_url)
     ensure_collection(client, collection, dim=len(vectors[0]), recreate=recreate)
-    upsert_chunks(client, collection, chunks, vectors, embed_model=settings.embed_model)
+    upsert_chunks(
+        client, collection, chunks, vectors, settings.embed_model, sparse_vectors=sparse_vectors
+    )
     t3 = time.perf_counter()
     return {
         "collection": collection,

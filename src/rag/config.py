@@ -16,6 +16,7 @@ from dotenv import load_dotenv
 
 STRUCTURED_OUTPUT_MODES = ("auto", "native", "tool", "prompt")
 CHUNKING_STRATEGIES = ("fixed", "recursive")
+RETRIEVAL_MODES = ("dense", "bm25", "hybrid")
 JUDGE_THINKING_LEVELS = ("minimal", "low", "medium", "high")
 
 
@@ -55,6 +56,12 @@ class Settings:
 
     # --- RAG ---
     top_k: int
+    # dense (embeddingi) | bm25 (leksykalnie) | hybrid (oba, fuzja RRF) – patrz `rag.retrieve`.
+    retrieval: str
+    # Ilu kandydatów pobiera każda metoda przed fuzją (hybrid) i rerankingiem.
+    retrieval_candidates: int
+    # Cross-encoder z FastEmbed do rerankingu kandydatów; pusty = bez rerankingu.
+    rerank_model: str
     chunking: str
     chunk_size: int
     chunk_overlap: int
@@ -85,6 +92,10 @@ class Settings:
                 f"JUDGE_THINKING_LEVEL={self.judge_thinking_level!r}; "
                 f"dozwolone: {JUDGE_THINKING_LEVELS}"
             )
+        if self.retrieval not in RETRIEVAL_MODES:
+            raise ValueError(f"RETRIEVAL={self.retrieval!r}; dozwolone: {RETRIEVAL_MODES}")
+        if self.retrieval_candidates < 1:
+            raise ValueError("RETRIEVAL_CANDIDATES musi być dodatnie (np. 20)")
         if self.chunk_overlap >= self.chunk_size:
             raise ValueError("CHUNK_OVERLAP musi być mniejszy niż CHUNK_SIZE")
 
@@ -123,6 +134,9 @@ def load_settings(env_file: str | None = ".env") -> Settings:
         qdrant_url=_env("QDRANT_URL", "http://localhost:6333"),
         collection=_env("COLLECTION", "docs"),
         top_k=int(_env("TOP_K", "5")),
+        retrieval=_env("RETRIEVAL", "dense"),
+        retrieval_candidates=int(_env("RETRIEVAL_CANDIDATES", "20")),
+        rerank_model=_env("RERANK_MODEL", ""),
         chunking=_env("CHUNKING", "recursive"),
         chunk_size=int(_env("CHUNK_SIZE", "800")),
         chunk_overlap=int(_env("CHUNK_OVERLAP", "120")),

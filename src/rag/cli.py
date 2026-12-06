@@ -90,6 +90,7 @@ def cmd_agent(args: argparse.Namespace) -> None:
 SHORT_HEADERS = {
     "mrr": "MRR",
     "ctx_chars": "ctx",
+    "retrieve_s": "tR[s]",
     "refusal_ok": "odm.",
     "citation_hit": "cyt.",
     "inline_cited": "[n]",
@@ -134,7 +135,10 @@ def cmd_eval(args: argparse.Namespace) -> None:
             *(format_cell(tag_summary.get(c)) for c in metric_cols),
         )
     console.print(table)
-    legend = "R@k = recall@k · MRR = mean reciprocal rank · ctx = znaki kontekstu w top-k"
+    legend = (
+        "R@k = recall@k · MRR = mean reciprocal rank · ctx = znaki kontekstu w top-k"
+        " · tR = czas retrievalu"
+    )
     if args.generate:
         legend += (
             " · odm. = poprawna odmowa/odpowiedź · cyt. = cytat z oczekiwanego źródła"
@@ -143,6 +147,11 @@ def cmd_eval(args: argparse.Namespace) -> None:
     console.print(f"[dim]{escape(legend)}[/]")
 
     label = f"{Path(args.golden).stem}_{args.collection or settings.collection}"
+    # Tryb retrievalu w nazwie pliku (dense to dotychczasowy domyślny – bez dopisku).
+    if settings.retrieval != "dense":
+        label += f"_{settings.retrieval}"
+    if settings.rerank_model:
+        label += "_rerank"
     if args.generate:
         label += f"_{settings.llm_model.replace(':', '-').replace('/', '-')}"
     path = save_results(results, settings, Path("eval/results"), label)

@@ -12,6 +12,7 @@ Metryki retrievalu (liczone tylko dla pytań z niepustym `source_ids`):
 - MRR (Mean Reciprocal Rank): średnia z 1/pozycja pierwszego trafnego chunka (0, gdy brak).
 - ctx_chars: ile znaków kontekstu trafia do modelu (top-k chunków) – przy porównywaniu
   strategii chunkingu recall@k ma sens tylko obok tego budżetu (większe chunki = wyższy recall).
+- retrieve_s: czas retrievalu (z fuzją i rerankingiem, jeśli włączone).
 
 Metryki generacji (`--generate`):
 - refusal_ok: model odpowiedział na pytanie z dokumentów / odmówił na pytanie spoza nich,
@@ -85,7 +86,9 @@ def evaluate(
     rows: list[dict[str, Any]] = []
     for item in items:
         row: dict[str, Any] = {"id": item.id, "question": item.question, "tags": item.tags}
+        t0 = time.perf_counter()
         hits: list[Hit] = retrieve(item.question, settings, k=max_k, collection=collection)
+        row["retrieve_s"] = round(time.perf_counter() - t0, 3)
         # Pobrane chunki – do analizy błędów bez ponownego retrievalu; model widział pierwsze
         # TOP_K z nich (cytowanie [n] = retrieved[n - 1]). Zamiast tekstu zapisujemy położenie
         # chunka w bloku (`start`, `length`) – tekst odtwarza się z korpusu.
@@ -140,7 +143,15 @@ def _mean(rows: list[dict[str, Any]], key: str) -> float | None:
 def summarize(rows: list[dict[str, Any]], ks: tuple[int, ...]) -> dict[str, Any]:
     """Średnie metryk po wszystkich pytaniach."""
     summary: dict[str, Any] = {"questions": len(rows)}
-    keys = ["mrr", "ctx_chars", "refusal_ok", "citation_hit", "inline_cited", "latency_s"]
+    keys = [
+        "mrr",
+        "ctx_chars",
+        "retrieve_s",
+        "refusal_ok",
+        "citation_hit",
+        "inline_cited",
+        "latency_s",
+    ]
     for key in [*(f"recall@{k}" for k in ks), *keys]:
         summary[key] = _mean(rows, key)
     return summary
