@@ -509,8 +509,6 @@ pokaże przebieg z generacją.
 
 ### Porównanie z E1
 
-<!-- Szablon: „…” uzupełnić po przebiegu z generacją (`--generate`) i ocenie sędziego. -->
-
 Końcowa konfiguracja E2 to E1 plus wszystkie przyjęte [poprawki](#poprawki): usunięcie
 powtarzających się chunków, wyszukiwanie hybrydowe, reranking i naprawa ligatur. Pozostałe
 ustawienia (model, embedding, prompt, chunking) są te same co w E1, więc różnice wynikają tylko
@@ -529,22 +527,22 @@ Przebieg (indeks zbudowany z tymi ustawieniami) i ocena sędziego:
 ```bash
 make ingest ARGS=--recreate
 make eval ARGS=--generate
-make judge ARGS="eval/<katalog>/<wyniki>.json --seed 0"
+make judge ARGS="eval/after_second_stage/<wyniki>.json --seed 0"
 ```
 
-Wyniki: [`eval/…/`](eval/…/README.md) (odpowiedzi, ustawienia w polu `config`, oceny sędziego
-i środowisko).
+Wyniki: [`eval/after_second_stage/`](eval/after_second_stage/README.md) (odpowiedzi, ustawienia
+w polu `config`, oceny sędziego i środowisko).
 
 Metryki automatyczne (E1 → E2):
 
 | | pytań | recall@1 | recall@5 | MRR | refusal_ok | citation_hit | inline_cited | kontekst [znaki] | czas [s] |
 |---|---|---|---|---|---|---|---|---|---|
-| **wszystkie** | 110 | 0.67 → … | 0.89 → … | 0.82 → … | 0.94 → … | 0.87 → … | 0.65 → … | 1436 → … | 3.04 → … |
-| easy | 80 | 0.74 → … | 0.96 → … | 0.83 → … | 0.96 → … | 0.89 → … | 0.61 → … | 1466 → … | 3.14 → … |
-| multi | 20 | 0.38 → … | 0.60 → … | 0.79 → … | 0.90 → … | 0.80 → … | 0.80 → … | 1296 → … | 3.23 → … |
-| out_of_scope | 10 | – | – | – | 0.80 → … | – | – | 1478 → … | 1.83 → … |
-| Missing Semester | 50 | 0.77 → … | 0.94 → … | 0.89 → … | 0.96 → … | 0.92 → … | 0.72 → … | 1650 → … | 2.99 → … |
-| MIT 6.0001 | 50 | 0.56 → … | 0.84 → … | 0.75 → … | 0.94 → … | 0.82 → … | 0.58 → … | 1214 → … | 3.33 → … |
+| **wszystkie** | 110 | 0.67 → 0.77 | 0.89 → 0.95 | 0.82 → 0.91 | 0.94 → 1.00 | 0.87 → 0.95 | 0.65 → 0.70 | 1436 → 1640 | 3.04 → 11.00 |
+| easy | 80 | 0.74 → 0.86 | 0.96 → 0.99 | 0.83 → 0.92 | 0.96 → 1.00 | 0.89 → 0.97 | 0.61 → 0.66 | 1466 → 1619 | 3.14 → 10.91 |
+| multi | 20 | 0.38 → 0.40 | 0.60 → 0.80 | 0.79 → 0.89 | 0.90 → 1.00 | 0.80 → 0.85 | 0.80 → 0.85 | 1296 → 1679 | 3.23 → 12.22 |
+| out_of_scope | 10 | – | – | – | 0.80 → 1.00 | – | – | 1478 → 1732 | 1.83 → 9.25 |
+| Missing Semester | 50 | 0.77 → 0.85 | 0.94 → 0.98 | 0.89 → 0.95 | 0.96 → 1.00 | 0.92 → 0.98 | 0.72 → 0.78 | 1650 → 1828 | 2.99 → 11.72 |
+| MIT 6.0001 | 50 | 0.56 → 0.69 | 0.84 → 0.92 | 0.75 → 0.87 | 0.94 → 1.00 | 0.82 → 0.92 | 0.58 → 0.62 | 1214 → 1435 | 3.33 → 10.63 |
 
 Poprawność według sędziego (E1 → E2). Po obu stronach ten sam sędzia i `seed` 0 – dla E1 to
 `*.judge-seed0.jsonl` z kalibracji, a nie ocena ręczna (różni się od niej w 2 pytaniach,
@@ -552,27 +550,57 @@ Poprawność według sędziego (E1 → E2). Po obu stronach ten sam sędzia i `s
 
 | | pytań | poprawna | błędna | poprawna odmowa |
 |---|---|---|---|---|
-| **wszystkie** | 110 | 81 (74%) → … | 19 (17%) → … | 10 (9%) → … |
-| easy | 80 | 73 (91%) → … | 7 (9%) → … | – |
-| multi | 20 | 8 (40%) → … | 12 (60%) → … | – |
-| out_of_scope | 10 | – | – | 10 (100%) → … |
-| Missing Semester | 50 | 41 (82%) → … | 9 (18%) → … | – |
-| MIT 6.0001 | 50 | 40 (80%) → … | 10 (20%) → … | – |
+| **wszystkie** | 110 | 81 (74%) → 88 (80%) | 19 (17%) → 12 (11%) | 10 (9%) → 10 (9%) |
+| easy | 80 | 73 (91%) → 75 (94%) | 7 (9%) → 5 (6%) | – |
+| multi | 20 | 8 (40%) → 13 (65%) | 12 (60%) → 7 (35%) | – |
+| out_of_scope | 10 | – | – | 10 (100%) → 10 (100%) |
+| Missing Semester | 50 | 41 (82%) → 46 (92%) | 9 (18%) → 4 (8%) | – |
+| MIT 6.0001 | 50 | 40 (80%) → 42 (84%) | 10 (20%) → 8 (16%) | – |
 
-Zmiany ocen między E1 a E2:
-- `błędna` → `poprawna` (…): …
-- `poprawna` → `błędna` (…): …
+Zmiany ocen między E1 a E2 (17 pytań, pozostałe 93 mają tę samą ocenę):
+- `błędna` → `poprawna` (12): `course-shell.md:easy-2`, `course-shell.md:easy-3`,
+  `debugging-profiling.md:multi-1`, `shipping-code.md:multi-1`, `version-control.md:multi-1`,
+  `Lec1.pdf:easy-1`, `Lec1.pdf:multi-1`, `Lec4.pdf:multi-1`, `Lec6.pdf:multi-1`,
+  `Lec8.pdf:easy-1`, `Lec10.pdf:multi-1`, `Lec11.pdf:easy-4`. W 8 z nich model dostał więcej
+  oczekiwanych źródeł niż w E1 (np. `Lec1.pdf:easy-1` i `Lec4.pdf:multi-1`: z żadnego na
+  wszystkie); w pozostałych 4 pokrycie się nie zmieniło, a zmieniła się reszta kontekstu albo
+  sama odpowiedź.
+- `poprawna` → `błędna` (5, wszystkie z MIT 6.0001): we wszystkich oczekiwane źródło było
+  w kontekście (na pozycji [1]) i model je cytował, więc to błędy generacji, nie retrievalu:
+  - `Lec10.pdf:easy-3` – model odmawia („kontekst nie podaje złożoności”), choć slajd z odpowiedzią
+    jest na [1],
+  - `Lec4.pdf:easy-1` – odpowiedź prawie identyczna jak w E1, ale bez słowa „abstraction”, o które
+    pytano,
+  - `Lec7.pdf:multi-1` – odpowiedź urwana w połowie (`raise ValueError(`),
+  - `Lec9.pdf:easy-1` – model pisze o złym stylu zamiast odpowiedzieć, że atrybut zostanie
+    utworzony,
+  - `Lec9.pdf:multi-1` – kontekst różni się od E1 dwoma slajdami (`p21`, `p23` zamiast `p9`,
+    `p11`), a model nazywa atrybuty proceduralne „class variables”.
 
-Czas: w E2 czas odpowiedzi obejmuje reranking na CPU (w pomiarach retrievalu ok. 6–7 s na
-pytanie). Porównanie czasu ma sens tylko przy tym samym sprzęcie i wersji Ollamy co w E1 –
-sprawdzić w środowisku przebiegu (`eval/first_version/README.md`): …
+Czas: odpowiedź trwa średnio 11,0 s zamiast 3,0 s. Większość różnicy to reranking na CPU
+(`retrieve_s` 7,2 s na pytanie); generacja wydłużyła się nieznacznie (ok. 3,9 s zamiast ok. 3,0 s)
+przez dłuższy kontekst. Oba przebiegi działały na tej samej Ollamie (0.40.15) i tym samym GPU.
 
 Wnioski:
-- **pytania `multi`** (najsłabszy punkt E1, 40% poprawnych według sędziego): …
-- **MIT 6.0001** (gorszy retrieval w E1): …
-- **cytowania i odmowy** (`citation_hit`, `inline_cited`, `refusal_ok`): …
-- **koszt** (czas odpowiedzi, dodatkowy model rerankera): …
-- **błędy, które zostały**, i kierunki dla E3: …
+- **pytania `multi`** (najsłabszy punkt E1): 40% → 65% poprawnych. Retrieval częściej daje oba
+  oczekiwane fragmenty (recall@5 0.60 → 0.80) i to on stoi za większością poprawionych pytań.
+  Recall@1 prawie się nie zmienił (0.38 → 0.40), bo przy dwóch źródłach na pierwszej pozycji
+  może być tylko jedno.
+- **MIT 6.0001** (gorszy retrieval w E1): recall@1 0.56 → 0.69, ale poprawność rośnie mniej
+  (80% → 84%), bo tu są wszystkie 5 pogorszeń – lepszy kontekst nie chroni przed błędami modelu
+  przy krótkich, punktowych slajdach.
+- **cytowania i odmowy**: `refusal_ok` 1.00 – model nie myli już odmowy z odpowiedzią (w E1
+  odmawiał w tekście, a mimo to podawał cytowania), `citation_hit` 0.87 → 0.95. `inline_cited`
+  rośnie tylko do 0.70 – znaczniki `[n]` w tekście zależą od promptu, którego w E2 nie
+  zmienialiśmy.
+- **koszt**: czas odpowiedzi ok. 3,6× dłuższy (reranking na CPU) i dodatkowy model (~0,6 GB).
+  Na laptopie 8–16 GB to akceptowalne do nauki z terminala, ale jest to największy koszt E2.
+- **błędy, które zostały** (12): w każdym model widział co najmniej połowę oczekiwanych źródeł
+  (7 – wszystkie, 5 pytań `multi` – jedno z dwóch). To głównie błędy generacji: pominięta część
+  pytania (5), sprzeczność z materiałem (3), niepotrzebna odmowa (2) i urwane odpowiedzi (2).
+  Kierunki dla E3: agent może doczytać brakujący fragment (`read_source`, drugie wyszukiwanie dla
+  drugiej części pytania `multi`), a poprawka promptu (znaczniki `[n]`, odpowiedź na każdą część
+  pytania) zostaje do zrobienia.
 
 ## Starter
 
