@@ -505,6 +505,64 @@ Decyzja: **stosujemy** – nie zmienia jakości retrievalu, a model dostaje w ko
 tekst („operations” zamiast „operaAons”), który cytuje w odpowiedzi. Czy to pomaga odpowiedziom,
 pokaże przebieg z generacją.
 
+### Porównanie z E1
+
+<!-- Szablon: „…” uzupełnić po przebiegu z generacją (`--generate`) i ocenie sędziego. -->
+
+Końcowa konfiguracja E2 to E1 plus wszystkie przyjęte poprawki: chunking `recursive` 600/100,
+`TOP_K=4`, `RETRIEVAL=hybrid`, `RERANK_MODEL=BAAI/bge-reranker-v2-m3-int8`,
+`FIX_PDF_LIGATURES=true`. Model (`qwen3.5:4b`, temperature 0), embedding i prompt są te same co
+w E1, więc różnice wynikają tylko z retrievalu i tekstu kontekstu.
+
+Przebieg (indeks zbudowany z `FIX_PDF_LIGATURES=true`) i ocena sędziego:
+
+```bash
+CHUNK_SIZE=600 CHUNK_OVERLAP=100 TOP_K=4 RETRIEVAL=hybrid   RERANK_MODEL=BAAI/bge-reranker-v2-m3-int8 FIX_PDF_LIGATURES=true make eval ARGS=--generate
+make judge ARGS="eval/<katalog>/<wyniki>.json --seed 0"
+```
+
+Wyniki: [`eval/…/`](eval/…/README.md) (odpowiedzi, ustawienia w polu `config`, oceny sędziego
+i środowisko).
+
+Metryki automatyczne (E1 → E2):
+
+| | pytań | recall@1 | recall@5 | MRR | refusal_ok | citation_hit | inline_cited | kontekst [znaki] | czas [s] |
+|---|---|---|---|---|---|---|---|---|---|
+| **wszystkie** | 110 | 0.67 → … | 0.89 → … | 0.82 → … | 0.94 → … | 0.87 → … | 0.65 → … | 1436 → … | 3.04 → … |
+| easy | 80 | 0.74 → … | 0.96 → … | 0.83 → … | 0.96 → … | 0.89 → … | 0.61 → … | 1466 → … | 3.14 → … |
+| multi | 20 | 0.38 → … | 0.60 → … | 0.79 → … | 0.90 → … | 0.80 → … | 0.80 → … | 1296 → … | 3.23 → … |
+| out_of_scope | 10 | – | – | – | 0.80 → … | – | – | 1478 → … | 1.83 → … |
+| Missing Semester | 50 | 0.77 → … | 0.94 → … | 0.89 → … | 0.96 → … | 0.92 → … | 0.72 → … | 1650 → … | 2.99 → … |
+| MIT 6.0001 | 50 | 0.56 → … | 0.84 → … | 0.75 → … | 0.94 → … | 0.82 → … | 0.58 → … | 1214 → … | 3.33 → … |
+
+Poprawność według sędziego (E1 → E2). Po obu stronach ten sam sędzia i `seed` 0 – dla E1 to
+`*.judge-seed0.jsonl` z kalibracji, a nie ocena ręczna (różni się od niej w 2 pytaniach,
+[kalibracja](#automatyczna-ocena-odpowiedzi-llm-as-a-judge)):
+
+| | pytań | poprawna | błędna | poprawna odmowa |
+|---|---|---|---|---|
+| **wszystkie** | 110 | 81 (74%) → … | 19 (17%) → … | 10 (9%) → … |
+| easy | 80 | 73 (91%) → … | 7 (9%) → … | – |
+| multi | 20 | 8 (40%) → … | 12 (60%) → … | – |
+| out_of_scope | 10 | – | – | 10 (100%) → … |
+| Missing Semester | 50 | 41 (82%) → … | 9 (18%) → … | – |
+| MIT 6.0001 | 50 | 40 (80%) → … | 10 (20%) → … | – |
+
+Zmiany ocen między E1 a E2:
+- `błędna` → `poprawna` (…): …
+- `poprawna` → `błędna` (…): …
+
+Czas: w E2 czas odpowiedzi obejmuje reranking na CPU (w pomiarach retrievalu ok. 6–7 s na
+pytanie). Porównanie czasu ma sens tylko przy tym samym sprzęcie i wersji Ollamy co w E1 –
+sprawdzić w środowisku przebiegu (`eval/first_version/README.md`): …
+
+Wnioski:
+- **pytania `multi`** (najsłabszy punkt E1, 40% poprawnych według sędziego): …
+- **MIT 6.0001** (gorszy retrieval w E1): …
+- **cytowania i odmowy** (`citation_hit`, `inline_cited`, `refusal_ok`): …
+- **koszt** (czas odpowiedzi, dodatkowy model rerankera): …
+- **błędy, które zostały**, i kierunki dla E3: …
+
 ## Starter
 
 Projekt jest forkiem startera RAG `idm-rag-starter` przygotowanego przez prowadzącego kurs.
