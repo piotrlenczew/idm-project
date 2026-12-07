@@ -359,6 +359,8 @@ poprawek.
 | [reranking cross-encoderem](#reranking-cross-encoderem) | 0.760 | 0.930 | 0.950 | 0.907 | 1639 | 6.9 | stosujemy |
 | [naprawa ligatur w PDF-ach](#naprawa-ligatur-w-pdf-ach) | 0.770 | 0.920 | 0.950 | 0.913 | 1640 | 5.9 | stosujemy |
 
+Wiersze z poprawkami są kumulatywne: każda kolejna jest mierzona razem z poprzednimi przyjętymi.
+
 Ustawienia w `.env` (domyślnie konfiguracja końcowa E2; E1 to `RETRIEVAL=dense`, puste
 `RERANK_MODEL`, `FIX_PDF_LIGATURES=false`). Po zmianie `FIX_PDF_LIGATURES` albo na kolekcji sprzed
 E2: `make ingest ARGS=--recreate`.
