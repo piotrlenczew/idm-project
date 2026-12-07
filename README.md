@@ -348,6 +348,7 @@ poprawek.
 | [usunięcie powtarzających się chunków](#usunięcie-powtarzających-się-chunków) | 0.665 | 0.845 | 0.900 | 0.831 | 1466 | 0.06 | stosujemy |
 | [wyszukiwanie hybrydowe (embeddingi + BM25)](#wyszukiwanie-hybrydowe-embeddingi--bm25) | 0.690 | 0.870 | 0.915 | 0.843 | 1559 | 0.06 | stosujemy |
 | [reranking cross-encoderem](#reranking-cross-encoderem) | 0.760 | 0.930 | 0.950 | 0.907 | 1639 | 6.9 | stosujemy |
+| [naprawa ligatur w PDF-ach](#naprawa-ligatur-w-pdf-ach) | 0.770 | 0.920 | 0.950 | 0.913 | 1640 | 5.9 | stosujemy |
 
 Wiersze z poprawkami są kumulatywne: każda kolejna jest mierzona razem z poprzednimi przyjętymi.
 
@@ -462,6 +463,105 @@ dłużej trwa każde `make ask`.
 
 Decyzja: **stosujemy** – największa poprawa jakości retrievalu w E2; czas odpowiedzi zmierzymy
 w przebiegu z generacją.
+
+#### Naprawa ligatur w PDF-ach
+
+Problem: w 4 z 12 PDF-ów MIT 6.0001 (`Lec6`, `Lec10`, `Lec11`, `Lec12`) ligatury „ti” i „ft”
+wyciągają się jako pojedyncze znaki: `operaAons`, `exponen;al`, `dicSonary`, `a_er`. Błąd jest
+w samych plikach – tabela ToUnicode fontu (PDF-y zapisane z PowerPointa przez Quartz na macOS)
+opisuje glif ligatury jako zwykły znak, np. w `Lec10` font Calibri-Light mapuje go na „A”. Każda
+biblioteka czytająca PDF dostaje ten sam tekst, więc zmiana parsera nie pomoże. Zepsute są
+właśnie słowa kluczowe wykładów o złożoności i rekurencji (function, iteration, exponential,
+induction), a w analizie błędów E1 ligatury były czynnikiem w 5 przypadkach (16, 18, 21, 23, 28).
+
+Zmiana (`normalize.py`, `ingest.load_corpus`, `FIX_PDF_LIGATURES=true`) – naprawa tekstu przed
+chunkingiem:
+- **mapowanie per plik**: znak zastępczy zależy od fontu (`A`, `S`, `;`, `!`, `E`, `_`), więc dla
+  każdego PDF-a sprawdzamy, która ligatura zamienia słowo z nietypowym znakiem w słowo ze
+  słownika całego korpusu (Markdown i PDF-y; słowo zepsute w jednym wykładzie bywa poprawne
+  w innym). Mapowanie przyjmujemy przy co najmniej 3 takich słowach,
+- **zamiana słowa**, gdy wynik jest w słowniku (`operaAons` → `operations`, `a_er` → `after`) albo
+  gdy znak stoi między małymi literami i nie jest `_` ani `!` (`memoizaAon` → `memoization`,
+  słowo spoza słownika). Słowa z innymi wielkimi literami (camelCase), identyfikatory
+  (`merge_sort`, `bisect_`) i interpunkcja (`break!`) zostają bez zmian.
+
+Wyuczone mapowania: `Lec6` `S` → ti; `Lec10` `A`, `!` → ti; `Lec11` `;` → ti; `Lec12` `A`, `E` →
+ti, `_` → ft. Razem 282 zamiany w 109 z 969 chunków; przejrzeliśmy całą listę
+(`uv run python scripts/show_blocks.py --ligatures`) i nie ma w niej fałszywych zamian. Zostają
+pojedyncze słowa ze znakiem na początku, których nie ma w słowniku (np. `!mer` – „timer”).
+Podział na bloki i `source_ids` się nie zmieniają, więc złoty zestaw zostaje bez zmian. Zmienia
+się tekst bloków, dlatego naprawa jest za flagą (domyślnie wyłączona): starsze przebiegi
+zachowują poprawne `start`/`length`, a `scripts/grade_answers.py` bierze flagę z pola `config`
+pliku wyników.
+
+Wynik ([`eval/ligatures/`](eval/ligatures/README.md)), kumulatywnie na rerankingu: zmieniły się
+4 pytania, wszystkie z MIT 6.0001 – 2 lepiej (`Lec11.pdf:easy-1` trafia na pozycję 1,
+`Lec7.pdf:easy-3` MRR 0.33 → 0.50), 2 gorzej (`Lec10.pdf:multi-1` i `Lec12.pdf:multi-1` tracą
+drugi oczekiwany slajd z top 3, ale nie z top 5). W średnich to szum (recall@1 +0.01, recall@3
+−0.01, MRR +0.006) – przy rerankingu właściwe chunki trafiały na czołowe pozycje już
+z zepsutymi słowami.
+
+Decyzja: **stosujemy** – nie zmienia jakości retrievalu, a model dostaje w kontekście czysty
+tekst („operations” zamiast „operaAons”), który cytuje w odpowiedzi. Czy to pomaga odpowiedziom,
+pokaże przebieg z generacją.
+
+### Porównanie z E1
+
+<!-- Szablon: „…” uzupełnić po przebiegu z generacją (`--generate`) i ocenie sędziego. -->
+
+Końcowa konfiguracja E2 to E1 plus wszystkie przyjęte poprawki: chunking `recursive` 600/100,
+`TOP_K=4`, `RETRIEVAL=hybrid`, `RERANK_MODEL=BAAI/bge-reranker-v2-m3-int8`,
+`FIX_PDF_LIGATURES=true`. Model (`qwen3.5:4b`, temperature 0), embedding i prompt są te same co
+w E1, więc różnice wynikają tylko z retrievalu i tekstu kontekstu.
+
+Przebieg (indeks zbudowany z `FIX_PDF_LIGATURES=true`) i ocena sędziego:
+
+```bash
+CHUNK_SIZE=600 CHUNK_OVERLAP=100 TOP_K=4 RETRIEVAL=hybrid   RERANK_MODEL=BAAI/bge-reranker-v2-m3-int8 FIX_PDF_LIGATURES=true make eval ARGS=--generate
+make judge ARGS="eval/<katalog>/<wyniki>.json --seed 0"
+```
+
+Wyniki: [`eval/…/`](eval/…/README.md) (odpowiedzi, ustawienia w polu `config`, oceny sędziego
+i środowisko).
+
+Metryki automatyczne (E1 → E2):
+
+| | pytań | recall@1 | recall@5 | MRR | refusal_ok | citation_hit | inline_cited | kontekst [znaki] | czas [s] |
+|---|---|---|---|---|---|---|---|---|---|
+| **wszystkie** | 110 | 0.67 → … | 0.89 → … | 0.82 → … | 0.94 → … | 0.87 → … | 0.65 → … | 1436 → … | 3.04 → … |
+| easy | 80 | 0.74 → … | 0.96 → … | 0.83 → … | 0.96 → … | 0.89 → … | 0.61 → … | 1466 → … | 3.14 → … |
+| multi | 20 | 0.38 → … | 0.60 → … | 0.79 → … | 0.90 → … | 0.80 → … | 0.80 → … | 1296 → … | 3.23 → … |
+| out_of_scope | 10 | – | – | – | 0.80 → … | – | – | 1478 → … | 1.83 → … |
+| Missing Semester | 50 | 0.77 → … | 0.94 → … | 0.89 → … | 0.96 → … | 0.92 → … | 0.72 → … | 1650 → … | 2.99 → … |
+| MIT 6.0001 | 50 | 0.56 → … | 0.84 → … | 0.75 → … | 0.94 → … | 0.82 → … | 0.58 → … | 1214 → … | 3.33 → … |
+
+Poprawność według sędziego (E1 → E2). Po obu stronach ten sam sędzia i `seed` 0 – dla E1 to
+`*.judge-seed0.jsonl` z kalibracji, a nie ocena ręczna (różni się od niej w 2 pytaniach,
+[kalibracja](#automatyczna-ocena-odpowiedzi-llm-as-a-judge)):
+
+| | pytań | poprawna | błędna | poprawna odmowa |
+|---|---|---|---|---|
+| **wszystkie** | 110 | 81 (74%) → … | 19 (17%) → … | 10 (9%) → … |
+| easy | 80 | 73 (91%) → … | 7 (9%) → … | – |
+| multi | 20 | 8 (40%) → … | 12 (60%) → … | – |
+| out_of_scope | 10 | – | – | 10 (100%) → … |
+| Missing Semester | 50 | 41 (82%) → … | 9 (18%) → … | – |
+| MIT 6.0001 | 50 | 40 (80%) → … | 10 (20%) → … | – |
+
+Zmiany ocen między E1 a E2:
+- `błędna` → `poprawna` (…): …
+- `poprawna` → `błędna` (…): …
+
+Czas: w E2 czas odpowiedzi obejmuje reranking na CPU (w pomiarach retrievalu ok. 6–7 s na
+pytanie). Porównanie czasu ma sens tylko przy tym samym sprzęcie i wersji Ollamy co w E1 –
+sprawdzić w środowisku przebiegu (`eval/first_version/README.md`): …
+
+Wnioski:
+- **pytania `multi`** (najsłabszy punkt E1, 40% poprawnych według sędziego): …
+- **MIT 6.0001** (gorszy retrieval w E1): …
+- **cytowania i odmowy** (`citation_hit`, `inline_cited`, `refusal_ok`): …
+- **koszt** (czas odpowiedzi, dodatkowy model rerankera): …
+- **błędy, które zostały**, i kierunki dla E3: …
 
 ## Starter
 
