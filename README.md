@@ -39,6 +39,10 @@ make ingest                             # chunking, embedding i zapis do Qdranta
 make ask Q="What is the difference between git fetch and git pull?"
 ```
 
+Domyślna konfiguracja to końcowa wersja E2 z rerankingiem: pierwsze zapytanie pobiera model
+rerankera (~0,6 GB do `.cache/fastembed/`), a odpowiedź trwa ok. 11 s (reranking na CPU).
+Szybciej, kosztem jakości retrievalu: puste `RERANK_MODEL=` w `.env` ([Poprawki](#poprawki)).
+
 Na słabym GPU z małą ilością VRAM Ollama może przerywać generację błędem
 `CUDA error: the launch timed out` (watchdog GPU w Windows). Wtedy pomaga uruchomienie Ollamy
 na CPU (`CUDA_VISIBLE_DEVICES=-1` w środowisku usługi Ollamy) – wolniej, ale stabilnie.
@@ -245,8 +249,9 @@ w polu `config`, ręczne oceny i środowisko). Konfiguracja: `qwen3.5:4b`, embed
 `qwen3-embedding:0.6b`, chunking `recursive` (600 znaków, overlap 100), `TOP_K=4`, temperature 0.
 `TOP_K=4` i `CHUNK_SIZE=600` to zalecenia startera dla laptopa z 8 GB RAM i `qwen3.5:4b` (profil S
 w [wymaganiach sprzętowych](README.starter.md#wymagania-sprzętowe)).
-To nie są wartości domyślne z `.env.example` (800 / 120 / `TOP_K=5`) – żeby odtworzyć pomiar, ustaw
-w `.env` `CHUNK_SIZE=600`, `CHUNK_OVERLAP=100`, `TOP_K=4` i zrób `make ingest ARGS=--recreate`.
+Wartości domyślne z `.env.example` to konfiguracja końcowa E2 (te same `TOP_K` i chunking, ale
+z poprawkami E2) – żeby odtworzyć pomiar E1, wyłącz poprawki w `.env` (`RETRIEVAL=dense`,
+`RERANK_MODEL=` – puste, `FIX_PDF_LIGATURES=false`) i zrób `make ingest ARGS=--recreate`.
 
 Metryki automatyczne:
 
@@ -354,14 +359,14 @@ poprawek.
 
 Wiersze z poprawkami są kumulatywne: każda kolejna jest mierzona razem z poprzednimi przyjętymi.
 
-Ustawienia dodane w E2 (w `.env`; domyślne wartości odtwarzają E1):
+Ustawienia dodane w E2 (w `.env`). Wartości domyślne to konfiguracja końcowa E2:
 
 | zmienna | domyślnie | opis |
 |---|---|---|
-| `RETRIEVAL` | `dense` | `dense` – embeddingi; `bm25` – wyszukiwanie leksykalne (`rag/bm25.py`); `hybrid` – obie listy połączone fuzją RRF (k = 60) |
+| `RETRIEVAL` | `hybrid` | `dense` – embeddingi; `bm25` – wyszukiwanie leksykalne (`rag/bm25.py`); `hybrid` – obie listy połączone fuzją RRF (k = 60) |
 | `RETRIEVAL_CANDIDATES` | `20` | ilu kandydatów pobiera każda metoda przed fuzją (`hybrid`) i rerankingiem |
-| `RERANK_MODEL` | – | cross-encoder z FastEmbed (CPU, ONNX), np. `BAAI/bge-reranker-v2-m3-int8`; puste = bez rerankingu. Pierwsze użycie pobiera model do `.cache/fastembed/` |
-| `FIX_PDF_LIGATURES` | `false` | naprawa zepsutych ligatur w PDF-ach (`operaAons` → `operations`); zmienia tekst bloków, więc po przełączeniu `make ingest ARGS=--recreate`. Podgląd zamian: `uv run python scripts/show_blocks.py --ligatures` |
+| `RERANK_MODEL` | `BAAI/bge-reranker-v2-m3-int8` | cross-encoder z FastEmbed (CPU, ONNX); puste = bez rerankingu. Pierwsze użycie pobiera model do `.cache/fastembed/` |
+| `FIX_PDF_LIGATURES` | `true` | naprawa zepsutych ligatur w PDF-ach (`operaAons` → `operations`); zmienia tekst bloków, więc po przełączeniu `make ingest ARGS=--recreate`. Podgląd zamian: `uv run python scripts/show_blocks.py --ligatures` |
 
 Kolekcja musi mieć wektor sparse `bm25` – kolekcję sprzed tej zmiany trzeba zbudować od nowa
 (`make ingest ARGS=--recreate`).
@@ -492,8 +497,8 @@ ti, `_` → ft. Razem 282 zamiany w 109 z 969 chunków; przejrzeliśmy całą li
 (`uv run python scripts/show_blocks.py --ligatures`) i nie ma w niej fałszywych zamian. Zostają
 pojedyncze słowa ze znakiem na początku, których nie ma w słowniku (np. `!mer` – „timer”).
 Podział na bloki i `source_ids` się nie zmieniają, więc złoty zestaw zostaje bez zmian. Zmienia
-się tekst bloków, dlatego naprawa jest za flagą (domyślnie wyłączona): starsze przebiegi
-zachowują poprawne `start`/`length`, a `scripts/grade_answers.py` bierze flagę z pola `config`
+się tekst bloków, dlatego naprawa jest za flagą: przebiegi zrobione bez niej (E1 i wcześniejsze
+poprawki) zachowują poprawne `start`/`length`, a `scripts/grade_answers.py` bierze flagę z pola `config`
 pliku wyników.
 
 Wynik ([`eval/ligatures/`](eval/ligatures/README.md)), kumulatywnie na rerankingu: zmieniły się
