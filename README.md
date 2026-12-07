@@ -243,6 +243,8 @@ oczekiwane wyniki pod odpowiedzi systemu.
 Przebieg zapisany w [`eval/first_version/`](eval/first_version/README.md) (wyniki, ustawienia
 w polu `config`, ręczne oceny i środowisko). Konfiguracja: `qwen3.5:4b`, embedding
 `qwen3-embedding:0.6b`, chunking `recursive` (600 znaków, overlap 100), `TOP_K=4`, temperature 0.
+`TOP_K=4` i `CHUNK_SIZE=600` to zalecenia startera dla laptopa z 8 GB RAM i `qwen3.5:4b` (profil S
+w [wymaganiach sprzętowych](README.starter.md#wymagania-sprzętowe)).
 To nie są wartości domyślne z `.env.example` (800 / 120 / `TOP_K=5`) – żeby odtworzyć pomiar, ustaw
 w `.env` `CHUNK_SIZE=600`, `CHUNK_OVERLAP=100`, `TOP_K=4` i zrób `make ingest ARGS=--recreate`.
 
@@ -509,15 +511,24 @@ pokaże przebieg z generacją.
 
 <!-- Szablon: „…” uzupełnić po przebiegu z generacją (`--generate`) i ocenie sędziego. -->
 
-Końcowa konfiguracja E2 to E1 plus wszystkie przyjęte poprawki: chunking `recursive` 600/100,
-`TOP_K=4`, `RETRIEVAL=hybrid`, `RERANK_MODEL=BAAI/bge-reranker-v2-m3-int8`,
-`FIX_PDF_LIGATURES=true`. Model (`qwen3.5:4b`, temperature 0), embedding i prompt są te same co
-w E1, więc różnice wynikają tylko z retrievalu i tekstu kontekstu.
+Końcowa konfiguracja E2 to E1 plus wszystkie przyjęte [poprawki](#poprawki): usunięcie
+powtarzających się chunków, wyszukiwanie hybrydowe, reranking i naprawa ligatur. Pozostałe
+ustawienia (model, embedding, prompt, chunking) są te same co w E1, więc różnice wynikają tylko
+z poprawek.
 
-Przebieg (indeks zbudowany z `FIX_PDF_LIGATURES=true`) i ocena sędziego:
+Poprawki włączone w `.env` (usunięcie powtarzających się chunków działa zawsze):
 
 ```bash
-CHUNK_SIZE=600 CHUNK_OVERLAP=100 TOP_K=4 RETRIEVAL=hybrid   RERANK_MODEL=BAAI/bge-reranker-v2-m3-int8 FIX_PDF_LIGATURES=true make eval ARGS=--generate
+RETRIEVAL=hybrid
+RERANK_MODEL=BAAI/bge-reranker-v2-m3-int8
+FIX_PDF_LIGATURES=true
+```
+
+Przebieg (indeks zbudowany z tymi ustawieniami) i ocena sędziego:
+
+```bash
+make ingest ARGS=--recreate
+make eval ARGS=--generate
 make judge ARGS="eval/<katalog>/<wyniki>.json --seed 0"
 ```
 
