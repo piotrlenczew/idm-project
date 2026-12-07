@@ -359,186 +359,69 @@ poprawek.
 | [reranking cross-encoderem](#reranking-cross-encoderem) | 0.760 | 0.930 | 0.950 | 0.907 | 1639 | 6.9 | stosujemy |
 | [naprawa ligatur w PDF-ach](#naprawa-ligatur-w-pdf-ach) | 0.770 | 0.920 | 0.950 | 0.913 | 1640 | 5.9 | stosujemy |
 
-Wiersze z poprawkami są kumulatywne: każda kolejna jest mierzona razem z poprzednimi przyjętymi.
-
-Ustawienia dodane w E2 (w `.env`). Wartości domyślne to konfiguracja końcowa E2:
+Ustawienia w `.env` (domyślnie konfiguracja końcowa E2; E1 to `RETRIEVAL=dense`, puste
+`RERANK_MODEL`, `FIX_PDF_LIGATURES=false`). Po zmianie `FIX_PDF_LIGATURES` albo na kolekcji sprzed
+E2: `make ingest ARGS=--recreate`.
 
 | zmienna | domyślnie | opis |
 |---|---|---|
-| `RETRIEVAL` | `hybrid` | `dense` – embeddingi; `bm25` – wyszukiwanie leksykalne (`rag/bm25.py`); `hybrid` – obie listy połączone fuzją RRF (k = 60) |
-| `RETRIEVAL_CANDIDATES` | `20` | ilu kandydatów pobiera każda metoda przed fuzją (`hybrid`) i rerankingiem |
-| `RERANK_MODEL` | `BAAI/bge-reranker-v2-m3-int8` | cross-encoder z FastEmbed (CPU, ONNX); puste = bez rerankingu. Pierwsze użycie pobiera model do `.cache/fastembed/` |
-| `FIX_PDF_LIGATURES` | `true` | naprawa zepsutych ligatur w PDF-ach (`operaAons` → `operations`); zmienia tekst bloków, więc po przełączeniu `make ingest ARGS=--recreate`. Podgląd zamian: `uv run python scripts/show_blocks.py --ligatures` |
-
-Kolekcja musi mieć wektor sparse `bm25` – kolekcję sprzed tej zmiany trzeba zbudować od nowa
-(`make ingest ARGS=--recreate`).
+| `RETRIEVAL` | `hybrid` | `dense` (embeddingi), `bm25` albo `hybrid` (oba) |
+| `RETRIEVAL_CANDIDATES` | `20` | kandydaci z każdej metody przed fuzją i rerankingiem |
+| `RERANK_MODEL` | `BAAI/bge-reranker-v2-m3-int8` | cross-encoder (FastEmbed, CPU); puste = bez rerankingu |
+| `FIX_PDF_LIGATURES` | `true` | naprawa ligatur w PDF-ach |
 
 #### Usunięcie powtarzających się chunków
 
-Problem: w E1 część miejsc w top-k zajmowały chunki, które nie wnoszą nic nowego:
-- **ten sam blok słowo w słowo** – strona licencyjna MIT OpenCourseWare jest ostatnią stroną
-  każdego z 12 PDF-ów; przy pytaniach z nazwą kursu kilka jej kopii wypychało właściwe slajdy
-  (przy `mit-6-0001/MIT6_0001F16_Lec1.pdf:easy-1` całe top 5 to kopie tej strony, recall@5 = 0;
-  po zmianie zostaje jedna, a właściwe slajdy są na pozycjach 2 i 5),
-- **chunk w całości zawarty w następnym** – błąd sklejania w chunkingu `recursive`: gdy po
-  krótkim kawałku (np. samym nagłówku `## The shell language (bash)`) szedł długi akapit, krótki
-  kawałek stawał się osobnym chunkiem, a potem jako overlap trafiał jeszcze raz na początek
-  następnego. Taki 28-znakowy chunk z samym nagłówkiem ma embedding bliski każdemu pytaniu
-  na dany temat.
+Część miejsc w kontekście zajmowały chunki bez nowej treści: strona licencyjna OCW, identyczna
+w każdym z 12 PDF-ów (przy `Lec1.pdf:easy-1` całe top 5 to jej kopie), i krótkie chunki – np. sam
+nagłówek – powtórzone w całości w overlapie następnego (błąd sklejania w chunkingu `recursive`).
+Teraz identyczny blok zostaje tylko raz, a krótki kawałek dokleja się do następnego. Żaden tekst
+nie znika z indeksu (985 → 969 chunków).
 
-Zmiana (`chunking.py`):
-- `_merge` nie zamyka chunka, który w całości zmieściłby się w overlapie – dokleja do niego
-  następny kawałek. Górna granica długości chunka się nie zmienia (`size` + `overlap` +
-  separator, tak jak wcześniej),
-- `drop_duplicate_blocks` (wywoływana w `ingest.build_chunks`) pomija blok – stronę PDF albo
-  sekcję Markdowna – którego cały tekst jest identyczny z wcześniejszym blokiem (zostaje pierwsza
-  kopia). Pomija zawsze cały blok, nigdy jego część.
-
-Żaden tekst nie znika z indeksu: każdy usunięty chunk jest w całości zawarty w innym. Fragmenty referencyjne (`source_ids`) się nie zmieniają, gdyż nie ma wśród nich usuniętych fragmentów. Korpus: 985 → 969 chunków.
-
-Wynik ([`eval/chunk_cleanup/`](eval/chunk_cleanup/README.md)): zmieniło się 5 pytań, wszystkie
-na lepsze, żadne na gorsze:
-
-| pytanie | recall@3 | recall@5 | MRR |
-|---|---|---|---|
-| `mit-6-0001/MIT6_0001F16_Lec1.pdf:easy-1` | 0 → 1 | 0 → 1 | 0 → 0.5 |
-| `missing-semester/course-shell.md:easy-4` | 0 → 1 | 1 | 0.25 → 0.33 |
-| `missing-semester/command-line-environment.md:multi-1` | 0 → 0.5 | 0.5 | 0.25 → 0.33 |
-| `missing-semester/course-shell.md:easy-3` | 1 | 1 | 0.33 → 0.5 |
-| `missing-semester/command-line-environment.md:multi-2` | 0.5 | 0.5 | 0.33 → 0.5 |
-
-Recall@1 się nie zmienił – usunięte chunki stały zwykle na pozycjach 2–4, więc właściwe fragmenty
-przesunęły się w obrębie top 3, a nie na pierwsze miejsce. Kontekst wydłużył się o 30 znaków,
-bo krótkie chunki zastąpiły pełne fragmenty.
-
-Decyzja: **stosujemy** – zysk jest mały, ale bez żadnego pogorszenia i bez utraty tekstu.
+Wynik ([`eval/chunk_cleanup/`](eval/chunk_cleanup/README.md)): 5 pytań lepiej, żadne gorzej.
+**Stosujemy.**
 
 #### Wyszukiwanie hybrydowe (embeddingi + BM25)
 
-Problem: embedding gubi dokładne słowa – rzadkie nazwy, komendy i flagi rozmywają się
-w wektorze „znaczenia”. Przykładem może być pytanie z projektorem
-`mit-6-0001/MIT6_0001F16_Lec4.pdf:multi-1`, gdzie żaden z dwóch
-oczekiwanych slajdów nie trafił do top 5.
+Embedding gubi dokładne słowa – rzadkie nazwy, komendy i flagi; np. przy pytaniu o przykład
+z projektorem (`Lec4.pdf:multi-1`) żaden z oczekiwanych slajdów nie trafił do top 5. Dodaliśmy
+BM25 jako wektor sparse w Qdrancie (`bm25.py`, bez dodatkowego modelu); obie metody zwracają po
+20 kandydatów, a listy łączy fuzja RRF.
 
-Zmiana (`bm25.py`, `retrieve.py`, `store.py`, `RETRIEVAL=hybrid`):
-- **BM25** (bag of words) jako wektor sparse `bm25` w Qdrancie obok wektora `dense`. Tokenizacja
-  jest prosta: małe litery, ciągi liter, cyfr i `_` (`-fsanitize=thread` → `fsanitize`, `thread`),
-  bez stemmingu i stop words. W chunku zapisujemy część wzoru BM25 zależną od liczby wystąpień
-  słowa i długości chunka (k1 = 1.2, b = 0.75), a IDF dolicza Qdrant z całej kolekcji – dzięki temu
-  nie potrzeba zewnętrznego modelu ani pobierania plików,
-- **fuzja RRF**: obie metody zwracają po 20 kandydatów, chunk dostaje 1 / (60 + pozycja) z każdej
-  listy, na której jest. Listy łączymy po pozycjach, a nie po wynikach, bo cosine similarity
-  i wynik BM25 mają nieporównywalne skale.
-
-Wynik ([`eval/hybrid/`](eval/hybrid/README.md)), względem poprzedniego stanu:
-19 pytań lepiej, 12 gorzej. Zysk jest mały w średnich (MRR +0.012), ale wyraźny dla pytań
-`multi`: recall@5 0.600 → 0.725, recall@3 0.475 → 0.650. Przypadek „exact” z projektorem
-(`Lec4.pdf:multi-1`) przechodzi z recall@5 = 0 na oba slajdy na pozycjach 1 i 2.
-
-Pogorszenia (np. `Lec7.pdf:easy-1` „How to catch different exceptions separately?”: właściwy
-slajd z [1] wypada poza top 5) biorą się z szumu BM25: bez stemmingu „exceptions” nie pasuje do
-„exception”, a częste słowa pytania („how”, „to”) dają punkty przypadkowym chunkom. Sam BM25 (bez
-embeddingów, przebieg dodatkowy) jest wyraźnie gorszy od embeddingów na MIT 6.0001 (recall@5
-0.86 → 0.67, m.in. przez zepsute ligatury w PDF-ach), a na Missing Semester wypada podobnie –
-dlatego tylko w połączeniu.
-
-Decyzja: **stosujemy** – poprawia pytania `multi`, najsłabszy punkt E1, kosztuje ułamek sekundy
-na pytanie i nie wymaga dodatkowego modelu. Ten sam indeks BM25 przyda się w E3 jako narzędzie
-`keyword_search`.
+Wynik ([`eval/hybrid/`](eval/hybrid/README.md)): 19 pytań lepiej, 12 gorzej. W średnich niewiele
+(MRR +0.012), ale pytania `multi` wyraźnie zyskują (recall@5 0.600 → 0.725), a pytanie
+z projektorem ma oba slajdy na pozycjach 1 i 2. Pogorszenia to szum BM25 bez stemmingu („exceptions”
+nie pasuje do „exception”); sam BM25 jest gorszy od embeddingów, więc tylko w połączeniu.
+**Stosujemy** – tani i pomaga pytaniom `multi`.
 
 #### Reranking cross-encoderem
 
-Problem: embedding koduje pytanie i chunk osobno, więc kolejność kandydatów bywa zła. Nie jest on w stanie uwzględnić relacji między chunkami, więc przykładowo dwa pytania o to samo mogą być bardziej podobne niż odpowiedź na pytanie.
+Embedding koduje pytanie i chunk osobno, więc właściwy chunk bywa wśród kandydatów, ale nisko.
+Cross-encoder (`BAAI/bge-reranker-v2-m3-int8`, ~0,6 GB, na CPU) czyta pytanie razem z każdym
+z 20 kandydatów i ustala nową kolejność.
 
-Zmiana (`rerank.py`, `RERANK_MODEL`): cross-encoder czyta pytanie razem z każdym z 20 kandydatów
-(`RETRIEVAL_CANDIDATES`) i ustala nową kolejność; do kontekstu trafia top-k. Model
-`BAAI/bge-reranker-v2-m3-int8` (568M parametrów, wersja int8, ~0,6 GB) działa lokalnie na CPU
-przez FastEmbed (ONNX Runtime) – Ollama nie ma endpointu do rerankingu. Przy pierwszym użyciu
-model pobiera się do `.cache/fastembed/`.
-
-Wynik ([`eval/rerank/`](eval/rerank/README.md)), kumulatywnie na wyszukiwaniu hybrydowym:
-23 pytania lepiej, 10 gorzej. To największy zysk w E2: recall@1 0.690 → 0.760, recall@3
-0.870 → 0.930, MRR 0.843 → 0.907; dla MIT 6.0001 recall@1 0.60 → 0.67, dla pytań `multi`
-recall@5 0.725 → 0.800. Reranking usuwa też większość pogorszeń z BM25 (`Lec7.pdf:easy-1`,
-`Lec3.pdf:easy-1`, `Lec10.pdf:easy-3` wracają na pozycję 1).
-
-Wariant dodatkowy – reranking bez BM25 (`RETRIEVAL=dense`): recall@1 0.755, recall@3 0.920,
-recall@5 0.935, MRR 0.904. Przy rerankingu BM25 wnosi już niewiele w średnich (recall@1–5
-+0.005–0.015, czyli 1–2 pytania), ale nadal pomaga pytaniom `multi` (recall@3
-0.700 → 0.750, recall@5 0.725 → 0.800).
-
-Koszt: ~7 s retrievalu na pytanie (8 rdzeni CPU w WSL2) zamiast poniżej 0,1 s – tyle samo
-dłużej trwa każde `make ask`.
-
-Decyzja: **stosujemy** – największa poprawa jakości retrievalu w E2; czas odpowiedzi zmierzymy
-w przebiegu z generacją.
+Wynik ([`eval/rerank/`](eval/rerank/README.md)): największy zysk w E2 – 23 pytania lepiej,
+10 gorzej, recall@1 0.690 → 0.760, MRR 0.843 → 0.907; znikają też prawie wszystkie pogorszenia
+z BM25. Reranking bez BM25 daje w średnich prawie to samo, ale z BM25 pytania `multi` wypadają
+lepiej (recall@5 0.725 → 0.800). Koszt: ok. 7 s retrievalu na pytanie. **Stosujemy.**
 
 #### Naprawa ligatur w PDF-ach
 
-Problem: w 4 z 12 PDF-ów MIT 6.0001 (`Lec6`, `Lec10`, `Lec11`, `Lec12`) ligatury „ti” i „ft”
-wyciągają się jako pojedyncze znaki: `operaAons`, `exponen;al`, `dicSonary`, `a_er`. Błąd jest
-w samych plikach – tabela ToUnicode fontu (PDF-y zapisane z PowerPointa przez Quartz na macOS)
-opisuje glif ligatury jako zwykły znak, np. w `Lec10` font Calibri-Light mapuje go na „A”. Każda
-biblioteka czytająca PDF dostaje ten sam tekst, więc zmiana parsera nie pomoże. Zepsute są
-właśnie słowa kluczowe wykładów o złożoności i rekurencji (function, iteration, exponential,
-induction), a w analizie błędów E1 ligatury były czynnikiem w 5 przypadkach (16, 18, 21, 23, 28).
+W 4 PDF-ach MIT 6.0001 ligatury „ti” i „ft” wyciągają się jako pojedyncze znaki (`operaAons`,
+`exponen;al`, `a_er`). Błąd jest w samych plikach (tabela znaków fontu), więc inny parser nie
+pomoże. Dla każdego PDF-a ustalamy, który znak zastępuje ligaturę (słowo po zamianie musi być
+w słowniku korpusu), i naprawiamy tekst przed chunkingiem: 282 zamiany, bez fałszywych (podgląd:
+`uv run python scripts/show_blocks.py --ligatures`). `source_ids` się nie zmieniają.
 
-Zmiana (`normalize.py`, `ingest.load_corpus`, `FIX_PDF_LIGATURES=true`) – naprawa tekstu przed
-chunkingiem:
-- **mapowanie per plik**: znak zastępczy zależy od fontu (`A`, `S`, `;`, `!`, `E`, `_`), więc dla
-  każdego PDF-a sprawdzamy, która ligatura zamienia słowo z nietypowym znakiem w słowo ze
-  słownika całego korpusu (Markdown i PDF-y; słowo zepsute w jednym wykładzie bywa poprawne
-  w innym). Mapowanie przyjmujemy przy co najmniej 3 takich słowach,
-- **zamiana słowa**, gdy wynik jest w słowniku (`operaAons` → `operations`, `a_er` → `after`) albo
-  gdy znak stoi między małymi literami i nie jest `_` ani `!` (`memoizaAon` → `memoization`,
-  słowo spoza słownika). Słowa z innymi wielkimi literami (camelCase), identyfikatory
-  (`merge_sort`, `bisect_`) i interpunkcja (`break!`) zostają bez zmian.
-
-Wyuczone mapowania: `Lec6` `S` → ti; `Lec10` `A`, `!` → ti; `Lec11` `;` → ti; `Lec12` `A`, `E` →
-ti, `_` → ft. Razem 282 zamiany w 109 z 969 chunków; przejrzeliśmy całą listę
-(`uv run python scripts/show_blocks.py --ligatures`) i nie ma w niej fałszywych zamian. Zostają
-pojedyncze słowa ze znakiem na początku, których nie ma w słowniku (np. `!mer` – „timer”).
-Podział na bloki i `source_ids` się nie zmieniają, więc złoty zestaw zostaje bez zmian. Zmienia
-się tekst bloków, dlatego naprawa jest za flagą: przebiegi zrobione bez niej (E1 i wcześniejsze
-poprawki) zachowują poprawne `start`/`length`, a `scripts/grade_answers.py` bierze flagę z pola `config`
-pliku wyników.
-
-Wynik ([`eval/ligatures/`](eval/ligatures/README.md)), kumulatywnie na rerankingu: zmieniły się
-4 pytania, wszystkie z MIT 6.0001 – 2 lepiej (`Lec11.pdf:easy-1` trafia na pozycję 1,
-`Lec7.pdf:easy-3` MRR 0.33 → 0.50), 2 gorzej (`Lec10.pdf:multi-1` i `Lec12.pdf:multi-1` tracą
-drugi oczekiwany slajd z top 3, ale nie z top 5). W średnich to szum (recall@1 +0.01, recall@3
-−0.01, MRR +0.006) – przy rerankingu właściwe chunki trafiały na czołowe pozycje już
-z zepsutymi słowami.
-
-Decyzja: **stosujemy** – nie zmienia jakości retrievalu, a model dostaje w kontekście czysty
-tekst („operations” zamiast „operaAons”), który cytuje w odpowiedzi. Czy to pomaga odpowiedziom,
-pokaże przebieg z generacją.
+Wynik ([`eval/ligatures/`](eval/ligatures/README.md)): 2 pytania lepiej, 2 gorzej – przy
+rerankingu właściwe chunki były wysoko już z zepsutymi słowami. **Stosujemy**, bo model dostaje
+w kontekście czysty tekst.
 
 ### Porównanie z E1
 
-Końcowa konfiguracja E2 to E1 plus wszystkie przyjęte [poprawki](#poprawki): usunięcie
-powtarzających się chunków, wyszukiwanie hybrydowe, reranking i naprawa ligatur. Pozostałe
-ustawienia (model, embedding, prompt, chunking) są te same co w E1, więc różnice wynikają tylko
-z poprawek.
-
-Poprawki włączone w `.env` (usunięcie powtarzających się chunków działa zawsze):
-
-```bash
-RETRIEVAL=hybrid
-RERANK_MODEL=BAAI/bge-reranker-v2-m3-int8
-FIX_PDF_LIGATURES=true
-```
-
-Przebieg (indeks zbudowany z tymi ustawieniami) i ocena sędziego:
-
-```bash
-make ingest ARGS=--recreate
-make eval ARGS=--generate
-make judge ARGS="eval/after_second_stage/<wyniki>.json --seed 0"
-```
-
-Wyniki: [`eval/after_second_stage/`](eval/after_second_stage/README.md) (odpowiedzi, ustawienia
-w polu `config`, oceny sędziego i środowisko).
+Końcowa konfiguracja E2 to E1 z czterema poprawkami powyżej; model, embedding, prompt i chunking
+są bez zmian. Przebieg z generacją i oceną sędziego:
+[`eval/after_second_stage/`](eval/after_second_stage/README.md).
 
 Metryki automatyczne (E1 → E2):
 
@@ -551,9 +434,7 @@ Metryki automatyczne (E1 → E2):
 | Missing Semester | 50 | 0.77 → 0.85 | 0.94 → 0.98 | 0.89 → 0.95 | 0.96 → 1.00 | 0.92 → 0.98 | 0.72 → 0.78 | 1650 → 1828 | 2.99 → 11.72 |
 | MIT 6.0001 | 50 | 0.56 → 0.69 | 0.84 → 0.92 | 0.75 → 0.87 | 0.94 → 1.00 | 0.82 → 0.92 | 0.58 → 0.62 | 1214 → 1435 | 3.33 → 10.63 |
 
-Poprawność według sędziego (E1 → E2). Po obu stronach ten sam sędzia i `seed` 0 – dla E1 to
-`*.judge-seed0.jsonl` z kalibracji, a nie ocena ręczna (różni się od niej w 2 pytaniach,
-[kalibracja](#automatyczna-ocena-odpowiedzi-llm-as-a-judge)):
+Poprawność według sędziego (E1 → E2; dla E1 też ocena sędziego, nie ręczna):
 
 | | pytań | poprawna | błędna | poprawna odmowa |
 |---|---|---|---|---|
@@ -564,50 +445,20 @@ Poprawność według sędziego (E1 → E2). Po obu stronach ten sam sędzia i `s
 | Missing Semester | 50 | 41 (82%) → 46 (92%) | 9 (18%) → 4 (8%) | – |
 | MIT 6.0001 | 50 | 40 (80%) → 42 (84%) | 10 (20%) → 8 (16%) | – |
 
-Zmiany ocen między E1 a E2 (17 pytań, pozostałe 93 mają tę samą ocenę):
-- `błędna` → `poprawna` (12): `course-shell.md:easy-2`, `course-shell.md:easy-3`,
-  `debugging-profiling.md:multi-1`, `shipping-code.md:multi-1`, `version-control.md:multi-1`,
-  `Lec1.pdf:easy-1`, `Lec1.pdf:multi-1`, `Lec4.pdf:multi-1`, `Lec6.pdf:multi-1`,
-  `Lec8.pdf:easy-1`, `Lec10.pdf:multi-1`, `Lec11.pdf:easy-4`. W 8 z nich model dostał więcej
-  oczekiwanych źródeł niż w E1 (np. `Lec1.pdf:easy-1` i `Lec4.pdf:multi-1`: z żadnego na
-  wszystkie); w pozostałych 4 pokrycie się nie zmieniło, a zmieniła się reszta kontekstu albo
-  sama odpowiedź.
-- `poprawna` → `błędna` (5, wszystkie z MIT 6.0001): we wszystkich oczekiwane źródło było
-  w kontekście (na pozycji [1]) i model je cytował, więc to błędy generacji, nie retrievalu:
-  - `Lec10.pdf:easy-3` – model odmawia („kontekst nie podaje złożoności”), choć slajd z odpowiedzią
-    jest na [1],
-  - `Lec4.pdf:easy-1` – odpowiedź prawie identyczna jak w E1, ale bez słowa „abstraction”, o które
-    pytano,
-  - `Lec7.pdf:multi-1` – odpowiedź urwana w połowie (`raise ValueError(`),
-  - `Lec9.pdf:easy-1` – model pisze o złym stylu zamiast odpowiedzieć, że atrybut zostanie
-    utworzony,
-  - `Lec9.pdf:multi-1` – kontekst różni się od E1 dwoma slajdami (`p21`, `p23` zamiast `p9`,
-    `p11`), a model nazywa atrybuty proceduralne „class variables”.
-
-Czas: odpowiedź trwa średnio 11,0 s zamiast 3,0 s. Większość różnicy to reranking na CPU
-(`retrieve_s` 7,2 s na pytanie); generacja wydłużyła się nieznacznie (ok. 3,9 s zamiast ok. 3,0 s)
-przez dłuższy kontekst. Oba przebiegi działały na tej samej Ollamie (0.40.15) i tym samym GPU.
+12 pytań się poprawiło (w 8 z nich model dostał więcej oczekiwanych źródeł), 5 pogorszyło –
+wszystkie z MIT 6.0001 i wszystkie z oczekiwanym slajdem na pozycji [1], więc to błędy
+generacji (niepotrzebna odmowa, urwana odpowiedź, odpowiedź obok pytania).
 
 Wnioski:
-- **pytania `multi`** (najsłabszy punkt E1): 40% → 65% poprawnych. Retrieval częściej daje oba
-  oczekiwane fragmenty (recall@5 0.60 → 0.80) i to on stoi za większością poprawionych pytań.
-  Recall@1 prawie się nie zmienił (0.38 → 0.40), bo przy dwóch źródłach na pierwszej pozycji
-  może być tylko jedno.
-- **MIT 6.0001** (gorszy retrieval w E1): recall@1 0.56 → 0.69, ale poprawność rośnie mniej
-  (80% → 84%), bo tu są wszystkie 5 pogorszeń – lepszy kontekst nie chroni przed błędami modelu
-  przy krótkich, punktowych slajdach.
-- **cytowania i odmowy**: `refusal_ok` 1.00 – model nie myli już odmowy z odpowiedzią (w E1
-  odmawiał w tekście, a mimo to podawał cytowania), `citation_hit` 0.87 → 0.95. `inline_cited`
-  rośnie tylko do 0.70 – znaczniki `[n]` w tekście zależą od promptu, którego w E2 nie
-  zmienialiśmy.
-- **koszt**: czas odpowiedzi ok. 3,6× dłuższy (reranking na CPU) i dodatkowy model (~0,6 GB).
-  Na laptopie 8–16 GB to akceptowalne do nauki z terminala, ale jest to największy koszt E2.
-- **błędy, które zostały** (12): w każdym model widział co najmniej połowę oczekiwanych źródeł
-  (7 – wszystkie, 5 pytań `multi` – jedno z dwóch). To głównie błędy generacji: pominięta część
-  pytania (5), sprzeczność z materiałem (3), niepotrzebna odmowa (2) i urwane odpowiedzi (2).
-  Kierunki dla E3: agent może doczytać brakujący fragment (`read_source`, drugie wyszukiwanie dla
-  drugiej części pytania `multi`), a poprawka promptu (znaczniki `[n]`, odpowiedź na każdą część
-  pytania) zostaje do zrobienia.
+- **pytania `multi`**: 40% → 65% poprawnych, głównie dlatego, że retrieval częściej daje oba
+  fragmenty (recall@5 0.60 → 0.80),
+- **odmowy i cytowania**: `refusal_ok` 1.00, `citation_hit` 0.95; znaczniki `[n]` w tekście ma
+  wciąż tylko 70% odpowiedzi – to sprawa promptu, którego nie zmienialiśmy,
+- **koszt**: odpowiedź trwa 11 s zamiast 3 s, głównie przez reranking na CPU,
+- **pozostałe błędy** (12): w każdym model widział co najmniej połowę oczekiwanych źródeł, więc
+  to głównie błędy generacji (pominięta część pytania, sprzeczność z materiałem, odmowa, urwana
+  odpowiedź). W E3 agent może doczytać brakujący fragment albo osobno wyszukać drugą część
+  pytania `multi`.
 
 ## Starter
 
