@@ -17,8 +17,10 @@ Etapy projektu:
 
 1. **E1 – system bazowy** (zrobione, [opis niżej](#etap-1-system-bazowy)): działający end-to-end
    na przykładowych materiałach, zestaw testowy (110 pytań) i pierwszy pomiar,
-2. **E2 – poprawa jakości**: retrieval, chunking, prompt, parsowanie PDF; pomiar na tym samym
-   zestawie i porównanie z E1,
+2. **E2 – poprawa jakości** (zrobione, [opis niżej](#etap-2-poprawa-jakości)): automatyczna ocena
+   odpowiedzi (LLM-as-a-judge), poprawki retrievalu, chunkingu i parsowania PDF (usunięcie
+   powtarzających się chunków, wyszukiwanie hybrydowe, reranking, naprawa ligatur; prompt bez
+   zmian); pomiar na tym samym zestawie i porównanie z E1,
 3. **E3 – agent z tool callingiem**: model sam wybiera narzędzia; porównanie z E2 na tym samym
    zestawie.
 

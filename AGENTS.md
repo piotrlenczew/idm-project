@@ -16,8 +16,9 @@ Wykłady Missing Semester 2026 i MIT 6.0001 to przykładowy zestaw materiałów 
 Etapy projektu:
 1. E1 – system bazowy: działający end-to-end, zestaw testowy i pierwszy pomiar (zrobione,
    przebieg w `eval/first_version/`),
-2. E2 – poprawa jakości (retrieval, chunking, prompt, parsowanie PDF), ocena odpowiedzi przy pomocy LLM-as-a-judge,
-   porównanie z E1,
+2. E2 – poprawa jakości (retrieval, chunking, parsowanie PDF; prompt bez zmian), ocena odpowiedzi
+   przy pomocy LLM-as-a-judge, porównanie z E1 (zrobione, poprawki w `eval/chunk_cleanup/`,
+   `eval/hybrid/`, `eval/rerank/`, `eval/ligatures/`, przebieg końcowy w `eval/after_second_stage/`),
 3. E3 – agent z tool callingiem (model sam wybiera narzędzia; plan narzędzi w README),
    porównanie z E2 na tym samym zestawie.
 
