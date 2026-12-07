@@ -347,7 +347,7 @@ poprawek.
 | E1 (punkt odniesienia) | 0.665 | 0.820 | 0.890 | 0.821 | 1436 | – | – |
 | [usunięcie powtarzających się chunków](#usunięcie-powtarzających-się-chunków) | 0.665 | 0.845 | 0.900 | 0.831 | 1466 | 0.06 | stosujemy |
 | [wyszukiwanie hybrydowe (embeddingi + BM25)](#wyszukiwanie-hybrydowe-embeddingi--bm25) | 0.690 | 0.870 | 0.915 | 0.843 | 1559 | 0.06 | stosujemy |
-| [reranking cross-encoderem](#reranking-cross-encoderem) | 0.750 | 0.930 | 0.945 | 0.903 | 1626 | 11.1 | stosujemy |
+| [reranking cross-encoderem](#reranking-cross-encoderem) | 0.760 | 0.930 | 0.950 | 0.907 | 1639 | 6.9 | stosujemy |
 
 Wiersze z poprawkami są kumulatywne: każda kolejna jest mierzona razem z poprzednimi przyjętymi.
 
@@ -447,17 +447,17 @@ przez FastEmbed (ONNX Runtime) – Ollama nie ma endpointu do rerankingu. Przy p
 model pobiera się do `.cache/fastembed/`.
 
 Wynik ([`eval/rerank/`](eval/rerank/README.md)), kumulatywnie na wyszukiwaniu hybrydowym:
-22 pytania lepiej, 7 gorzej. To największy zysk w E2: recall@1 0.690 → 0.750, recall@3
-0.865 → 0.930, MRR 0.844 → 0.903; dla MIT 6.0001 recall@1 0.60 → 0.69, dla pytań `multi`
-recall@5 0.725 → 0.775. Reranking usuwa też większość pogorszeń z BM25 (`Lec7.pdf:easy-1`,
+23 pytania lepiej, 10 gorzej. To największy zysk w E2: recall@1 0.690 → 0.760, recall@3
+0.870 → 0.930, MRR 0.843 → 0.907; dla MIT 6.0001 recall@1 0.60 → 0.67, dla pytań `multi`
+recall@5 0.725 → 0.800. Reranking usuwa też większość pogorszeń z BM25 (`Lec7.pdf:easy-1`,
 `Lec3.pdf:easy-1`, `Lec10.pdf:easy-3` wracają na pozycję 1).
 
-Wariant dodatkowy – reranking bez BM25 (`RETRIEVAL=dense`): recall@1 0.765, recall@3 0.905,
-recall@5 0.935, MRR 0.902. Przy rerankingu BM25 wnosi już niewiele w średnich (recall@3/5
-+0.01–0.025, recall@1 −0.015, czyli 1–3 pytania), ale nadal pomaga pytaniom `multi` (recall@3
-0.675 → 0.750, recall@5 0.725 → 0.775).
+Wariant dodatkowy – reranking bez BM25 (`RETRIEVAL=dense`): recall@1 0.755, recall@3 0.920,
+recall@5 0.935, MRR 0.904. Przy rerankingu BM25 wnosi już niewiele w średnich (recall@1–5
++0.005–0.015, czyli 1–2 pytania), ale nadal pomaga pytaniom `multi` (recall@3
+0.700 → 0.750, recall@5 0.725 → 0.800).
 
-Koszt: ~11 s retrievalu na pytanie (4 rdzenie CPU w WSL2) zamiast poniżej 1 s – tyle samo
+Koszt: ~7 s retrievalu na pytanie (8 rdzeni CPU w WSL2) zamiast poniżej 0,1 s – tyle samo
 dłużej trwa każde `make ask`.
 
 Decyzja: **stosujemy** – największa poprawa jakości retrievalu w E2; czas odpowiedzi zmierzymy

@@ -11,22 +11,22 @@ aplikacji (modele, `TOP_K`, chunking, `RETRIEVAL`, `RERANK_MODEL`…) są w polu
 
 | plik | `RETRIEVAL` | po co |
 |---|---|---|
-| `20261206-195139_golden_docs_hybrid_rerank.json` | `hybrid` | mierzona poprawka (kumulatywnie, na przyjętym [`hybrid`](../hybrid/README.md)) |
-| `20261206-193115_golden_docs_rerank.json` | `dense` | dodatkowo: reranking bez BM25 |
+| `20261207-154317_golden_docs_hybrid_rerank.json` | `hybrid` | mierzona poprawka (kumulatywnie, na przyjętym [`hybrid`](../hybrid/README.md)) |
+| `20261207-155715_golden_docs_rerank.json` | `dense` | dodatkowo: reranking bez BM25 |
 
-Indeks ten sam co w [`eval/hybrid/`](../hybrid/README.md). Przebiegi wykonano na kodzie przed
-commitem `93c13f0`, który ten kod zawiera bez zmian (po pomiarze nie zmieniono żadnego pliku
-w `src/`).
+Indeks i środowisko te same co w [`eval/hybrid/`](../hybrid/README.md). Przebiegi powtórzono w tym
+środowisku, bo pierwszy pomiar (Ollama 0.40.16, inna konfiguracja sprzętu) dawał nieco inne
+embeddingi, a więc i innych kandydatów do rerankingu.
 
 ## Środowisko
 
 | co | wartość |
 |---|---|
-| commit kodu | `93c13f0` |
-| Ollama | 0.40.16 |
+| commit kodu | `d02c5af` |
+| Ollama | 0.40.15 |
 | LLM | nieużywany (bez `--generate`) |
 | embedding | `qwen3-embedding:0.6b` (Q8_0), digest `ac6da0dfba84` |
 | reranker | `BAAI/bge-reranker-v2-m3-int8` (FastEmbed, ONNX Runtime, CPU) |
-| sprzęt | GPU NVIDIA (CUDA) z 6 GB VRAM, 6 GB RAM i 4 rdzenie CPU dla WSL2 |
+| sprzęt | GPU NVIDIA (CUDA) z 6 GB VRAM, 8 GB RAM i 8 rdzeni CPU dla WSL2 |
 | system | Windows 11 + WSL2 (Ubuntu 24.04) |
-| data | 6 grudnia 2026 |
+| data | 7 grudnia 2026 |
