@@ -348,6 +348,7 @@ poprawek.
 | [usunięcie powtarzających się chunków](#usunięcie-powtarzających-się-chunków) | 0.665 | 0.845 | 0.900 | 0.831 | 1466 | 0.06 | stosujemy |
 | [wyszukiwanie hybrydowe (embeddingi + BM25)](#wyszukiwanie-hybrydowe-embeddingi--bm25) | 0.690 | 0.870 | 0.915 | 0.843 | 1559 | 0.06 | stosujemy |
 | [reranking cross-encoderem](#reranking-cross-encoderem) | 0.760 | 0.930 | 0.950 | 0.907 | 1639 | 6.9 | stosujemy |
+| [naprawa ligatur w PDF-ach](#naprawa-ligatur-w-pdf-ach) | 0.770 | 0.920 | 0.950 | 0.913 | 1640 | 5.9 | stosujemy |
 
 Wiersze z poprawkami są kumulatywne: każda kolejna jest mierzona razem z poprzednimi przyjętymi.
 
@@ -462,6 +463,47 @@ dłużej trwa każde `make ask`.
 
 Decyzja: **stosujemy** – największa poprawa jakości retrievalu w E2; czas odpowiedzi zmierzymy
 w przebiegu z generacją.
+
+#### Naprawa ligatur w PDF-ach
+
+Problem: w 4 z 12 PDF-ów MIT 6.0001 (`Lec6`, `Lec10`, `Lec11`, `Lec12`) ligatury „ti” i „ft”
+wyciągają się jako pojedyncze znaki: `operaAons`, `exponen;al`, `dicSonary`, `a_er`. Błąd jest
+w samych plikach – tabela ToUnicode fontu (PDF-y zapisane z PowerPointa przez Quartz na macOS)
+opisuje glif ligatury jako zwykły znak, np. w `Lec10` font Calibri-Light mapuje go na „A”. Każda
+biblioteka czytająca PDF dostaje ten sam tekst, więc zmiana parsera nie pomoże. Zepsute są
+właśnie słowa kluczowe wykładów o złożoności i rekurencji (function, iteration, exponential,
+induction), a w analizie błędów E1 ligatury były czynnikiem w 5 przypadkach (16, 18, 21, 23, 28).
+
+Zmiana (`normalize.py`, `ingest.load_corpus`, `FIX_PDF_LIGATURES=true`) – naprawa tekstu przed
+chunkingiem:
+- **mapowanie per plik**: znak zastępczy zależy od fontu (`A`, `S`, `;`, `!`, `E`, `_`), więc dla
+  każdego PDF-a sprawdzamy, która ligatura zamienia słowo z nietypowym znakiem w słowo ze
+  słownika całego korpusu (Markdown i PDF-y; słowo zepsute w jednym wykładzie bywa poprawne
+  w innym). Mapowanie przyjmujemy przy co najmniej 3 takich słowach,
+- **zamiana słowa**, gdy wynik jest w słowniku (`operaAons` → `operations`, `a_er` → `after`) albo
+  gdy znak stoi między małymi literami i nie jest `_` ani `!` (`memoizaAon` → `memoization`,
+  słowo spoza słownika). Słowa z innymi wielkimi literami (camelCase), identyfikatory
+  (`merge_sort`, `bisect_`) i interpunkcja (`break!`) zostają bez zmian.
+
+Wyuczone mapowania: `Lec6` `S` → ti; `Lec10` `A`, `!` → ti; `Lec11` `;` → ti; `Lec12` `A`, `E` →
+ti, `_` → ft. Razem 282 zamiany w 109 z 969 chunków; przejrzeliśmy całą listę
+(`uv run python scripts/show_blocks.py --ligatures`) i nie ma w niej fałszywych zamian. Zostają
+pojedyncze słowa ze znakiem na początku, których nie ma w słowniku (np. `!mer` – „timer”).
+Podział na bloki i `source_ids` się nie zmieniają, więc złoty zestaw zostaje bez zmian. Zmienia
+się tekst bloków, dlatego naprawa jest za flagą (domyślnie wyłączona): starsze przebiegi
+zachowują poprawne `start`/`length`, a `scripts/grade_answers.py` bierze flagę z pola `config`
+pliku wyników.
+
+Wynik ([`eval/ligatures/`](eval/ligatures/README.md)), kumulatywnie na rerankingu: zmieniły się
+4 pytania, wszystkie z MIT 6.0001 – 2 lepiej (`Lec11.pdf:easy-1` trafia na pozycję 1,
+`Lec7.pdf:easy-3` MRR 0.33 → 0.50), 2 gorzej (`Lec10.pdf:multi-1` i `Lec12.pdf:multi-1` tracą
+drugi oczekiwany slajd z top 3, ale nie z top 5). W średnich to szum (recall@1 +0.01, recall@3
+−0.01, MRR +0.006) – przy rerankingu właściwe chunki trafiały na czołowe pozycje już
+z zepsutymi słowami.
+
+Decyzja: **stosujemy** – nie zmienia jakości retrievalu, a model dostaje w kontekście czysty
+tekst („operations” zamiast „operaAons”), który cytuje w odpowiedzi. Czy to pomaga odpowiedziom,
+pokaże przebieg z generacją.
 
 ## Starter
 
