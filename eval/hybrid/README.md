@@ -10,30 +10,28 @@ i czas retrievalu na złotym zestawie `eval/golden.jsonl` (110 pytań). Ustawien
 
 | plik | `RETRIEVAL` | po co |
 |---|---|---|
-| `20261206-190837_golden_docs.json` | `dense` | punkt odniesienia na nowym indeksie i aktualnym złotym zestawie |
-| `20261206-190924_golden_docs_hybrid.json` | `hybrid` | mierzona poprawka |
-| `20261206-190624_golden_docs_bm25.json` | `bm25` | dodatkowo: sam BM25, bez embeddingów |
-
-Punkt odniesienia zmierzono ponownie, bo od przebiegu
-[`chunk_cleanup`](../chunk_cleanup/README.md) zmieniła się treść pytania
-`mit-6-0001/MIT6_0001F16_Lec12.pdf:multi-1` („bisection sort” → „bisection search”). Poza nim
-wyniki `dense` są identyczne z `chunk_cleanup`.
+| `20261207-130836_golden_docs.json` | `dense` | punkt odniesienia na nowym indeksie |
+| `20261207-130852_golden_docs_hybrid.json` | `hybrid` | mierzona poprawka |
+| `20261207-130900_golden_docs_bm25.json` | `bm25` | dodatkowo: sam BM25, bez embeddingów |
 
 Przed przebiegami indeks zbudowano od nowa (`make ingest ARGS=--recreate`, `CHUNK_SIZE=600`,
 `CHUNK_OVERLAP=100`), bo kolekcja potrzebuje wektora sparse `bm25`. Zestaw chunków się nie zmienił
-(969 chunków, te same teksty i `source_ids`).
+(969 chunków, te same teksty i `source_ids`), a przebieg `dense` jest identyczny z
+[`chunk_cleanup`](../chunk_cleanup/README.md) (te same chunki, kolejność i wyniki w każdym pytaniu).
 
-Przebiegi wykonano na kodzie przed commitem `93c13f0`, który ten kod zawiera bez zmian (po
-pomiarze nie zmieniono żadnego pliku w `src/`).
+Przebiegi powtórzono w tym samym środowisku co `chunk_cleanup`. Pierwszy pomiar (Ollama 0.40.16,
+inna konfiguracja sprzętu) dał nieco inne wyniki embeddingów – różnice score do ~0,01, przez co
+zmieniła się kolejność chunków w części pytań (recall@3 `dense` 0.850 zamiast 0.845, `hybrid`
+0.865 zamiast 0.870). Sam BM25, który nie używa embeddingów, wyszedł w obu pomiarach identycznie.
 
 ## Środowisko
 
 | co | wartość |
 |---|---|
-| commit kodu | `93c13f0` |
-| Ollama | 0.40.16 |
+| commit kodu | `e2f413b` |
+| Ollama | 0.40.15 |
 | LLM | nieużywany (bez `--generate`) |
 | embedding | `qwen3-embedding:0.6b` (Q8_0), digest `ac6da0dfba84` |
-| sprzęt | GPU NVIDIA (CUDA) z 6 GB VRAM, 6 GB RAM i 4 rdzenie CPU dla WSL2 |
+| sprzęt | GPU NVIDIA (CUDA) z 6 GB VRAM, 8 GB RAM i 8 rdzeni CPU dla WSL2 |
 | system | Windows 11 + WSL2 (Ubuntu 24.04) |
-| data | 6 grudnia 2026 |
+| data | 7 grudnia 2026 |

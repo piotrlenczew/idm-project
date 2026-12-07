@@ -10,6 +10,7 @@
     "embed_model": "qwen3-embedding:0.6b",
     "embed_query_instruction": "Given a question, retrieve passages from the documents that answer it",
     "data_dir": "data/raw",
+    "fix_pdf_ligatures": false,
     "qdrant_url": "http://localhost:6333",
     "collection": "docs",
     "top_k": 4,
@@ -35,13 +36,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 22.009,
+      "retrieve_s": 0.687,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/agentic-coding.md#Privacy"
           ],
-          "score": 0.783478,
+          "score": 0.7820435,
           "start": 0,
           "length": 383
         },
@@ -49,7 +50,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Exercises"
           ],
-          "score": 0.6851392,
+          "score": 0.68847823,
           "start": 2004,
           "length": 593
         },
@@ -57,7 +58,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Privacy"
           ],
-          "score": 0.6849221,
+          "score": 0.6782193,
           "start": 385,
           "length": 257
         },
@@ -65,7 +66,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#What to watch out for"
           ],
-          "score": 0.6445979,
+          "score": 0.64281887,
           "start": 0,
           "length": 617
         },
@@ -73,7 +74,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Exercises"
           ],
-          "score": 0.6333263,
+          "score": 0.6318072,
           "start": 463,
           "length": 432
         }
@@ -91,13 +92,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 1.473,
+      "retrieve_s": 0.183,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/agentic-coding.md#How AI models and agents work"
           ],
-          "score": 0.8699192,
+          "score": 0.87142396,
           "start": 1000,
           "length": 571
         },
@@ -105,7 +106,7 @@
           "source_ids": [
             "missing-semester/beyond-code.md#Education"
           ],
-          "score": 0.6961709,
+          "score": 0.69607925,
           "start": 1713,
           "length": 76
         },
@@ -113,7 +114,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Advanced agents"
           ],
-          "score": 0.68646556,
+          "score": 0.6890971,
           "start": 2823,
           "length": 495
         },
@@ -121,7 +122,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Advanced agents"
           ],
-          "score": 0.6625589,
+          "score": 0.6640936,
           "start": 2251,
           "length": 586
         },
@@ -129,7 +130,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#How AI models and agents work"
           ],
-          "score": 0.6422739,
+          "score": 0.6309732,
           "start": 410,
           "length": 588
         }
@@ -147,13 +148,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 0.724,
+      "retrieve_s": 0.111,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/agentic-coding.md#Advanced agents"
           ],
-          "score": 0.7122313,
+          "score": 0.71555734,
           "start": 6177,
           "length": 419
         },
@@ -161,7 +162,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Advanced agents"
           ],
-          "score": 0.711802,
+          "score": 0.714381,
           "start": 1751,
           "length": 498
         },
@@ -169,7 +170,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Advanced agents"
           ],
-          "score": 0.68146676,
+          "score": 0.68402344,
           "start": 2823,
           "length": 495
         },
@@ -177,7 +178,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Advanced agents"
           ],
-          "score": 0.67170274,
+          "score": 0.6741986,
           "start": 4802,
           "length": 601
         },
@@ -185,7 +186,7 @@
           "source_ids": [
             "missing-semester/development-environment.md#Coding agents"
           ],
-          "score": 0.66522366,
+          "score": 0.67034274,
           "start": 0,
           "length": 108
         }
@@ -203,13 +204,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 1.215,
+      "retrieve_s": 0.114,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/agentic-coding.md#What to watch out for"
           ],
-          "score": 0.7500222,
+          "score": 0.7505747,
           "start": 0,
           "length": 617
         },
@@ -217,7 +218,7 @@
           "source_ids": [
             "missing-semester/beyond-code.md#AI etiquette"
           ],
-          "score": 0.6905968,
+          "score": 0.690261,
           "start": 821,
           "length": 460
         },
@@ -225,7 +226,7 @@
           "source_ids": [
             "missing-semester/beyond-code.md"
           ],
-          "score": 0.6599434,
+          "score": 0.6619106,
           "start": 0,
           "length": 286
         },
@@ -233,17 +234,17 @@
           "source_ids": [
             "missing-semester/beyond-code.md#Contributing"
           ],
-          "score": 0.6497616,
+          "score": 0.6492417,
           "start": 4546,
           "length": 549
         },
         {
           "source_ids": [
-            "missing-semester/beyond-code.md#AI etiquette"
+            "missing-semester/beyond-code.md#Reviewing"
           ],
-          "score": 0.62299323,
-          "start": 0,
-          "length": 325
+          "score": 0.6245718,
+          "start": 1901,
+          "length": 279
         }
       ],
       "ctx_chars": 1912,
@@ -259,13 +260,13 @@
         "multi",
         "missing-semester"
       ],
-      "retrieve_s": 1.107,
+      "retrieve_s": 0.091,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/development-environment.md#Coding agents"
           ],
-          "score": 0.791067,
+          "score": 0.79444444,
           "start": 0,
           "length": 108
         },
@@ -273,7 +274,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md"
           ],
-          "score": 0.72102356,
+          "score": 0.72180367,
           "start": 0,
           "length": 560
         },
@@ -281,7 +282,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Advanced agents"
           ],
-          "score": 0.7113335,
+          "score": 0.7113699,
           "start": 4802,
           "length": 601
         },
@@ -289,7 +290,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Exercises"
           ],
-          "score": 0.7100847,
+          "score": 0.70946544,
           "start": 463,
           "length": 432
         },
@@ -297,7 +298,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Use cases"
           ],
-          "score": 0.6961442,
+          "score": 0.697654,
           "start": 2498,
           "length": 531
         }
@@ -315,13 +316,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 2.046,
+      "retrieve_s": 0.076,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/beyond-code.md#Collaboration"
           ],
-          "score": 0.67971957,
+          "score": 0.680263,
           "start": 0,
           "length": 308
         },
@@ -329,7 +330,7 @@
           "source_ids": [
             "missing-semester/beyond-code.md#Education"
           ],
-          "score": 0.54118764,
+          "score": 0.53812253,
           "start": 0,
           "length": 577
         },
@@ -337,7 +338,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Class structure"
           ],
-          "score": 0.51967144,
+          "score": 0.51936793,
           "start": 540,
           "length": 526
         },
@@ -345,7 +346,7 @@
           "source_ids": [
             "missing-semester/beyond-code.md#One-way communication"
           ],
-          "score": 0.5151257,
+          "score": 0.51936054,
           "start": 492,
           "length": 491
         },
@@ -353,7 +354,7 @@
           "source_ids": [
             "missing-semester/beyond-code.md"
           ],
-          "score": 0.50966406,
+          "score": 0.5128082,
           "start": 0,
           "length": 286
         }
@@ -371,13 +372,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 2.61,
+      "retrieve_s": 0.075,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/beyond-code.md#AI etiquette"
           ],
-          "score": 0.82636315,
+          "score": 0.8268124,
           "start": 327,
           "length": 565
         },
@@ -385,7 +386,7 @@
           "source_ids": [
             "missing-semester/beyond-code.md#AI etiquette"
           ],
-          "score": 0.59905887,
+          "score": 0.59540343,
           "start": 821,
           "length": 460
         },
@@ -393,7 +394,7 @@
           "source_ids": [
             "missing-semester/beyond-code.md#Contributing"
           ],
-          "score": 0.5819243,
+          "score": 0.5814966,
           "start": 4546,
           "length": 549
         },
@@ -401,17 +402,17 @@
           "source_ids": [
             "missing-semester/beyond-code.md"
           ],
-          "score": 0.49922556,
+          "score": 0.5024542,
           "start": 0,
           "length": 286
         },
         {
           "source_ids": [
-            "missing-semester/agentic-coding.md#Advanced agents"
+            "missing-semester/beyond-code.md#Reviewing"
           ],
-          "score": 0.49808192,
-          "start": 3906,
-          "length": 498
+          "score": 0.49513298,
+          "start": 1901,
+          "length": 279
         }
       ],
       "ctx_chars": 1860,
@@ -427,13 +428,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 0.777,
+      "retrieve_s": 0.066,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/beyond-code.md#One-way communication"
           ],
-          "score": 0.75073564,
+          "score": 0.7508565,
           "start": 2378,
           "length": 502
         },
@@ -441,7 +442,7 @@
           "source_ids": [
             "missing-semester/beyond-code.md#Exercises"
           ],
-          "score": 0.66546524,
+          "score": 0.67098355,
           "start": 889,
           "length": 204
         },
@@ -449,7 +450,7 @@
           "source_ids": [
             "missing-semester/beyond-code.md#Exercises"
           ],
-          "score": 0.56848335,
+          "score": 0.5700036,
           "start": 0,
           "length": 402
         },
@@ -457,7 +458,7 @@
           "source_ids": [
             "missing-semester/shipping-code.md#Publishing"
           ],
-          "score": 0.56676227,
+          "score": 0.5693623,
           "start": 4851,
           "length": 258
         },
@@ -465,7 +466,7 @@
           "source_ids": [
             "missing-semester/code-quality.md#Continuous integration"
           ],
-          "score": 0.5656959,
+          "score": 0.56443703,
           "start": 2466,
           "length": 366
         }
@@ -483,13 +484,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 0.983,
+      "retrieve_s": 0.073,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/beyond-code.md#Education"
           ],
-          "score": 0.6523113,
+          "score": 0.6525871,
           "start": 1116,
           "length": 595
         },
@@ -497,7 +498,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Class structure"
           ],
-          "score": 0.6469002,
+          "score": 0.6466718,
           "start": 540,
           "length": 526
         },
@@ -505,7 +506,7 @@
           "source_ids": [
             "missing-semester/beyond-code.md#Education"
           ],
-          "score": 0.6305629,
+          "score": 0.62759334,
           "start": 579,
           "length": 606
         },
@@ -513,7 +514,7 @@
           "source_ids": [
             "missing-semester/beyond-code.md#Exercises"
           ],
-          "score": 0.6010023,
+          "score": 0.5989179,
           "start": 2074,
           "length": 262
         },
@@ -521,7 +522,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p2"
           ],
-          "score": 0.5954788,
+          "score": 0.5945375,
           "start": 0,
           "length": 171
         }
@@ -539,13 +540,13 @@
         "multi",
         "missing-semester"
       ],
-      "retrieve_s": 1.057,
+      "retrieve_s": 0.076,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/beyond-code.md#Contributing"
           ],
-          "score": 0.74782455,
+          "score": 0.7446414,
           "start": 1568,
           "length": 352
         },
@@ -553,7 +554,7 @@
           "source_ids": [
             "missing-semester/beyond-code.md#Exercises"
           ],
-          "score": 0.70419705,
+          "score": 0.7032951,
           "start": 1503,
           "length": 569
         },
@@ -561,7 +562,7 @@
           "source_ids": [
             "missing-semester/beyond-code.md#Contributing"
           ],
-          "score": 0.63085,
+          "score": 0.63458294,
           "start": 563,
           "length": 516
         },
@@ -569,7 +570,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#Debugging"
           ],
-          "score": 0.61410344,
+          "score": 0.61830354,
           "start": 0,
           "length": 11
         },
@@ -577,7 +578,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#Debugging (2)"
           ],
-          "score": 0.6053634,
+          "score": 0.6065148,
           "start": 3053,
           "length": 238
         }
@@ -595,13 +596,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 0.367,
+      "retrieve_s": 0.07,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/code-quality.md#Limitations"
           ],
-          "score": 0.8018106,
+          "score": 0.8006021,
           "start": 0,
           "length": 504
         },
@@ -609,7 +610,7 @@
           "source_ids": [
             "missing-semester/code-quality.md#Limitations"
           ],
-          "score": 0.6928766,
+          "score": 0.6910504,
           "start": 506,
           "length": 498
         },
@@ -617,7 +618,7 @@
           "source_ids": [
             "missing-semester/code-quality.md#Regular expressions"
           ],
-          "score": 0.68278784,
+          "score": 0.6834055,
           "start": 0,
           "length": 549
         },
@@ -625,7 +626,7 @@
           "source_ids": [
             "missing-semester/code-quality.md#Regular expressions"
           ],
-          "score": 0.63504493,
+          "score": 0.63918996,
           "start": 1540,
           "length": 349
         },
@@ -633,7 +634,7 @@
           "source_ids": [
             "missing-semester/code-quality.md#Regular expressions"
           ],
-          "score": 0.628138,
+          "score": 0.6305461,
           "start": 551,
           "length": 206
         }
@@ -651,13 +652,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 0.245,
+      "retrieve_s": 0.065,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/code-quality.md#Formatting"
           ],
-          "score": 0.78716683,
+          "score": 0.78692794,
           "start": 0,
           "length": 518
         },
@@ -665,7 +666,7 @@
           "source_ids": [
             "missing-semester/code-quality.md#Formatting"
           ],
-          "score": 0.69783133,
+          "score": 0.6956577,
           "start": 936,
           "length": 390
         },
@@ -673,7 +674,7 @@
           "source_ids": [
             "missing-semester/development-environment.md#Code intelligence and language servers"
           ],
-          "score": 0.6664509,
+          "score": 0.6653593,
           "start": 1325,
           "length": 456
         },
@@ -681,7 +682,7 @@
           "source_ids": [
             "missing-semester/code-quality.md#Exercises"
           ],
-          "score": 0.63581645,
+          "score": 0.63585526,
           "start": 0,
           "length": 482
         },
@@ -689,7 +690,7 @@
           "source_ids": [
             "missing-semester/code-quality.md"
           ],
-          "score": 0.6343274,
+          "score": 0.6296681,
           "start": 853,
           "length": 381
         }
@@ -707,13 +708,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 0.337,
+      "retrieve_s": 0.063,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/code-quality.md#Regular expressions"
           ],
-          "score": 0.7176479,
+          "score": 0.71874696,
           "start": 759,
           "length": 394
         },
@@ -721,7 +722,7 @@
           "source_ids": [
             "missing-semester/code-quality.md#Learning regex"
           ],
-          "score": 0.67342794,
+          "score": 0.67486066,
           "start": 0,
           "length": 488
         },
@@ -729,28 +730,28 @@
           "source_ids": [
             "missing-semester/code-quality.md#Limitations"
           ],
-          "score": 0.65338147,
+          "score": 0.65173674,
           "start": 0,
           "length": 504
         },
         {
           "source_ids": [
-            "missing-semester/code-quality.md#Regular expressions"
+            "missing-semester/code-quality.md#Limitations"
           ],
-          "score": 0.6266413,
-          "start": 0,
-          "length": 549
+          "score": 0.62577385,
+          "start": 506,
+          "length": 498
         },
         {
           "source_ids": [
-            "missing-semester/code-quality.md#Limitations"
+            "missing-semester/code-quality.md#Regular expressions"
           ],
-          "score": 0.6255103,
-          "start": 506,
-          "length": 498
+          "score": 0.6232437,
+          "start": 0,
+          "length": 549
         }
       ],
-      "ctx_chars": 1935,
+      "ctx_chars": 1884,
       "recall@1": 0.0,
       "recall@3": 1.0,
       "recall@5": 1.0,
@@ -763,13 +764,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 1.615,
+      "retrieve_s": 0.051,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/code-quality.md#Command runners"
           ],
-          "score": 0.6979537,
+          "score": 0.6963432,
           "start": 0,
           "length": 509
         },
@@ -777,7 +778,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Exercises"
           ],
-          "score": 0.49060696,
+          "score": 0.49185646,
           "start": 0,
           "length": 462
         },
@@ -785,28 +786,28 @@
           "source_ids": [
             "missing-semester/agentic-coding.md"
           ],
-          "score": 0.47787264,
+          "score": 0.47206593,
           "start": 2159,
           "length": 594
         },
         {
           "source_ids": [
-            "missing-semester/code-quality.md#Command runners"
+            "missing-semester/beyond-code.md#One-way communication"
           ],
-          "score": 0.4717852,
-          "start": 511,
-          "length": 471
+          "score": 0.46833578,
+          "start": 0,
+          "length": 490
         },
         {
           "source_ids": [
-            "missing-semester/beyond-code.md#One-way communication"
+            "missing-semester/code-quality.md#Command runners"
           ],
-          "score": 0.47021222,
-          "start": 0,
-          "length": 490
+          "score": 0.4645799,
+          "start": 511,
+          "length": 471
         }
       ],
-      "ctx_chars": 2036,
+      "ctx_chars": 2055,
       "recall@1": 1.0,
       "recall@3": 1.0,
       "recall@5": 1.0,
@@ -819,13 +820,13 @@
         "multi",
         "missing-semester"
       ],
-      "retrieve_s": 0.566,
+      "retrieve_s": 0.047,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/code-quality.md#Regular expressions"
           ],
-          "score": 0.6980766,
+          "score": 0.7028219,
           "start": 759,
           "length": 394
         },
@@ -833,7 +834,7 @@
           "source_ids": [
             "missing-semester/code-quality.md"
           ],
-          "score": 0.6677568,
+          "score": 0.6645965,
           "start": 587,
           "length": 264
         },
@@ -841,7 +842,7 @@
           "source_ids": [
             "missing-semester/code-quality.md#Regular expressions"
           ],
-          "score": 0.66645277,
+          "score": 0.66315615,
           "start": 0,
           "length": 549
         },
@@ -849,7 +850,7 @@
           "source_ids": [
             "missing-semester/code-quality.md#Testing"
           ],
-          "score": 0.6202224,
+          "score": 0.6235366,
           "start": 246,
           "length": 459
         },
@@ -857,7 +858,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec7.pdf#p1"
           ],
-          "score": 0.6126979,
+          "score": 0.6176891,
           "start": 0,
           "length": 128
         }
@@ -875,13 +876,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 0.398,
+      "retrieve_s": 0.042,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/command-line-environment.md#Terminal Multiplexers"
           ],
-          "score": 0.84635687,
+          "score": 0.845551,
           "start": 321,
           "length": 493
         },
@@ -889,7 +890,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md#Terminal Multiplexers"
           ],
-          "score": 0.7389067,
+          "score": 0.7368163,
           "start": 816,
           "length": 260
         },
@@ -897,28 +898,28 @@
           "source_ids": [
             "missing-semester/command-line-environment.md#Terminal Multiplexers"
           ],
-          "score": 0.6724951,
+          "score": 0.6767488,
           "start": 2545,
           "length": 360
         },
         {
           "source_ids": [
-            "missing-semester/development-environment.md"
+            "missing-semester/command-line-environment.md#Terminal Multiplexers"
           ],
-          "score": 0.66486716,
-          "start": 671,
-          "length": 389
+          "score": 0.6652954,
+          "start": 0,
+          "length": 319
         },
         {
           "source_ids": [
-            "missing-semester/command-line-environment.md#Terminal Multiplexers"
+            "missing-semester/development-environment.md"
           ],
-          "score": 0.66475403,
-          "start": 0,
-          "length": 319
+          "score": 0.6626725,
+          "start": 671,
+          "length": 389
         }
       ],
-      "ctx_chars": 1502,
+      "ctx_chars": 1432,
       "recall@1": 1.0,
       "recall@3": 1.0,
       "recall@5": 1.0,
@@ -931,13 +932,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 1.132,
+      "retrieve_s": 0.047,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/command-line-environment.md#Signals"
           ],
-          "score": 0.7234357,
+          "score": 0.72265226,
           "start": 0,
           "length": 487
         },
@@ -945,7 +946,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md#Signals"
           ],
-          "score": 0.63802254,
+          "score": 0.63465524,
           "start": 435,
           "length": 543
         },
@@ -953,7 +954,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md#Signals and Job Control"
           ],
-          "score": 0.55504006,
+          "score": 0.55695856,
           "start": 0,
           "length": 369
         },
@@ -961,7 +962,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md#Signals"
           ],
-          "score": 0.54721344,
+          "score": 0.54629076,
           "start": 3113,
           "length": 326
         },
@@ -969,7 +970,7 @@
           "source_ids": [
             "missing-semester/development-environment.md#Edits"
           ],
-          "score": 0.53746724,
+          "score": 0.54041594,
           "start": 777,
           "length": 260
         }
@@ -987,13 +988,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 0.426,
+      "retrieve_s": 0.061,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/command-line-environment.md#AI in the Shell"
           ],
-          "score": 0.83711565,
+          "score": 0.83634895,
           "start": 397,
           "length": 221
         },
@@ -1001,7 +1002,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#How AI models and agents work"
           ],
-          "score": 0.71456724,
+          "score": 0.718541,
           "start": 1000,
           "length": 571
         },
@@ -1009,7 +1010,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md#AI in the Shell"
           ],
-          "score": 0.692574,
+          "score": 0.69532675,
           "start": 0,
           "length": 395
         },
@@ -1017,7 +1018,7 @@
           "source_ids": [
             "missing-semester/beyond-code.md#Education"
           ],
-          "score": 0.6743809,
+          "score": 0.6754773,
           "start": 1713,
           "length": 76
         },
@@ -1025,7 +1026,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md#AI in the Shell"
           ],
-          "score": 0.6562004,
+          "score": 0.6523967,
           "start": 1164,
           "length": 227
         }
@@ -1043,13 +1044,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 1.819,
+      "retrieve_s": 0.05,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/command-line-environment.md#Remote Machines (SSH)"
           ],
-          "score": 0.62444544,
+          "score": 0.62645197,
           "start": 492,
           "length": 400
         },
@@ -1057,7 +1058,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md#Remote Machines"
           ],
-          "score": 0.62291884,
+          "score": 0.62490964,
           "start": 728,
           "length": 249
         },
@@ -1065,7 +1066,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md#Remote Machines (SSH)"
           ],
-          "score": 0.6072705,
+          "score": 0.60503495,
           "start": 894,
           "length": 479
         },
@@ -1073,7 +1074,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md"
           ],
-          "score": 0.58929646,
+          "score": 0.5863953,
           "start": 0,
           "length": 312
         },
@@ -1081,7 +1082,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md#Remote Machines"
           ],
-          "score": 0.57060707,
+          "score": 0.5716214,
           "start": 0,
           "length": 426
         }
@@ -1099,13 +1100,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 0.885,
+      "retrieve_s": 0.063,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/command-line-environment.md#Arguments and Globs"
           ],
-          "score": 0.8337879,
+          "score": 0.8370324,
           "start": 0,
           "length": 310
         },
@@ -1113,7 +1114,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md#Arguments"
           ],
-          "score": 0.7060822,
+          "score": 0.70500267,
           "start": 630,
           "length": 319
         },
@@ -1121,7 +1122,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md#Arguments"
           ],
-          "score": 0.63951856,
+          "score": 0.63555145,
           "start": 951,
           "length": 588
         },
@@ -1129,7 +1130,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md#Arguments"
           ],
-          "score": 0.609374,
+          "score": 0.60704315,
           "start": 1541,
           "length": 455
         },
@@ -1137,7 +1138,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Navigating in the shell"
           ],
-          "score": 0.55844057,
+          "score": 0.5586261,
           "start": 834,
           "length": 628
         }
@@ -1155,13 +1156,13 @@
         "multi",
         "missing-semester"
       ],
-      "retrieve_s": 0.971,
+      "retrieve_s": 0.058,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/course-shell.md#Topic 1: The Shell"
           ],
-          "score": 0.7258501,
+          "score": 0.7321466,
           "start": 0,
           "length": 66
         },
@@ -1169,7 +1170,7 @@
           "source_ids": [
             "missing-semester/course-shell.md"
           ],
-          "score": 0.667287,
+          "score": 0.67069954,
           "start": 0,
           "length": 283
         },
@@ -1177,7 +1178,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md"
           ],
-          "score": 0.6505523,
+          "score": 0.6513886,
           "start": 314,
           "length": 397
         },
@@ -1185,7 +1186,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Next steps"
           ],
-          "score": 0.63934433,
+          "score": 0.641346,
           "start": 0,
           "length": 363
         },
@@ -1193,7 +1194,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Why should you care about it?"
           ],
-          "score": 0.61953104,
+          "score": 0.61976445,
           "start": 305,
           "length": 339
         }
@@ -1211,13 +1212,13 @@
         "multi",
         "missing-semester"
       ],
-      "retrieve_s": 2.026,
+      "retrieve_s": 0.043,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/command-line-environment.md#The Command Line Interface"
           ],
-          "score": 0.64439774,
+          "score": 0.6417308,
           "start": 0,
           "length": 474
         },
@@ -1225,7 +1226,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md#Return codes"
           ],
-          "score": 0.63888896,
+          "score": 0.63441646,
           "start": 0,
           "length": 486
         },
@@ -1233,7 +1234,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md"
           ],
-          "score": 0.610629,
+          "score": 0.6101507,
           "start": 0,
           "length": 312
         },
@@ -1241,7 +1242,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md#The Command Line Interface"
           ],
-          "score": 0.6018032,
+          "score": 0.60071135,
           "start": 476,
           "length": 272
         },
@@ -1249,7 +1250,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Exercises"
           ],
-          "score": 0.5961431,
+          "score": 0.59699124,
           "start": 2522,
           "length": 500
         }
@@ -1267,13 +1268,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 1.51,
+      "retrieve_s": 0.046,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/course-shell.md#Who are we?"
           ],
-          "score": 0.6607144,
+          "score": 0.66148597,
           "start": 320,
           "length": 531
         },
@@ -1281,7 +1282,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Exercises"
           ],
-          "score": 0.6389892,
+          "score": 0.6348753,
           "start": 225,
           "length": 548
         },
@@ -1289,7 +1290,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Class structure"
           ],
-          "score": 0.6221896,
+          "score": 0.6222899,
           "start": 0,
           "length": 538
         },
@@ -1297,17 +1298,17 @@
           "source_ids": [
             "missing-semester/course-shell.md#Who are we?"
           ],
-          "score": 0.59543073,
+          "score": 0.59759307,
           "start": 0,
           "length": 318
         },
         {
           "source_ids": [
-            "missing-semester/agentic-coding.md#Use cases"
+            "missing-semester/course-shell.md#Class structure"
           ],
-          "score": 0.5781462,
-          "start": 3617,
-          "length": 311
+          "score": 0.57691944,
+          "start": 540,
+          "length": 526
         }
       ],
       "ctx_chars": 1935,
@@ -1323,13 +1324,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 1.723,
+      "retrieve_s": 0.041,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/course-shell.md#Exercises"
           ],
-          "score": 0.6899178,
+          "score": 0.6866943,
           "start": 225,
           "length": 548
         },
@@ -1337,7 +1338,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Who are we?"
           ],
-          "score": 0.67118704,
+          "score": 0.6700215,
           "start": 320,
           "length": 531
         },
@@ -1345,7 +1346,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Use cases"
           ],
-          "score": 0.6539295,
+          "score": 0.6537437,
           "start": 3617,
           "length": 311
         },
@@ -1353,7 +1354,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Use cases"
           ],
-          "score": 0.6164205,
+          "score": 0.61843175,
           "start": 3015,
           "length": 600
         },
@@ -1361,7 +1362,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Motivation"
           ],
-          "score": 0.60241705,
+          "score": 0.5981119,
           "start": 514,
           "length": 466
         }
@@ -1379,13 +1380,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 3.422,
+      "retrieve_s": 0.045,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/course-shell.md#Navigating in the shell"
           ],
-          "score": 0.6923572,
+          "score": 0.6947013,
           "start": 2191,
           "length": 536
         },
@@ -1393,7 +1394,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Exercises"
           ],
-          "score": 0.66130006,
+          "score": 0.6629158,
           "start": 2522,
           "length": 500
         },
@@ -1401,7 +1402,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Navigating in the shell"
           ],
-          "score": 0.6080147,
+          "score": 0.6064167,
           "start": 4069,
           "length": 202
         },
@@ -1409,7 +1410,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md#Users, Files and Permissions"
           ],
-          "score": 0.59351295,
+          "score": 0.5923368,
           "start": 1616,
           "length": 460
         },
@@ -1417,7 +1418,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Why should you care about it?"
           ],
-          "score": 0.5504569,
+          "score": 0.5518687,
           "start": 0,
           "length": 303
         }
@@ -1435,13 +1436,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 2.079,
+      "retrieve_s": 0.048,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/course-shell.md"
           ],
-          "score": 0.7502688,
+          "score": 0.7493292,
           "start": 0,
           "length": 283
         },
@@ -1449,7 +1450,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Topic 1: The Shell"
           ],
-          "score": 0.7245172,
+          "score": 0.73027813,
           "start": 0,
           "length": 66
         },
@@ -1457,7 +1458,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Next steps"
           ],
-          "score": 0.5742164,
+          "score": 0.575425,
           "start": 0,
           "length": 363
         },
@@ -1465,7 +1466,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec1.pdf#p1"
           ],
-          "score": 0.5624229,
+          "score": 0.56185687,
           "start": 0,
           "length": 93
         },
@@ -1473,7 +1474,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Class structure"
           ],
-          "score": 0.532323,
+          "score": 0.53272426,
           "start": 540,
           "length": 526
         }
@@ -1491,13 +1492,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 1.998,
+      "retrieve_s": 0.066,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/course-shell.md#Navigating in the shell"
           ],
-          "score": 0.6903725,
+          "score": 0.6907926,
           "start": 2988,
           "length": 600
         },
@@ -1505,7 +1506,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Navigating in the shell"
           ],
-          "score": 0.66641974,
+          "score": 0.66801614,
           "start": 3590,
           "length": 477
         },
@@ -1513,7 +1514,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#What is available in the shell?"
           ],
-          "score": 0.58053315,
+          "score": 0.5790125,
           "start": 0,
           "length": 517
         },
@@ -1521,7 +1522,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Navigating in the shell"
           ],
-          "score": 0.5770515,
+          "score": 0.5787436,
           "start": 2191,
           "length": 536
         },
@@ -1529,7 +1530,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#What is available in the shell?"
           ],
-          "score": 0.5505528,
+          "score": 0.5486791,
           "start": 519,
           "length": 455
         }
@@ -1547,13 +1548,13 @@
         "multi",
         "missing-semester"
       ],
-      "retrieve_s": 2.018,
+      "retrieve_s": 0.043,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/course-shell.md#The shell language (bash)"
           ],
-          "score": 0.705577,
+          "score": 0.70616376,
           "start": 4833,
           "length": 458
         },
@@ -1561,7 +1562,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#What is the shell?"
           ],
-          "score": 0.59656864,
+          "score": 0.59646976,
           "start": 2052,
           "length": 303
         },
@@ -1569,7 +1570,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Exercises"
           ],
-          "score": 0.5891614,
+          "score": 0.5908893,
           "start": 879,
           "length": 573
         },
@@ -1577,7 +1578,7 @@
           "source_ids": [
             "missing-semester/course-shell.md"
           ],
-          "score": 0.58654624,
+          "score": 0.5894184,
           "start": 0,
           "length": 283
         },
@@ -1585,7 +1586,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Topic 1: The Shell"
           ],
-          "score": 0.5799144,
+          "score": 0.5865086,
           "start": 0,
           "length": 66
         }
@@ -1603,13 +1604,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 1.939,
+      "retrieve_s": 0.047,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/debugging-profiling.md#Resource Monitoring"
           ],
-          "score": 0.7618946,
+          "score": 0.7613673,
           "start": 1010,
           "length": 409
         },
@@ -1617,7 +1618,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#Profiling (2)"
           ],
-          "score": 0.65490544,
+          "score": 0.65580153,
           "start": 1103,
           "length": 317
         },
@@ -1625,7 +1626,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#Resource Monitoring"
           ],
-          "score": 0.61081004,
+          "score": 0.6135242,
           "start": 561,
           "length": 447
         },
@@ -1633,7 +1634,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#Network Debugging"
           ],
-          "score": 0.60082877,
+          "score": 0.5981465,
           "start": 0,
           "length": 358
         },
@@ -1641,7 +1642,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#Resource Monitoring"
           ],
-          "score": 0.56828755,
+          "score": 0.56616765,
           "start": 0,
           "length": 559
         }
@@ -1659,13 +1660,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 1.072,
+      "retrieve_s": 0.048,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/debugging-profiling.md#Profiling"
           ],
-          "score": 0.75309175,
+          "score": 0.75247705,
           "start": 0,
           "length": 550
         },
@@ -1673,7 +1674,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#Valgrind's Callgrind: the tracing profiler"
           ],
-          "score": 0.7039137,
+          "score": 0.70378447,
           "start": 525,
           "length": 578
         },
@@ -1681,7 +1682,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#Benchmarking"
           ],
-          "score": 0.660889,
+          "score": 0.6594956,
           "start": 561,
           "length": 332
         },
@@ -1689,7 +1690,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#CPU Profilers"
           ],
-          "score": 0.6560504,
+          "score": 0.6575457,
           "start": 0,
           "length": 406
         },
@@ -1697,7 +1698,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md"
           ],
-          "score": 0.6295713,
+          "score": 0.6299061,
           "start": 0,
           "length": 394
         }
@@ -1715,13 +1716,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 3.431,
+      "retrieve_s": 0.055,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/debugging-profiling.md#AI for Debugging"
           ],
-          "score": 0.8109192,
+          "score": 0.8108817,
           "start": 1665,
           "length": 531
         },
@@ -1729,7 +1730,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#AI for Debugging"
           ],
-          "score": 0.760792,
+          "score": 0.761024,
           "start": 0,
           "length": 397
         },
@@ -1737,7 +1738,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#AI for Debugging"
           ],
-          "score": 0.751169,
+          "score": 0.7495224,
           "start": 399,
           "length": 427
         },
@@ -1745,7 +1746,7 @@
           "source_ids": [
             "missing-semester/beyond-code.md#Education"
           ],
-          "score": 0.7281,
+          "score": 0.72790444,
           "start": 1713,
           "length": 76
         },
@@ -1753,7 +1754,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#How AI models and agents work"
           ],
-          "score": 0.7133802,
+          "score": 0.70496964,
           "start": 410,
           "length": 588
         }
@@ -1771,13 +1772,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 2.829,
+      "retrieve_s": 0.04,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/debugging-profiling.md#Valgrind's Massif"
           ],
-          "score": 0.74507844,
+          "score": 0.7461128,
           "start": 0,
           "length": 405
         },
@@ -1785,7 +1786,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#Valgrind: When You Can't Recompile"
           ],
-          "score": 0.6918056,
+          "score": 0.69337606,
           "start": 0,
           "length": 559
         },
@@ -1793,7 +1794,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#Valgrind's Callgrind: the tracing profiler"
           ],
-          "score": 0.64024216,
+          "score": 0.6408149,
           "start": 0,
           "length": 523
         },
@@ -1801,7 +1802,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#AI for Debugging"
           ],
-          "score": 0.59758544,
+          "score": 0.59615374,
           "start": 828,
           "length": 317
         },
@@ -1809,7 +1810,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#Sanitizers"
           ],
-          "score": 0.5687308,
+          "score": 0.5668114,
           "start": 0,
           "length": 467
         }
@@ -1827,13 +1828,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 2.223,
+      "retrieve_s": 0.056,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/debugging-profiling.md#Sanitizers"
           ],
-          "score": 0.76116186,
+          "score": 0.761255,
           "start": 0,
           "length": 467
         },
@@ -1841,7 +1842,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#Debugging (2)"
           ],
-          "score": 0.6516279,
+          "score": 0.6547344,
           "start": 2516,
           "length": 535
         },
@@ -1849,7 +1850,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#Debugging (2)"
           ],
-          "score": 0.6504519,
+          "score": 0.6505871,
           "start": 1914,
           "length": 600
         },
@@ -1857,7 +1858,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#Sanitizers"
           ],
-          "score": 0.61934793,
+          "score": 0.6203011,
           "start": 426,
           "length": 450
         },
@@ -1865,7 +1866,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#Valgrind: When You Can't Recompile"
           ],
-          "score": 0.58884144,
+          "score": 0.5913607,
           "start": 0,
           "length": 559
         }
@@ -1883,13 +1884,13 @@
         "multi",
         "missing-semester"
       ],
-      "retrieve_s": 2.692,
+      "retrieve_s": 0.041,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/debugging-profiling.md#Debugging (2)"
           ],
-          "score": 0.69825757,
+          "score": 0.69807786,
           "start": 0,
           "length": 419
         },
@@ -1897,7 +1898,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#Debugging"
           ],
-          "score": 0.6473884,
+          "score": 0.6476841,
           "start": 0,
           "length": 11
         },
@@ -1905,7 +1906,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#Printf Debugging and Logging"
           ],
-          "score": 0.6354625,
+          "score": 0.6389292,
           "start": 0,
           "length": 406
         },
@@ -1913,7 +1914,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#Printf Debugging and Logging"
           ],
-          "score": 0.59616685,
+          "score": 0.5954447,
           "start": 981,
           "length": 432
         },
@@ -1921,7 +1922,7 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#Debugging (2)"
           ],
-          "score": 0.5819013,
+          "score": 0.5788626,
           "start": 421,
           "length": 595
         }
@@ -1939,13 +1940,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 1.534,
+      "retrieve_s": 0.042,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/development-environment.md#Basics: inserting text"
           ],
-          "score": 0.75592613,
+          "score": 0.75583947,
           "start": 0,
           "length": 364
         },
@@ -1953,7 +1954,7 @@
           "source_ids": [
             "missing-semester/development-environment.md#Modal editing"
           ],
-          "score": 0.7078418,
+          "score": 0.7073377,
           "start": 807,
           "length": 318
         },
@@ -1961,7 +1962,7 @@
           "source_ids": [
             "missing-semester/development-environment.md#Modal editing"
           ],
-          "score": 0.70756817,
+          "score": 0.7063142,
           "start": 342,
           "length": 463
         },
@@ -1969,7 +1970,7 @@
           "source_ids": [
             "missing-semester/development-environment.md#Modal editing"
           ],
-          "score": 0.6835251,
+          "score": 0.68362665,
           "start": 0,
           "length": 340
         },
@@ -1977,7 +1978,7 @@
           "source_ids": [
             "missing-semester/development-environment.md#Edits"
           ],
-          "score": 0.6243379,
+          "score": 0.62501335,
           "start": 297,
           "length": 562
         }
@@ -1995,13 +1996,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 1.457,
+      "retrieve_s": 0.039,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/development-environment.md#Inline chat"
           ],
-          "score": 0.8011114,
+          "score": 0.7940352,
           "start": 0,
           "length": 570
         },
@@ -2009,7 +2010,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#How AI models and agents work"
           ],
-          "score": 0.63881433,
+          "score": 0.6392598,
           "start": 1000,
           "length": 571
         },
@@ -2017,7 +2018,7 @@
           "source_ids": [
             "missing-semester/development-environment.md#Autocomplete"
           ],
-          "score": 0.6076819,
+          "score": 0.60851896,
           "start": 0,
           "length": 552
         },
@@ -2025,17 +2026,17 @@
           "source_ids": [
             "missing-semester/development-environment.md#AI-powered development"
           ],
-          "score": 0.5916003,
+          "score": 0.5918015,
           "start": 0,
           "length": 445
         },
         {
           "source_ids": [
-            "missing-semester/command-line-environment.md#AI in the Shell"
+            "missing-semester/beyond-code.md#Education"
           ],
-          "score": 0.57526314,
-          "start": 1164,
-          "length": 227
+          "score": 0.5722248,
+          "start": 1713,
+          "length": 76
         }
       ],
       "ctx_chars": 2138,
@@ -2051,21 +2052,29 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 1.324,
+      "retrieve_s": 0.042,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/development-environment.md#Edits"
           ],
-          "score": 0.67966557,
+          "score": 0.6810392,
           "start": 777,
           "length": 260
         },
         {
           "source_ids": [
+            "missing-semester/development-environment.md#Additional resources"
+          ],
+          "score": 0.65084803,
+          "start": 0,
+          "length": 486
+        },
+        {
+          "source_ids": [
             "missing-semester/development-environment.md#Modal editing"
           ],
-          "score": 0.65152705,
+          "score": 0.65037954,
           "start": 0,
           "length": 340
         },
@@ -2073,23 +2082,15 @@
           "source_ids": [
             "missing-semester/version-control.md#Undo"
           ],
-          "score": 0.64550245,
+          "score": 0.6411427,
           "start": 0,
           "length": 135
         },
         {
           "source_ids": [
-            "missing-semester/development-environment.md#Additional resources"
-          ],
-          "score": 0.64505374,
-          "start": 0,
-          "length": 486
-        },
-        {
-          "source_ids": [
             "missing-semester/development-environment.md#Edits"
           ],
-          "score": 0.6374209,
+          "score": 0.63569546,
           "start": 297,
           "length": 562
         }
@@ -2107,13 +2108,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 1.153,
+      "retrieve_s": 0.051,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/development-environment.md#Recommended software"
           ],
-          "score": 0.82620347,
+          "score": 0.8292634,
           "start": 0,
           "length": 418
         },
@@ -2121,7 +2122,7 @@
           "source_ids": [
             "missing-semester/development-environment.md"
           ],
-          "score": 0.71035975,
+          "score": 0.7141838,
           "start": 0,
           "length": 273
         },
@@ -2129,7 +2130,7 @@
           "source_ids": [
             "missing-semester/development-environment.md#AI-powered development"
           ],
-          "score": 0.706427,
+          "score": 0.70936084,
           "start": 0,
           "length": 445
         },
@@ -2137,7 +2138,7 @@
           "source_ids": [
             "missing-semester/development-environment.md"
           ],
-          "score": 0.6990814,
+          "score": 0.7006483,
           "start": 1627,
           "length": 341
         },
@@ -2145,7 +2146,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Recommended software"
           ],
-          "score": 0.68945324,
+          "score": 0.6941653,
           "start": 0,
           "length": 407
         }
@@ -2163,13 +2164,13 @@
         "multi",
         "missing-semester"
       ],
-      "retrieve_s": 2.944,
+      "retrieve_s": 0.051,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/development-environment.md#Autocomplete"
           ],
-          "score": 0.7204155,
+          "score": 0.7237977,
           "start": 0,
           "length": 552
         },
@@ -2177,7 +2178,7 @@
           "source_ids": [
             "missing-semester/development-environment.md#Inline chat"
           ],
-          "score": 0.6620271,
+          "score": 0.6619761,
           "start": 0,
           "length": 570
         },
@@ -2185,7 +2186,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Exercises"
           ],
-          "score": 0.6569674,
+          "score": 0.6543541,
           "start": 463,
           "length": 432
         },
@@ -2193,7 +2194,7 @@
           "source_ids": [
             "missing-semester/code-quality.md#Exercises"
           ],
-          "score": 0.6174692,
+          "score": 0.61706805,
           "start": 0,
           "length": 482
         },
@@ -2201,7 +2202,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Use cases"
           ],
-          "score": 0.6145692,
+          "score": 0.6170497,
           "start": 1573,
           "length": 583
         }
@@ -2219,13 +2220,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 1.199,
+      "retrieve_s": 0.056,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/shipping-code.md#Releases & Versioning"
           ],
-          "score": 0.6934888,
+          "score": 0.69218767,
           "start": 2743,
           "length": 392
         },
@@ -2233,7 +2234,7 @@
           "source_ids": [
             "missing-semester/shipping-code.md#Releases & Versioning"
           ],
-          "score": 0.66155714,
+          "score": 0.6611863,
           "start": 1955,
           "length": 511
         },
@@ -2241,7 +2242,7 @@
           "source_ids": [
             "missing-semester/shipping-code.md#Releases & Versioning"
           ],
-          "score": 0.6127879,
+          "score": 0.61083454,
           "start": 2468,
           "length": 273
         },
@@ -2249,7 +2250,7 @@
           "source_ids": [
             "missing-semester/shipping-code.md#Reproducibility"
           ],
-          "score": 0.5819837,
+          "score": 0.58697975,
           "start": 1888,
           "length": 256
         },
@@ -2257,7 +2258,7 @@
           "source_ids": [
             "missing-semester/shipping-code.md#Dependencies & Environments"
           ],
-          "score": 0.57420707,
+          "score": 0.574445,
           "start": 6097,
           "length": 458
         }
@@ -2275,13 +2276,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 0.288,
+      "retrieve_s": 0.049,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/shipping-code.md#Dependencies & Environments"
           ],
-          "score": 0.74429005,
+          "score": 0.7400633,
           "start": 3775,
           "length": 316
         },
@@ -2289,7 +2290,7 @@
           "source_ids": [
             "missing-semester/shipping-code.md#Dependencies & Environments"
           ],
-          "score": 0.62751585,
+          "score": 0.6277773,
           "start": 6557,
           "length": 355
         },
@@ -2297,7 +2298,7 @@
           "source_ids": [
             "missing-semester/shipping-code.md#VMs & Containers"
           ],
-          "score": 0.57527244,
+          "score": 0.5738116,
           "start": 0,
           "length": 551
         },
@@ -2305,7 +2306,7 @@
           "source_ids": [
             "missing-semester/shipping-code.md#Dependencies & Environments"
           ],
-          "score": 0.5552869,
+          "score": 0.5544348,
           "start": 4438,
           "length": 401
         },
@@ -2313,7 +2314,7 @@
           "source_ids": [
             "missing-semester/shipping-code.md#Dependencies & Environments"
           ],
-          "score": 0.55099356,
+          "score": 0.5517652,
           "start": 4841,
           "length": 253
         }
@@ -2331,13 +2332,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 0.266,
+      "retrieve_s": 0.061,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/shipping-code.md"
           ],
-          "score": 0.7063261,
+          "score": 0.7090939,
           "start": 431,
           "length": 449
         },
@@ -2345,7 +2346,7 @@
           "source_ids": [
             "missing-semester/shipping-code.md"
           ],
-          "score": 0.5865707,
+          "score": 0.5893315,
           "start": 0,
           "length": 429
         },
@@ -2353,7 +2354,7 @@
           "source_ids": [
             "missing-semester/shipping-code.md#Publishing"
           ],
-          "score": 0.52457356,
+          "score": 0.5250736,
           "start": 4851,
           "length": 258
         },
@@ -2361,7 +2362,7 @@
           "source_ids": [
             "missing-semester/development-environment.md#Coding agents"
           ],
-          "score": 0.49779737,
+          "score": 0.49996543,
           "start": 0,
           "length": 108
         },
@@ -2369,7 +2370,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Topic 1: The Shell"
           ],
-          "score": 0.48498648,
+          "score": 0.48605,
           "start": 0,
           "length": 66
         }
@@ -2387,13 +2388,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 0.372,
+      "retrieve_s": 0.049,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/shipping-code.md#VMs & Containers"
           ],
-          "score": 0.7879945,
+          "score": 0.7880026,
           "start": 553,
           "length": 541
         },
@@ -2401,31 +2402,31 @@
           "source_ids": [
             "missing-semester/shipping-code.md#VMs & Containers"
           ],
-          "score": 0.6442838,
+          "score": 0.64382786,
           "start": 3955,
           "length": 521
         },
         {
           "source_ids": [
-            "missing-semester/shipping-code.md#VMs & Containers"
-          ],
-          "score": 0.57799435,
-          "start": 2356,
-          "length": 447
-        },
-        {
-          "source_ids": [
             "missing-semester/shipping-code.md#Services & Orchestration"
           ],
-          "score": 0.5774757,
+          "score": 0.5831857,
           "start": 3620,
           "length": 324
         },
         {
           "source_ids": [
+            "missing-semester/shipping-code.md#VMs & Containers"
+          ],
+          "score": 0.5776657,
+          "start": 2356,
+          "length": 447
+        },
+        {
+          "source_ids": [
             "missing-semester/development-environment.md#Extensions and other IDE functionality"
           ],
-          "score": 0.54955345,
+          "score": 0.5507963,
           "start": 560,
           "length": 386
         }
@@ -2443,13 +2444,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 1.949,
+      "retrieve_s": 0.047,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/shipping-code.md#Artifacts & Packaging"
           ],
-          "score": 0.7445174,
+          "score": 0.7412426,
           "start": 1034,
           "length": 380
         },
@@ -2457,7 +2458,7 @@
           "source_ids": [
             "missing-semester/shipping-code.md#Publishing"
           ],
-          "score": 0.67516935,
+          "score": 0.6738064,
           "start": 2251,
           "length": 425
         },
@@ -2465,7 +2466,7 @@
           "source_ids": [
             "missing-semester/shipping-code.md#Publishing"
           ],
-          "score": 0.6694298,
+          "score": 0.671156,
           "start": 2678,
           "length": 583
         },
@@ -2473,7 +2474,7 @@
           "source_ids": [
             "missing-semester/shipping-code.md#Artifacts & Packaging"
           ],
-          "score": 0.66384614,
+          "score": 0.6581181,
           "start": 3805,
           "length": 340
         },
@@ -2481,7 +2482,7 @@
           "source_ids": [
             "missing-semester/shipping-code.md#Artifacts & Packaging"
           ],
-          "score": 0.6595274,
+          "score": 0.65568066,
           "start": 2777,
           "length": 296
         }
@@ -2499,13 +2500,13 @@
         "multi",
         "missing-semester"
       ],
-      "retrieve_s": 1.712,
+      "retrieve_s": 0.071,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/shipping-code.md#Reproducibility"
           ],
-          "score": 0.6107118,
+          "score": 0.6105385,
           "start": 1888,
           "length": 256
         },
@@ -2513,7 +2514,7 @@
           "source_ids": [
             "missing-semester/shipping-code.md#Reproducibility"
           ],
-          "score": 0.5952795,
+          "score": 0.5949726,
           "start": 483,
           "length": 596
         },
@@ -2521,7 +2522,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md#Customizing the Shell"
           ],
-          "score": 0.5170558,
+          "score": 0.51514524,
           "start": 3195,
           "length": 479
         },
@@ -2529,7 +2530,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md#Exercises"
           ],
-          "score": 0.51447856,
+          "score": 0.51273894,
           "start": 0,
           "length": 11
         },
@@ -2537,7 +2538,7 @@
           "source_ids": [
             "missing-semester/beyond-code.md#Exercises"
           ],
-          "score": 0.50904596,
+          "score": 0.5078769,
           "start": 0,
           "length": 402
         }
@@ -2555,13 +2556,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 0.328,
+      "retrieve_s": 0.041,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/version-control.md#Remotes"
           ],
-          "score": 0.64324605,
+          "score": 0.63940936,
           "start": 0,
           "length": 454
         },
@@ -2569,7 +2570,7 @@
           "source_ids": [
             "missing-semester/version-control.md#Miscellaneous"
           ],
-          "score": 0.59674597,
+          "score": 0.59849197,
           "start": 943,
           "length": 483
         },
@@ -2577,7 +2578,7 @@
           "source_ids": [
             "missing-semester/version-control.md#Branching and merging"
           ],
-          "score": 0.56132734,
+          "score": 0.560945,
           "start": 0,
           "length": 428
         },
@@ -2585,7 +2586,7 @@
           "source_ids": [
             "missing-semester/version-control.md#Advanced Git"
           ],
-          "score": 0.55359286,
+          "score": 0.5545645,
           "start": 0,
           "length": 565
         },
@@ -2593,7 +2594,7 @@
           "source_ids": [
             "missing-semester/version-control.md#Advanced Git"
           ],
-          "score": 0.54818237,
+          "score": 0.5504296,
           "start": 504,
           "length": 163
         }
@@ -2611,13 +2612,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 0.401,
+      "retrieve_s": 0.069,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/version-control.md#Objects and content-addressing"
           ],
-          "score": 0.7679392,
+          "score": 0.7662266,
           "start": 0,
           "length": 587
         },
@@ -2625,7 +2626,7 @@
           "source_ids": [
             "missing-semester/version-control.md#Repositories"
           ],
-          "score": 0.73760116,
+          "score": 0.7376058,
           "start": 0,
           "length": 326
         },
@@ -2633,7 +2634,7 @@
           "source_ids": [
             "missing-semester/version-control.md#Snapshots"
           ],
-          "score": 0.6556905,
+          "score": 0.6523993,
           "start": 0,
           "length": 567
         },
@@ -2641,7 +2642,7 @@
           "source_ids": [
             "missing-semester/version-control.md#Data model, as pseudocode"
           ],
-          "score": 0.64816475,
+          "score": 0.64627135,
           "start": 0,
           "length": 449
         },
@@ -2649,7 +2650,7 @@
           "source_ids": [
             "missing-semester/version-control.md#References"
           ],
-          "score": 0.6413791,
+          "score": 0.63774455,
           "start": 0,
           "length": 554
         }
@@ -2667,13 +2668,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 0.262,
+      "retrieve_s": 0.043,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/version-control.md"
           ],
-          "score": 0.6960407,
+          "score": 0.6933376,
           "start": 271,
           "length": 530
         },
@@ -2681,31 +2682,31 @@
           "source_ids": [
             "missing-semester/version-control.md"
           ],
-          "score": 0.56935704,
+          "score": 0.57020235,
           "start": 1177,
           "length": 480
         },
         {
           "source_ids": [
-            "missing-semester/agentic-coding.md#Advanced agents"
-          ],
-          "score": 0.5512124,
-          "start": 980,
-          "length": 215
-        },
-        {
-          "source_ids": [
             "missing-semester/version-control.md#Snapshots"
           ],
-          "score": 0.55067456,
+          "score": 0.5506543,
           "start": 0,
           "length": 567
         },
         {
           "source_ids": [
+            "missing-semester/agentic-coding.md#Advanced agents"
+          ],
+          "score": 0.5502998,
+          "start": 980,
+          "length": 215
+        },
+        {
+          "source_ids": [
             "missing-semester/version-control.md"
           ],
-          "score": 0.539804,
+          "score": 0.54232574,
           "start": 803,
           "length": 454
         }
@@ -2723,13 +2724,13 @@
         "easy",
         "missing-semester"
       ],
-      "retrieve_s": 0.305,
+      "retrieve_s": 0.059,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/version-control.md#Resources"
           ],
-          "score": 0.75675666,
+          "score": 0.7549447,
           "start": 0,
           "length": 599
         },
@@ -2737,7 +2738,7 @@
           "source_ids": [
             "missing-semester/version-control.md#Git command-line interface"
           ],
-          "score": 0.7481848,
+          "score": 0.74896485,
           "start": 0,
           "length": 262
         },
@@ -2745,7 +2746,7 @@
           "source_ids": [
             "missing-semester/version-control.md#Resources"
           ],
-          "score": 0.6914625,
+          "score": 0.68752146,
           "start": 565,
           "length": 435
         },
@@ -2753,7 +2754,7 @@
           "source_ids": [
             "missing-semester/version-control.md"
           ],
-          "score": 0.64810324,
+          "score": 0.6487845,
           "start": 0,
           "length": 269
         },
@@ -2761,7 +2762,7 @@
           "source_ids": [
             "missing-semester/version-control.md"
           ],
-          "score": 0.64180684,
+          "score": 0.6367468,
           "start": 1607,
           "length": 370
         }
@@ -2779,13 +2780,13 @@
         "multi",
         "missing-semester"
       ],
-      "retrieve_s": 0.593,
+      "retrieve_s": 0.048,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/version-control.md#Exercises"
           ],
-          "score": 0.7512511,
+          "score": 0.7497479,
           "start": 2893,
           "length": 563
         },
@@ -2793,7 +2794,7 @@
           "source_ids": [
             "missing-semester/version-control.md#Branching and merging"
           ],
-          "score": 0.6634123,
+          "score": 0.6625202,
           "start": 0,
           "length": 428
         },
@@ -2801,7 +2802,7 @@
           "source_ids": [
             "missing-semester/version-control.md#Exercises"
           ],
-          "score": 0.66147816,
+          "score": 0.66172934,
           "start": 0,
           "length": 564
         },
@@ -2809,7 +2810,7 @@
           "source_ids": [
             "missing-semester/version-control.md#Exercises"
           ],
-          "score": 0.6545765,
+          "score": 0.65551245,
           "start": 2388,
           "length": 587
         },
@@ -2817,7 +2818,7 @@
           "source_ids": [
             "missing-semester/version-control.md#Modeling history: relating snapshots"
           ],
-          "score": 0.643489,
+          "score": 0.6443776,
           "start": 826,
           "length": 622
         }
@@ -2835,13 +2836,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.294,
+      "retrieve_s": 0.054,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec1.pdf#p35"
           ],
-          "score": 0.6207677,
+          "score": 0.62663853,
           "start": 0,
           "length": 214
         },
@@ -2849,7 +2850,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec1.pdf#p4"
           ],
-          "score": 0.5795688,
+          "score": 0.57750005,
           "start": 0,
           "length": 393
         },
@@ -2857,7 +2858,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Who are we?"
           ],
-          "score": 0.5593053,
+          "score": 0.55824554,
           "start": 0,
           "length": 318
         },
@@ -2865,7 +2866,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Class structure"
           ],
-          "score": 0.551641,
+          "score": 0.5517822,
           "start": 540,
           "length": 526
         },
@@ -2873,7 +2874,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec1.pdf#p3"
           ],
-          "score": 0.54981637,
+          "score": 0.551648,
           "start": 0,
           "length": 140
         }
@@ -2891,13 +2892,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.302,
+      "retrieve_s": 0.05,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec1.pdf#p22"
           ],
-          "score": 0.7190832,
+          "score": 0.71634114,
           "start": 0,
           "length": 386
         },
@@ -2905,7 +2906,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec1.pdf#p21"
           ],
-          "score": 0.6546392,
+          "score": 0.65381485,
           "start": 0,
           "length": 310
         },
@@ -2913,7 +2914,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec1.pdf#p20"
           ],
-          "score": 0.6175772,
+          "score": 0.61863554,
           "start": 0,
           "length": 266
         },
@@ -2921,7 +2922,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec7.pdf#p5"
           ],
-          "score": 0.5734449,
+          "score": 0.5728166,
           "start": 0,
           "length": 258
         },
@@ -2929,7 +2930,7 @@
           "source_ids": [
             "missing-semester/beyond-code.md#One-way communication"
           ],
-          "score": 0.5612351,
+          "score": 0.5622679,
           "start": 1976,
           "length": 400
         }
@@ -2947,13 +2948,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.409,
+      "retrieve_s": 0.07,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec1.pdf#p24"
           ],
-          "score": 0.67239445,
+          "score": 0.67299676,
           "start": 0,
           "length": 360
         },
@@ -2961,31 +2962,31 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec2.pdf#p2"
           ],
-          "score": 0.53079283,
+          "score": 0.5300296,
           "start": 0,
           "length": 124
         },
         {
           "source_ids": [
-            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p4"
-          ],
-          "score": 0.442922,
-          "start": 502,
-          "length": 139
-        },
-        {
-          "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec1.pdf#p25"
           ],
-          "score": 0.44026488,
+          "score": 0.4418754,
           "start": 0,
           "length": 283
         },
         {
           "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec9.pdf#p4"
+          ],
+          "score": 0.44128662,
+          "start": 502,
+          "length": 139
+        },
+        {
+          "source_ids": [
             "missing-semester/version-control.md#Objects and content-addressing"
           ],
-          "score": 0.41709912,
+          "score": 0.41735607,
           "start": 0,
           "length": 587
         }
@@ -3003,13 +3004,13 @@
         "multi",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.411,
+      "retrieve_s": 0.044,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec1.pdf#p20"
           ],
-          "score": 0.6204042,
+          "score": 0.62469345,
           "start": 0,
           "length": 266
         },
@@ -3017,7 +3018,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec1.pdf#p35"
           ],
-          "score": 0.60931575,
+          "score": 0.6148682,
           "start": 0,
           "length": 214
         },
@@ -3025,28 +3026,28 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p32"
           ],
-          "score": 0.59957767,
+          "score": 0.59791195,
           "start": 0,
           "length": 50
         },
         {
           "source_ids": [
-            "mit-6-0001/MIT6_0001F16_Lec6.pdf#p29"
+            "mit-6-0001/MIT6_0001F16_Lec1.pdf#p21"
           ],
-          "score": 0.59666675,
+          "score": 0.59545076,
           "start": 0,
-          "length": 19
+          "length": 310
         },
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p40"
           ],
-          "score": 0.5949277,
+          "score": 0.59450305,
           "start": 0,
           "length": 33
         }
       ],
-      "ctx_chars": 549,
+      "ctx_chars": 840,
       "recall@1": 0.5,
       "recall@3": 0.5,
       "recall@5": 0.5,
@@ -3059,13 +3060,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.296,
+      "retrieve_s": 0.048,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p38"
           ],
-          "score": 0.727494,
+          "score": 0.7262209,
           "start": 0,
           "length": 248
         },
@@ -3073,7 +3074,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p32"
           ],
-          "score": 0.67893106,
+          "score": 0.68069255,
           "start": 0,
           "length": 124
         },
@@ -3081,7 +3082,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p8"
           ],
-          "score": 0.65089184,
+          "score": 0.6492931,
           "start": 0,
           "length": 278
         },
@@ -3089,17 +3090,17 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p23"
           ],
-          "score": 0.6401086,
+          "score": 0.6394335,
           "start": 0,
           "length": 364
         },
         {
           "source_ids": [
-            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p33"
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p6"
           ],
-          "score": 0.6392797,
+          "score": 0.63445777,
           "start": 0,
-          "length": 326
+          "length": 178
         }
       ],
       "ctx_chars": 1014,
@@ -3115,13 +3116,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.411,
+      "retrieve_s": 0.049,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p21"
           ],
-          "score": 0.5886313,
+          "score": 0.5870073,
           "start": 0,
           "length": 414
         },
@@ -3129,7 +3130,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p19"
           ],
-          "score": 0.54974645,
+          "score": 0.5474727,
           "start": 0,
           "length": 242
         },
@@ -3137,7 +3138,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p22"
           ],
-          "score": 0.54186916,
+          "score": 0.54079473,
           "start": 0,
           "length": 471
         },
@@ -3145,17 +3146,17 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p6"
           ],
-          "score": 0.527076,
+          "score": 0.52762926,
           "start": 0,
           "length": 178
         },
         {
           "source_ids": [
-            "mit-6-0001/MIT6_0001F16_Lec10.pdf#p24"
+            "missing-semester/beyond-code.md#One-way communication"
           ],
-          "score": 0.5108936,
-          "start": 0,
-          "length": 182
+          "score": 0.5107638,
+          "start": 3306,
+          "length": 409
         }
       ],
       "ctx_chars": 1305,
@@ -3171,13 +3172,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.282,
+      "retrieve_s": 0.051,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p34"
           ],
-          "score": 0.7638961,
+          "score": 0.7691712,
           "start": 0,
           "length": 423
         },
@@ -3185,7 +3186,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p33"
           ],
-          "score": 0.72355986,
+          "score": 0.7236312,
           "start": 0,
           "length": 308
         },
@@ -3193,7 +3194,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p29"
           ],
-          "score": 0.67776227,
+          "score": 0.679409,
           "start": 0,
           "length": 428
         },
@@ -3201,17 +3202,17 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p27"
           ],
-          "score": 0.65361685,
+          "score": 0.6586481,
           "start": 0,
           "length": 253
         },
         {
           "source_ids": [
-            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p30"
+            "mit-6-0001/MIT6_0001F16_Lec10.pdf#p36"
           ],
-          "score": 0.64622605,
+          "score": 0.6502811,
           "start": 0,
-          "length": 373
+          "length": 421
         }
       ],
       "ctx_chars": 1412,
@@ -3227,13 +3228,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.307,
+      "retrieve_s": 0.047,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p3"
           ],
-          "score": 0.7150251,
+          "score": 0.71532726,
           "start": 0,
           "length": 394
         },
@@ -3241,7 +3242,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p4"
           ],
-          "score": 0.68643606,
+          "score": 0.6834351,
           "start": 0,
           "length": 357
         },
@@ -3249,7 +3250,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p5"
           ],
-          "score": 0.67250067,
+          "score": 0.6728094,
           "start": 0,
           "length": 142
         },
@@ -3257,17 +3258,17 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#Profiling"
           ],
-          "score": 0.6637055,
+          "score": 0.66594017,
           "start": 0,
           "length": 550
         },
         {
           "source_ids": [
-            "mit-6-0001/MIT6_0001F16_Lec10.pdf#p3"
+            "mit-6-0001/MIT6_0001F16_Lec10.pdf#p15"
           ],
-          "score": 0.65805316,
-          "start": 500,
-          "length": 154
+          "score": 0.6587409,
+          "start": 0,
+          "length": 506
         }
       ],
       "ctx_chars": 1443,
@@ -3283,13 +3284,13 @@
         "multi",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.436,
+      "retrieve_s": 0.05,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p36"
           ],
-          "score": 0.78199446,
+          "score": 0.7823684,
           "start": 0,
           "length": 421
         },
@@ -3297,7 +3298,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p35"
           ],
-          "score": 0.7259227,
+          "score": 0.72292286,
           "start": 0,
           "length": 291
         },
@@ -3305,7 +3306,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p27"
           ],
-          "score": 0.62840205,
+          "score": 0.6297921,
           "start": 0,
           "length": 253
         },
@@ -3313,7 +3314,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p20"
           ],
-          "score": 0.60614777,
+          "score": 0.6088344,
           "start": 0,
           "length": 142
         },
@@ -3321,7 +3322,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p25"
           ],
-          "score": 0.605313,
+          "score": 0.6058856,
           "start": 0,
           "length": 413
         }
@@ -3339,13 +3340,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.232,
+      "retrieve_s": 0.045,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p32"
           ],
-          "score": 0.68759114,
+          "score": 0.6898978,
           "start": 0,
           "length": 374
         },
@@ -3353,7 +3354,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p25"
           ],
-          "score": 0.62592244,
+          "score": 0.62670785,
           "start": 0,
           "length": 329
         },
@@ -3361,28 +3362,28 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p9"
           ],
-          "score": 0.61401606,
+          "score": 0.61628556,
           "start": 0,
           "length": 157
         },
         {
           "source_ids": [
-            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p37"
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p6"
           ],
-          "score": 0.6113151,
+          "score": 0.6133437,
           "start": 0,
-          "length": 235
+          "length": 178
         },
         {
           "source_ids": [
-            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p6"
+            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p37"
           ],
-          "score": 0.6098273,
+          "score": 0.6098851,
           "start": 0,
-          "length": 178
+          "length": 235
         }
       ],
-      "ctx_chars": 1095,
+      "ctx_chars": 1038,
       "recall@1": 0.0,
       "recall@3": 1.0,
       "recall@5": 1.0,
@@ -3395,13 +3396,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.246,
+      "retrieve_s": 0.062,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p6"
           ],
-          "score": 0.7511131,
+          "score": 0.7497566,
           "start": 0,
           "length": 178
         },
@@ -3409,7 +3410,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p24"
           ],
-          "score": 0.74494445,
+          "score": 0.74191844,
           "start": 0,
           "length": 182
         },
@@ -3417,7 +3418,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p23"
           ],
-          "score": 0.6780541,
+          "score": 0.68109673,
           "start": 0,
           "length": 364
         },
@@ -3425,7 +3426,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p5"
           ],
-          "score": 0.66821426,
+          "score": 0.6701232,
           "start": 0,
           "length": 373
         },
@@ -3433,7 +3434,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p2"
           ],
-          "score": 0.6446691,
+          "score": 0.6468511,
           "start": 0,
           "length": 91
         }
@@ -3451,13 +3452,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.234,
+      "retrieve_s": 0.051,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec3.pdf#p3"
           ],
-          "score": 0.70462084,
+          "score": 0.70206404,
           "start": 0,
           "length": 118
         },
@@ -3465,7 +3466,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec3.pdf#p17"
           ],
-          "score": 0.686539,
+          "score": 0.6872165,
           "start": 0,
           "length": 155
         },
@@ -3473,7 +3474,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec3.pdf#p19"
           ],
-          "score": 0.67175,
+          "score": 0.6723647,
           "start": 0,
           "length": 383
         },
@@ -3481,7 +3482,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p6"
           ],
-          "score": 0.6683868,
+          "score": 0.6717233,
           "start": 0,
           "length": 415
         },
@@ -3489,7 +3490,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec3.pdf#p18"
           ],
-          "score": 0.64347255,
+          "score": 0.64545745,
           "start": 0,
           "length": 352
         }
@@ -3507,13 +3508,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.355,
+      "retrieve_s": 0.066,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p26"
           ],
-          "score": 0.6947888,
+          "score": 0.6957232,
           "start": 0,
           "length": 110
         },
@@ -3521,31 +3522,31 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p31"
           ],
-          "score": 0.68920624,
+          "score": 0.69002825,
           "start": 0,
           "length": 353
         },
         {
           "source_ids": [
-            "mit-6-0001/MIT6_0001F16_Lec10.pdf#p38"
-          ],
-          "score": 0.6878686,
-          "start": 0,
-          "length": 248
-        },
-        {
-          "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p32"
           ],
-          "score": 0.68285143,
+          "score": 0.6886691,
           "start": 0,
           "length": 124
         },
         {
           "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec10.pdf#p38"
+          ],
+          "score": 0.6875725,
+          "start": 0,
+          "length": 248
+        },
+        {
+          "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p8"
           ],
-          "score": 0.67949384,
+          "score": 0.67896545,
           "start": 0,
           "length": 278
         }
@@ -3563,13 +3564,13 @@
         "multi",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.334,
+      "retrieve_s": 0.053,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p37"
           ],
-          "score": 0.76050663,
+          "score": 0.75978386,
           "start": 0,
           "length": 235
         },
@@ -3577,7 +3578,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p36"
           ],
-          "score": 0.71771336,
+          "score": 0.7169149,
           "start": 0,
           "length": 220
         },
@@ -3585,7 +3586,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p54"
           ],
-          "score": 0.69422543,
+          "score": 0.6992982,
           "start": 0,
           "length": 197
         },
@@ -3593,7 +3594,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p24"
           ],
-          "score": 0.6627798,
+          "score": 0.6593301,
           "start": 0,
           "length": 239
         },
@@ -3601,7 +3602,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p25"
           ],
-          "score": 0.65208864,
+          "score": 0.6577524,
           "start": 0,
           "length": 569
         }
@@ -3619,13 +3620,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.288,
+      "retrieve_s": 0.047,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p12"
           ],
-          "score": 0.69528985,
+          "score": 0.6933373,
           "start": 0,
           "length": 209
         },
@@ -3633,7 +3634,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p19"
           ],
-          "score": 0.5322802,
+          "score": 0.53184617,
           "start": 0,
           "length": 336
         },
@@ -3641,7 +3642,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec5.pdf#p21"
           ],
-          "score": 0.5261473,
+          "score": 0.523866,
           "start": 0,
           "length": 158
         },
@@ -3649,7 +3650,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p11"
           ],
-          "score": 0.5215029,
+          "score": 0.5198803,
           "start": 0,
           "length": 171
         },
@@ -3657,7 +3658,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p14"
           ],
-          "score": 0.49457282,
+          "score": 0.4948392,
           "start": 0,
           "length": 363
         }
@@ -3675,13 +3676,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.323,
+      "retrieve_s": 0.045,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p3"
           ],
-          "score": 0.6898298,
+          "score": 0.69033074,
           "start": 0,
           "length": 257
         },
@@ -3689,7 +3690,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p9"
           ],
-          "score": 0.686205,
+          "score": 0.68722916,
           "start": 0,
           "length": 425
         },
@@ -3697,7 +3698,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p10"
           ],
-          "score": 0.6497387,
+          "score": 0.65203273,
           "start": 0,
           "length": 383
         },
@@ -3705,7 +3706,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p27"
           ],
-          "score": 0.6138348,
+          "score": 0.617784,
           "start": 0,
           "length": 361
         },
@@ -3713,7 +3714,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p29"
           ],
-          "score": 0.6137183,
+          "score": 0.613674,
           "start": 0,
           "length": 403
         }
@@ -3731,13 +3732,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.305,
+      "retrieve_s": 0.063,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p14"
           ],
-          "score": 0.7563757,
+          "score": 0.76029277,
           "start": 0,
           "length": 363
         },
@@ -3745,7 +3746,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p15"
           ],
-          "score": 0.6325643,
+          "score": 0.6380326,
           "start": 0,
           "length": 391
         },
@@ -3753,7 +3754,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p13"
           ],
-          "score": 0.6087446,
+          "score": 0.60867006,
           "start": 0,
           "length": 215
         },
@@ -3761,7 +3762,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p31"
           ],
-          "score": 0.5701636,
+          "score": 0.5734912,
           "start": 0,
           "length": 254
         },
@@ -3769,7 +3770,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p16"
           ],
-          "score": 0.54997385,
+          "score": 0.5535425,
           "start": 0,
           "length": 369
         }
@@ -3787,29 +3788,29 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.244,
+      "retrieve_s": 0.043,
       "retrieved": [
-        {
-          "source_ids": [
-            "missing-semester/agentic-coding.md#What to watch out for"
-          ],
-          "score": 0.6423539,
-          "start": 534,
-          "length": 126
-        },
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p35"
           ],
-          "score": 0.6421473,
+          "score": 0.64469457,
           "start": 0,
           "length": 436
         },
         {
           "source_ids": [
+            "missing-semester/agentic-coding.md#What to watch out for"
+          ],
+          "score": 0.643674,
+          "start": 534,
+          "length": 126
+        },
+        {
+          "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p36"
           ],
-          "score": 0.6323439,
+          "score": 0.63284755,
           "start": 0,
           "length": 595
         },
@@ -3817,7 +3818,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p34"
           ],
-          "score": 0.5807073,
+          "score": 0.57888436,
           "start": 0,
           "length": 277
         },
@@ -3825,7 +3826,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p37"
           ],
-          "score": 0.56206346,
+          "score": 0.56253654,
           "start": 0,
           "length": 468
         }
@@ -3843,13 +3844,13 @@
         "multi",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.294,
+      "retrieve_s": 0.053,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p6"
           ],
-          "score": 0.6826797,
+          "score": 0.6866317,
           "start": 0,
           "length": 415
         },
@@ -3857,23 +3858,15 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p11"
           ],
-          "score": 0.6745919,
+          "score": 0.67784655,
           "start": 0,
           "length": 411
         },
         {
           "source_ids": [
-            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p19"
-          ],
-          "score": 0.6717354,
-          "start": 0,
-          "length": 336
-        },
-        {
-          "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p15"
           ],
-          "score": 0.67095375,
+          "score": 0.67473847,
           "start": 0,
           "length": 272
         },
@@ -3881,14 +3874,22 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p24"
           ],
-          "score": 0.6690845,
+          "score": 0.6725704,
           "start": 0,
           "length": 68
+        },
+        {
+          "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec12.pdf#p19"
+          ],
+          "score": 0.6713692,
+          "start": 0,
+          "length": 336
         }
       ],
-      "ctx_chars": 1434,
+      "ctx_chars": 1166,
       "recall@1": 0.5,
-      "recall@3": 1.0,
+      "recall@3": 0.5,
       "recall@5": 1.0,
       "mrr": 1.0
     },
@@ -3899,13 +3900,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.401,
+      "retrieve_s": 0.046,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec2.pdf#p11"
           ],
-          "score": 0.6848242,
+          "score": 0.6858737,
           "start": 0,
           "length": 401
         },
@@ -3913,7 +3914,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec2.pdf#p12"
           ],
-          "score": 0.6528973,
+          "score": 0.6515395,
           "start": 0,
           "length": 447
         },
@@ -3921,7 +3922,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec2.pdf#p21"
           ],
-          "score": 0.5734649,
+          "score": 0.57264316,
           "start": 0,
           "length": 244
         },
@@ -3929,7 +3930,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec2.pdf#p16"
           ],
-          "score": 0.56948364,
+          "score": 0.5696547,
           "start": 0,
           "length": 263
         },
@@ -3937,7 +3938,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec1.pdf#p23"
           ],
-          "score": 0.5599107,
+          "score": 0.55970764,
           "start": 0,
           "length": 380
         }
@@ -3955,13 +3956,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.27,
+      "retrieve_s": 0.049,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec2.pdf#p23"
           ],
-          "score": 0.70625544,
+          "score": 0.7076193,
           "start": 0,
           "length": 374
         },
@@ -3969,7 +3970,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec2.pdf#p18"
           ],
-          "score": 0.6866518,
+          "score": 0.68903255,
           "start": 0,
           "length": 217
         },
@@ -3977,7 +3978,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec4.pdf#p2"
           ],
-          "score": 0.6637102,
+          "score": 0.6655117,
           "start": 0,
           "length": 208
         },
@@ -3985,7 +3986,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#The shell language (bash)"
           ],
-          "score": 0.59559846,
+          "score": 0.59751934,
           "start": 2228,
           "length": 514
         },
@@ -3993,7 +3994,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec3.pdf#p2"
           ],
-          "score": 0.5637331,
+          "score": 0.5646055,
           "start": 0,
           "length": 91
         }
@@ -4011,13 +4012,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.258,
+      "retrieve_s": 0.042,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec2.pdf#p19"
           ],
-          "score": 0.6353832,
+          "score": 0.6371485,
           "start": 0,
           "length": 274
         },
@@ -4025,7 +4026,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec3.pdf#p8"
           ],
-          "score": 0.60683185,
+          "score": 0.60861623,
           "start": 0,
           "length": 417
         },
@@ -4033,7 +4034,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p7"
           ],
-          "score": 0.5344399,
+          "score": 0.53411245,
           "start": 0,
           "length": 213
         },
@@ -4041,7 +4042,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec2.pdf#p20"
           ],
-          "score": 0.4951796,
+          "score": 0.4973138,
           "start": 0,
           "length": 247
         },
@@ -4049,7 +4050,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec2.pdf#p18"
           ],
-          "score": 0.49126387,
+          "score": 0.49439406,
           "start": 0,
           "length": 217
         }
@@ -4067,13 +4068,13 @@
         "multi",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.545,
+      "retrieve_s": 0.054,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec2.pdf#p12"
           ],
-          "score": 0.68601406,
+          "score": 0.6836873,
           "start": 0,
           "length": 447
         },
@@ -4081,7 +4082,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec4.pdf#p27"
           ],
-          "score": 0.5815115,
+          "score": 0.5811299,
           "start": 0,
           "length": 145
         },
@@ -4089,7 +4090,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec2.pdf#p1"
           ],
-          "score": 0.568957,
+          "score": 0.5729902,
           "start": 0,
           "length": 106
         },
@@ -4097,7 +4098,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec2.pdf#p22"
           ],
-          "score": 0.56256545,
+          "score": 0.5629188,
           "start": 0,
           "length": 191
         },
@@ -4105,7 +4106,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec2.pdf#p17"
           ],
-          "score": 0.5588959,
+          "score": 0.55817044,
           "start": 0,
           "length": 326
         }
@@ -4123,13 +4124,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.241,
+      "retrieve_s": 0.043,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec3.pdf#p6"
           ],
-          "score": 0.6387858,
+          "score": 0.6416408,
           "start": 0,
           "length": 413
         },
@@ -4137,7 +4138,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p36"
           ],
-          "score": 0.51422846,
+          "score": 0.51388395,
           "start": 0,
           "length": 337
         },
@@ -4145,7 +4146,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec5.pdf#p15"
           ],
-          "score": 0.50522697,
+          "score": 0.50389445,
           "start": 0,
           "length": 270
         },
@@ -4153,7 +4154,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p35"
           ],
-          "score": 0.5036411,
+          "score": 0.5022554,
           "start": 0,
           "length": 510
         },
@@ -4161,7 +4162,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md"
           ],
-          "score": 0.49451455,
+          "score": 0.49089757,
           "start": 2159,
           "length": 594
         }
@@ -4179,37 +4180,37 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.256,
+      "retrieve_s": 0.056,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec3.pdf#p4"
           ],
-          "score": 0.5340233,
+          "score": 0.5321299,
           "start": 0,
           "length": 237
         },
         {
           "source_ids": [
-            "mit-6-0001/MIT6_0001F16_Lec2.pdf#p4"
-          ],
-          "score": 0.49529707,
-          "start": 0,
-          "length": 304
-        },
-        {
-          "source_ids": [
             "missing-semester/command-line-environment.md#Environment variables"
           ],
-          "score": 0.49348503,
+          "score": 0.49139088,
           "start": 440,
           "length": 407
         },
         {
           "source_ids": [
+            "mit-6-0001/MIT6_0001F16_Lec2.pdf#p4"
+          ],
+          "score": 0.49106166,
+          "start": 0,
+          "length": 304
+        },
+        {
+          "source_ids": [
             "missing-semester/code-quality.md#Limitations"
           ],
-          "score": 0.4616152,
+          "score": 0.46118957,
           "start": 0,
           "length": 504
         },
@@ -4217,7 +4218,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec3.pdf#p11"
           ],
-          "score": 0.45554966,
+          "score": 0.45541006,
           "start": 0,
           "length": 169
         }
@@ -4235,13 +4236,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.29,
+      "retrieve_s": 0.057,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec3.pdf#p19"
           ],
-          "score": 0.70575833,
+          "score": 0.70717657,
           "start": 0,
           "length": 383
         },
@@ -4249,7 +4250,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec3.pdf#p17"
           ],
-          "score": 0.69787955,
+          "score": 0.70095444,
           "start": 0,
           "length": 155
         },
@@ -4257,7 +4258,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p6"
           ],
-          "score": 0.6448113,
+          "score": 0.64785624,
           "start": 0,
           "length": 415
         },
@@ -4265,7 +4266,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec3.pdf#p3"
           ],
-          "score": 0.64006233,
+          "score": 0.6403649,
           "start": 0,
           "length": 118
         },
@@ -4273,7 +4274,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p8"
           ],
-          "score": 0.6393809,
+          "score": 0.6392106,
           "start": 0,
           "length": 305
         }
@@ -4291,13 +4292,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.408,
+      "retrieve_s": 0.05,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec4.pdf#p10"
           ],
-          "score": 0.6713066,
+          "score": 0.6727831,
           "start": 0,
           "length": 388
         },
@@ -4305,7 +4306,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec4.pdf#p3"
           ],
-          "score": 0.544189,
+          "score": 0.54565483,
           "start": 0,
           "length": 131
         },
@@ -4313,7 +4314,7 @@
           "source_ids": [
             "missing-semester/beyond-code.md#One-way communication"
           ],
-          "score": 0.5422318,
+          "score": 0.54223084,
           "start": 1976,
           "length": 400
         },
@@ -4321,7 +4322,7 @@
           "source_ids": [
             "missing-semester/shipping-code.md#Publishing"
           ],
-          "score": 0.5384021,
+          "score": 0.5404699,
           "start": 4851,
           "length": 258
         },
@@ -4329,7 +4330,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#How AI models and agents work"
           ],
-          "score": 0.53290355,
+          "score": 0.5315732,
           "start": 1573,
           "length": 139
         }
@@ -4347,13 +4348,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.352,
+      "retrieve_s": 0.052,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec4.pdf#p11"
           ],
-          "score": 0.59406936,
+          "score": 0.594995,
           "start": 0,
           "length": 321
         },
@@ -4361,7 +4362,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec4.pdf#p21"
           ],
-          "score": 0.5864252,
+          "score": 0.5874922,
           "start": 0,
           "length": 277
         },
@@ -4369,7 +4370,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p12"
           ],
-          "score": 0.5723086,
+          "score": 0.5694685,
           "start": 0,
           "length": 325
         },
@@ -4377,7 +4378,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec5.pdf#p2"
           ],
-          "score": 0.5462849,
+          "score": 0.545565,
           "start": 0,
           "length": 152
         },
@@ -4385,7 +4386,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec4.pdf#p3"
           ],
-          "score": 0.54356205,
+          "score": 0.54225457,
           "start": 0,
           "length": 131
         }
@@ -4403,13 +4404,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 1.336,
+      "retrieve_s": 0.068,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec4.pdf#p20"
           ],
-          "score": 0.69069207,
+          "score": 0.68969285,
           "start": 0,
           "length": 461
         },
@@ -4417,7 +4418,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec4.pdf#p3"
           ],
-          "score": 0.5656151,
+          "score": 0.56949747,
           "start": 0,
           "length": 131
         },
@@ -4425,7 +4426,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec4.pdf#p24"
           ],
-          "score": 0.54628456,
+          "score": 0.5467713,
           "start": 0,
           "length": 365
         },
@@ -4433,7 +4434,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec4.pdf#p23"
           ],
-          "score": 0.53649616,
+          "score": 0.54204684,
           "start": 0,
           "length": 326
         },
@@ -4441,7 +4442,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md#Return codes"
           ],
-          "score": 0.535832,
+          "score": 0.5376113,
           "start": 0,
           "length": 486
         }
@@ -4459,13 +4460,13 @@
         "multi",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.4,
+      "retrieve_s": 0.043,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec4.pdf#p1"
           ],
-          "score": 0.5395274,
+          "score": 0.540936,
           "start": 0,
           "length": 123
         },
@@ -4473,7 +4474,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec2.pdf#p1"
           ],
-          "score": 0.53846127,
+          "score": 0.53927755,
           "start": 0,
           "length": 106
         },
@@ -4481,7 +4482,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p1"
           ],
-          "score": 0.5376425,
+          "score": 0.53813255,
           "start": 0,
           "length": 127
         },
@@ -4489,7 +4490,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p1"
           ],
-          "score": 0.53527224,
+          "score": 0.5346323,
           "start": 0,
           "length": 127
         },
@@ -4497,7 +4498,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec1.pdf#p1"
           ],
-          "score": 0.5170113,
+          "score": 0.51937294,
           "start": 0,
           "length": 93
         }
@@ -4515,13 +4516,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.232,
+      "retrieve_s": 0.049,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec5.pdf#p21"
           ],
-          "score": 0.72165155,
+          "score": 0.72255373,
           "start": 0,
           "length": 158
         },
@@ -4529,7 +4530,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec5.pdf#p15"
           ],
-          "score": 0.7139231,
+          "score": 0.7174955,
           "start": 0,
           "length": 270
         },
@@ -4537,7 +4538,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p21"
           ],
-          "score": 0.5382008,
+          "score": 0.5377596,
           "start": 0,
           "length": 236
         },
@@ -4545,7 +4546,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p22"
           ],
-          "score": 0.53640765,
+          "score": 0.5369815,
           "start": 0,
           "length": 181
         },
@@ -4553,7 +4554,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p24"
           ],
-          "score": 0.5336489,
+          "score": 0.5337784,
           "start": 0,
           "length": 68
         }
@@ -4571,13 +4572,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.333,
+      "retrieve_s": 0.047,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec5.pdf#p23"
           ],
-          "score": 0.69328266,
+          "score": 0.694647,
           "start": 0,
           "length": 531
         },
@@ -4585,7 +4586,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec5.pdf#p22"
           ],
-          "score": 0.672453,
+          "score": 0.67409885,
           "start": 0,
           "length": 117
         },
@@ -4593,7 +4594,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p3"
           ],
-          "score": 0.62419343,
+          "score": 0.62628406,
           "start": 0,
           "length": 114
         },
@@ -4601,7 +4602,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec5.pdf#p21"
           ],
-          "score": 0.6160391,
+          "score": 0.6159365,
           "start": 0,
           "length": 158
         },
@@ -4609,7 +4610,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec5.pdf#p9"
           ],
-          "score": 0.61386573,
+          "score": 0.6133921,
           "start": 0,
           "length": 205
         }
@@ -4627,13 +4628,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.307,
+      "retrieve_s": 0.05,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p47"
           ],
-          "score": 0.606624,
+          "score": 0.6081518,
           "start": 0,
           "length": 359
         },
@@ -4641,7 +4642,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec5.pdf#p6"
           ],
-          "score": 0.59287643,
+          "score": 0.59270334,
           "start": 0,
           "length": 390
         },
@@ -4649,7 +4650,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec5.pdf#p4"
           ],
-          "score": 0.59272563,
+          "score": 0.5917711,
           "start": 0,
           "length": 408
         },
@@ -4657,7 +4658,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec5.pdf#p5"
           ],
-          "score": 0.537964,
+          "score": 0.5361698,
           "start": 0,
           "length": 285
         },
@@ -4665,7 +4666,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p3"
           ],
-          "score": 0.51575136,
+          "score": 0.51941764,
           "start": 0,
           "length": 114
         }
@@ -4683,13 +4684,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 1.218,
+      "retrieve_s": 0.061,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p45"
           ],
-          "score": 0.686363,
+          "score": 0.6850822,
           "start": 0,
           "length": 347
         },
@@ -4697,7 +4698,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p46"
           ],
-          "score": 0.55794454,
+          "score": 0.5591311,
           "start": 0,
           "length": 327
         },
@@ -4705,7 +4706,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p49"
           ],
-          "score": 0.54958975,
+          "score": 0.55117345,
           "start": 0,
           "length": 271
         },
@@ -4713,7 +4714,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p44"
           ],
-          "score": 0.542495,
+          "score": 0.54327184,
           "start": 0,
           "length": 275
         },
@@ -4721,7 +4722,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p47"
           ],
-          "score": 0.5248711,
+          "score": 0.5244179,
           "start": 0,
           "length": 359
         }
@@ -4739,13 +4740,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.309,
+      "retrieve_s": 0.055,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p6"
           ],
-          "score": 0.67001235,
+          "score": 0.6711073,
           "start": 0,
           "length": 484
         },
@@ -4753,7 +4754,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p9"
           ],
-          "score": 0.6407732,
+          "score": 0.6398877,
           "start": 0,
           "length": 394
         },
@@ -4761,7 +4762,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p4"
           ],
-          "score": 0.6317601,
+          "score": 0.6292658,
           "start": 0,
           "length": 111
         },
@@ -4769,7 +4770,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p37"
           ],
-          "score": 0.62505996,
+          "score": 0.6266825,
           "start": 0,
           "length": 468
         },
@@ -4777,7 +4778,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p19"
           ],
-          "score": 0.6239983,
+          "score": 0.62499213,
           "start": 0,
           "length": 259
         }
@@ -4795,13 +4796,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.198,
+      "retrieve_s": 0.059,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p13"
           ],
-          "score": 0.721912,
+          "score": 0.72334266,
           "start": 0,
           "length": 336
         },
@@ -4809,7 +4810,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p22"
           ],
-          "score": 0.63444227,
+          "score": 0.6375599,
           "start": 0,
           "length": 467
         },
@@ -4817,7 +4818,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p21"
           ],
-          "score": 0.57563424,
+          "score": 0.57473516,
           "start": 0,
           "length": 243
         },
@@ -4825,17 +4826,17 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p35"
           ],
-          "score": 0.57498527,
+          "score": 0.57143867,
           "start": 0,
           "length": 301
         },
         {
           "source_ids": [
-            "mit-6-0001/MIT6_0001F16_Lec11.pdf#p36"
+            "mit-6-0001/MIT6_0001F16_Lec6.pdf#p54"
           ],
-          "score": 0.5456854,
+          "score": 0.54654133,
           "start": 0,
-          "length": 220
+          "length": 197
         }
       ],
       "ctx_chars": 1347,
@@ -4851,13 +4852,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.273,
+      "retrieve_s": 0.056,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p16"
           ],
-          "score": 0.6496179,
+          "score": 0.64833134,
           "start": 0,
           "length": 387
         },
@@ -4865,7 +4866,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p37"
           ],
-          "score": 0.5417725,
+          "score": 0.5411911,
           "start": 0,
           "length": 277
         },
@@ -4873,7 +4874,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p33"
           ],
-          "score": 0.5223843,
+          "score": 0.5219107,
           "start": 0,
           "length": 138
         },
@@ -4881,7 +4882,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p8"
           ],
-          "score": 0.5092337,
+          "score": 0.5087706,
           "start": 0,
           "length": 379
         },
@@ -4889,7 +4890,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p54"
           ],
-          "score": 0.49696675,
+          "score": 0.49839452,
           "start": 0,
           "length": 197
         }
@@ -4907,13 +4908,13 @@
         "multi",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.52,
+      "retrieve_s": 0.058,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p17"
           ],
-          "score": 0.6953887,
+          "score": 0.69415975,
           "start": 0,
           "length": 435
         },
@@ -4921,7 +4922,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p14"
           ],
-          "score": 0.61652446,
+          "score": 0.6143297,
           "start": 0,
           "length": 543
         },
@@ -4929,7 +4930,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p54"
           ],
-          "score": 0.58523476,
+          "score": 0.5883765,
           "start": 0,
           "length": 197
         },
@@ -4937,7 +4938,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec6.pdf#p16"
           ],
-          "score": 0.5717623,
+          "score": 0.57124615,
           "start": 0,
           "length": 387
         },
@@ -4945,7 +4946,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec11.pdf#p22"
           ],
-          "score": 0.5569924,
+          "score": 0.55599403,
           "start": 0,
           "length": 467
         }
@@ -4963,13 +4964,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.231,
+      "retrieve_s": 0.049,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec7.pdf#p21"
           ],
-          "score": 0.65607166,
+          "score": 0.6523868,
           "start": 0,
           "length": 411
         },
@@ -4977,7 +4978,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec7.pdf#p20"
           ],
-          "score": 0.5727223,
+          "score": 0.5728314,
           "start": 0,
           "length": 375
         },
@@ -4985,7 +4986,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec7.pdf#p22"
           ],
-          "score": 0.5010801,
+          "score": 0.5005183,
           "start": 0,
           "length": 387
         },
@@ -4993,7 +4994,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec7.pdf#p29"
           ],
-          "score": 0.49495906,
+          "score": 0.49838057,
           "start": 0,
           "length": 479
         },
@@ -5001,7 +5002,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec7.pdf#p23"
           ],
-          "score": 0.48326504,
+          "score": 0.4865404,
           "start": 0,
           "length": 396
         }
@@ -5019,13 +5020,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.599,
+      "retrieve_s": 0.051,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec7.pdf#p31"
           ],
-          "score": 0.70863724,
+          "score": 0.70889187,
           "start": 0,
           "length": 233
         },
@@ -5033,7 +5034,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec7.pdf#p32"
           ],
-          "score": 0.58043426,
+          "score": 0.5771207,
           "start": 0,
           "length": 203
         },
@@ -5041,7 +5042,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec7.pdf#p34"
           ],
-          "score": 0.5529141,
+          "score": 0.55540556,
           "start": 0,
           "length": 435
         },
@@ -5049,17 +5050,17 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec7.pdf#p5"
           ],
-          "score": 0.5268817,
+          "score": 0.52811605,
           "start": 0,
           "length": 258
         },
         {
           "source_ids": [
-            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p18"
+            "mit-6-0001/MIT6_0001F16_Lec7.pdf#p1"
           ],
-          "score": 0.52308947,
+          "score": 0.5259757,
           "start": 0,
-          "length": 397
+          "length": 128
         }
       ],
       "ctx_chars": 1129,
@@ -5075,13 +5076,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.246,
+      "retrieve_s": 0.066,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec7.pdf#p10"
           ],
-          "score": 0.5334988,
+          "score": 0.5325,
           "start": 0,
           "length": 334
         },
@@ -5089,7 +5090,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec7.pdf#p7"
           ],
-          "score": 0.49392495,
+          "score": 0.49803892,
           "start": 0,
           "length": 479
         },
@@ -5097,7 +5098,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Use cases"
           ],
-          "score": 0.43872467,
+          "score": 0.44031644,
           "start": 520,
           "length": 594
         },
@@ -5105,7 +5106,7 @@
           "source_ids": [
             "missing-semester/code-quality.md#Testing"
           ],
-          "score": 0.43750906,
+          "score": 0.4373019,
           "start": 707,
           "length": 538
         },
@@ -5113,7 +5114,7 @@
           "source_ids": [
             "missing-semester/code-quality.md#Exercises"
           ],
-          "score": 0.4084582,
+          "score": 0.40894485,
           "start": 483,
           "length": 569
         }
@@ -5131,13 +5132,13 @@
         "multi",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.282,
+      "retrieve_s": 0.064,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec2.pdf#p6"
           ],
-          "score": 0.5422139,
+          "score": 0.53744924,
           "start": 0,
           "length": 313
         },
@@ -5145,7 +5146,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec10.pdf#p12"
           ],
-          "score": 0.52922124,
+          "score": 0.52854174,
           "start": 0,
           "length": 325
         },
@@ -5153,7 +5154,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec7.pdf#p24"
           ],
-          "score": 0.5193188,
+          "score": 0.52004546,
           "start": 0,
           "length": 326
         },
@@ -5161,7 +5162,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md"
           ],
-          "score": 0.50393015,
+          "score": 0.5002177,
           "start": 2159,
           "length": 594
         },
@@ -5169,7 +5170,7 @@
           "source_ids": [
             "missing-semester/course-shell.md#Exercises"
           ],
-          "score": 0.49905643,
+          "score": 0.4953506,
           "start": 225,
           "length": 548
         }
@@ -5187,13 +5188,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.273,
+      "retrieve_s": 0.057,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec8.pdf#p12"
           ],
-          "score": 0.66759753,
+          "score": 0.6685509,
           "start": 0,
           "length": 349
         },
@@ -5201,7 +5202,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec8.pdf#p13"
           ],
-          "score": 0.5827218,
+          "score": 0.58126915,
           "start": 0,
           "length": 407
         },
@@ -5209,7 +5210,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec8.pdf#p11"
           ],
-          "score": 0.57275,
+          "score": 0.5725862,
           "start": 0,
           "length": 300
         },
@@ -5217,7 +5218,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec9.pdf#p4"
           ],
-          "score": 0.5580534,
+          "score": 0.5585351,
           "start": 0,
           "length": 599
         },
@@ -5225,7 +5226,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec8.pdf#p10"
           ],
-          "score": 0.53528535,
+          "score": 0.53392446,
           "start": 0,
           "length": 311
         }
@@ -5243,13 +5244,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.951,
+      "retrieve_s": 0.054,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec8.pdf#p3"
           ],
-          "score": 0.5430346,
+          "score": 0.5396701,
           "start": 0,
           "length": 334
         },
@@ -5257,7 +5258,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md"
           ],
-          "score": 0.47320387,
+          "score": 0.47021377,
           "start": 2159,
           "length": 594
         },
@@ -5265,28 +5266,28 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec1.pdf#p24"
           ],
-          "score": 0.46088904,
+          "score": 0.45984948,
           "start": 0,
           "length": 360
         },
         {
           "source_ids": [
-            "mit-6-0001/MIT6_0001F16_Lec4.pdf#p1"
+            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p4"
           ],
-          "score": 0.434678,
+          "score": 0.43383205,
           "start": 0,
-          "length": 123
+          "length": 276
         },
         {
           "source_ids": [
-            "mit-6-0001/MIT6_0001F16_Lec8.pdf#p4"
+            "mit-6-0001/MIT6_0001F16_Lec4.pdf#p1"
           ],
-          "score": 0.4336871,
+          "score": 0.43274117,
           "start": 0,
-          "length": 276
+          "length": 123
         }
       ],
-      "ctx_chars": 1411,
+      "ctx_chars": 1564,
       "recall@1": 1.0,
       "recall@3": 1.0,
       "recall@5": 1.0,
@@ -5299,13 +5300,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.71,
+      "retrieve_s": 0.05,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec9.pdf#p2"
           ],
-          "score": 0.58552766,
+          "score": 0.5854311,
           "start": 0,
           "length": 203
         },
@@ -5313,7 +5314,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec8.pdf#p19"
           ],
-          "score": 0.57177293,
+          "score": 0.5710364,
           "start": 0,
           "length": 367
         },
@@ -5321,7 +5322,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec9.pdf#p20"
           ],
-          "score": 0.5159793,
+          "score": 0.51862526,
           "start": 0,
           "length": 486
         },
@@ -5329,7 +5330,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec9.pdf#p1"
           ],
-          "score": 0.498113,
+          "score": 0.49917042,
           "start": 0,
           "length": 116
         },
@@ -5337,7 +5338,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md#Exercises"
           ],
-          "score": 0.49522695,
+          "score": 0.4956498,
           "start": 0,
           "length": 11
         }
@@ -5355,13 +5356,13 @@
         "multi",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.325,
+      "retrieve_s": 0.053,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec8.pdf#p4"
           ],
-          "score": 0.61691344,
+          "score": 0.614185,
           "start": 0,
           "length": 276
         },
@@ -5369,7 +5370,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec9.pdf#p25"
           ],
-          "score": 0.59055984,
+          "score": 0.5914922,
           "start": 0,
           "length": 289
         },
@@ -5377,7 +5378,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec8.pdf#p20"
           ],
-          "score": 0.5642399,
+          "score": 0.56532645,
           "start": 0,
           "length": 403
         },
@@ -5385,7 +5386,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec5.pdf#p11"
           ],
-          "score": 0.5585612,
+          "score": 0.559101,
           "start": 0,
           "length": 393
         },
@@ -5393,7 +5394,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec8.pdf#p2"
           ],
-          "score": 0.5482581,
+          "score": 0.548238,
           "start": 0,
           "length": 427
         }
@@ -5411,13 +5412,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.358,
+      "retrieve_s": 0.065,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec9.pdf#p12"
           ],
-          "score": 0.6572221,
+          "score": 0.656776,
           "start": 0,
           "length": 351
         },
@@ -5425,7 +5426,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec8.pdf#p11"
           ],
-          "score": 0.621941,
+          "score": 0.6230679,
           "start": 0,
           "length": 300
         },
@@ -5433,7 +5434,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec8.pdf#p7"
           ],
-          "score": 0.6101345,
+          "score": 0.6098349,
           "start": 0,
           "length": 462
         },
@@ -5441,7 +5442,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec8.pdf#p10"
           ],
-          "score": 0.6043914,
+          "score": 0.60458815,
           "start": 0,
           "length": 311
         },
@@ -5449,7 +5450,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec9.pdf#p4"
           ],
-          "score": 0.5710602,
+          "score": 0.5706843,
           "start": 502,
           "length": 139
         }
@@ -5467,13 +5468,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.284,
+      "retrieve_s": 0.047,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec9.pdf#p2"
           ],
-          "score": 0.6316962,
+          "score": 0.6320195,
           "start": 0,
           "length": 203
         },
@@ -5481,7 +5482,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec9.pdf#p1"
           ],
-          "score": 0.5901816,
+          "score": 0.5880196,
           "start": 0,
           "length": 116
         },
@@ -5489,7 +5490,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec9.pdf#p15"
           ],
-          "score": 0.5884089,
+          "score": 0.5842736,
           "start": 0,
           "length": 223
         },
@@ -5497,7 +5498,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec8.pdf#p8"
           ],
-          "score": 0.53865105,
+          "score": 0.53872013,
           "start": 0,
           "length": 460
         },
@@ -5505,7 +5506,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec9.pdf#p16"
           ],
-          "score": 0.5335299,
+          "score": 0.531592,
           "start": 0,
           "length": 362
         }
@@ -5523,13 +5524,13 @@
         "easy",
         "mit-6-0001"
       ],
-      "retrieve_s": 0.22,
+      "retrieve_s": 0.05,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec9.pdf#p12"
           ],
-          "score": 0.59957266,
+          "score": 0.6003017,
           "start": 0,
           "length": 351
         },
@@ -5537,7 +5538,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec9.pdf#p10"
           ],
-          "score": 0.59361064,
+          "score": 0.59465396,
           "start": 0,
           "length": 270
         },
@@ -5545,7 +5546,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec8.pdf#p9"
           ],
-          "score": 0.5750542,
+          "score": 0.57700396,
           "start": 0,
           "length": 481
         },
@@ -5553,7 +5554,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec9.pdf#p11"
           ],
-          "score": 0.52936816,
+          "score": 0.53188556,
           "start": 0,
           "length": 442
         },
@@ -5561,7 +5562,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec9.pdf#p9"
           ],
-          "score": 0.51989067,
+          "score": 0.51935756,
           "start": 0,
           "length": 441
         }
@@ -5579,13 +5580,13 @@
         "multi",
         "mit-6-0001"
       ],
-      "retrieve_s": 1.222,
+      "retrieve_s": 0.061,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec9.pdf#p4"
           ],
-          "score": 0.71414274,
+          "score": 0.7137549,
           "start": 502,
           "length": 139
         },
@@ -5593,7 +5594,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec9.pdf#p4"
           ],
-          "score": 0.5960957,
+          "score": 0.59574723,
           "start": 0,
           "length": 599
         },
@@ -5601,7 +5602,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec8.pdf#p9"
           ],
-          "score": 0.5718498,
+          "score": 0.5743029,
           "start": 0,
           "length": 481
         },
@@ -5609,7 +5610,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec8.pdf#p11"
           ],
-          "score": 0.53851223,
+          "score": 0.5423018,
           "start": 0,
           "length": 300
         },
@@ -5617,7 +5618,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec9.pdf#p21"
           ],
-          "score": 0.5372044,
+          "score": 0.53756815,
           "start": 0,
           "length": 388
         }
@@ -5634,13 +5635,13 @@
       "tags": [
         "out_of_scope"
       ],
-      "retrieve_s": 0.225,
+      "retrieve_s": 0.051,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/agentic-coding.md"
           ],
-          "score": 0.39799786,
+          "score": 0.3975855,
           "start": 2159,
           "length": 594
         },
@@ -5648,7 +5649,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Advanced agents"
           ],
-          "score": 0.37613672,
+          "score": 0.37744275,
           "start": 4406,
           "length": 412
         },
@@ -5656,7 +5657,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Use cases"
           ],
-          "score": 0.35073972,
+          "score": 0.3505094,
           "start": 3617,
           "length": 311
         },
@@ -5664,7 +5665,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Use cases"
           ],
-          "score": 0.33325097,
+          "score": 0.33715105,
           "start": 4330,
           "length": 453
         },
@@ -5672,7 +5673,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Advanced agents"
           ],
-          "score": 0.31464353,
+          "score": 0.3169871,
           "start": 3906,
           "length": 498
         }
@@ -5685,13 +5686,13 @@
       "tags": [
         "out_of_scope"
       ],
-      "retrieve_s": 0.365,
+      "retrieve_s": 0.05,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec2.pdf#p7"
           ],
-          "score": 0.56384003,
+          "score": 0.56291926,
           "start": 0,
           "length": 261
         },
@@ -5699,7 +5700,7 @@
           "source_ids": [
             "missing-semester/shipping-code.md#Releases & Versioning"
           ],
-          "score": 0.5148239,
+          "score": 0.51498854,
           "start": 2743,
           "length": 392
         },
@@ -5707,7 +5708,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec2.pdf#p13"
           ],
-          "score": 0.47539997,
+          "score": 0.47261307,
           "start": 0,
           "length": 275
         },
@@ -5715,7 +5716,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec9.pdf#p24"
           ],
-          "score": 0.46071517,
+          "score": 0.45912194,
           "start": 0,
           "length": 593
         },
@@ -5723,7 +5724,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec2.pdf#p9"
           ],
-          "score": 0.4499846,
+          "score": 0.44708464,
           "start": 0,
           "length": 161
         }
@@ -5736,13 +5737,13 @@
       "tags": [
         "out_of_scope"
       ],
-      "retrieve_s": 0.206,
+      "retrieve_s": 0.048,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/debugging-profiling.md#Debugging (2)"
           ],
-          "score": 0.41517782,
+          "score": 0.4179058,
           "start": 3053,
           "length": 238
         },
@@ -5750,7 +5751,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec4.pdf#p19"
           ],
-          "score": 0.41149926,
+          "score": 0.41232258,
           "start": 0,
           "length": 227
         },
@@ -5758,28 +5759,28 @@
           "source_ids": [
             "missing-semester/command-line-environment.md#Environment variables"
           ],
-          "score": 0.39291748,
+          "score": 0.39809686,
           "start": 2683,
           "length": 574
         },
         {
           "source_ids": [
-            "mit-6-0001/MIT6_0001F16_Lec4.pdf#p3"
+            "missing-semester/course-shell.md#Topic 1: The Shell"
           ],
-          "score": 0.38235265,
+          "score": 0.387048,
           "start": 0,
-          "length": 131
+          "length": 66
         },
         {
           "source_ids": [
-            "missing-semester/course-shell.md#Topic 1: The Shell"
+            "mit-6-0001/MIT6_0001F16_Lec4.pdf#p3"
           ],
-          "score": 0.38219118,
+          "score": 0.38422498,
           "start": 0,
-          "length": 66
+          "length": 131
         }
       ],
-      "ctx_chars": 1170
+      "ctx_chars": 1105
     },
     {
       "id": "out_of_scope-4",
@@ -5787,13 +5788,13 @@
       "tags": [
         "out_of_scope"
       ],
-      "retrieve_s": 0.246,
+      "retrieve_s": 0.057,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/agentic-coding.md#Advanced agents"
           ],
-          "score": 0.5633297,
+          "score": 0.5623553,
           "start": 5314,
           "length": 452
         },
@@ -5801,7 +5802,7 @@
           "source_ids": [
             "missing-semester/shipping-code.md#Publishing"
           ],
-          "score": 0.5420102,
+          "score": 0.542964,
           "start": 5111,
           "length": 505
         },
@@ -5809,7 +5810,7 @@
           "source_ids": [
             "missing-semester/shipping-code.md#Dependencies & Environments"
           ],
-          "score": 0.5229213,
+          "score": 0.5203171,
           "start": 0,
           "length": 443
         },
@@ -5817,7 +5818,7 @@
           "source_ids": [
             "missing-semester/shipping-code.md#Dependencies & Environments"
           ],
-          "score": 0.51426053,
+          "score": 0.5142495,
           "start": 2525,
           "length": 290
         },
@@ -5825,7 +5826,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Use cases"
           ],
-          "score": 0.5119974,
+          "score": 0.51337886,
           "start": 3617,
           "length": 311
         }
@@ -5838,13 +5839,13 @@
       "tags": [
         "out_of_scope"
       ],
-      "retrieve_s": 0.255,
+      "retrieve_s": 0.052,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/development-environment.md#AI-powered development"
           ],
-          "score": 0.29992557,
+          "score": 0.29768437,
           "start": 0,
           "length": 445
         },
@@ -5852,7 +5853,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#How AI models and agents work"
           ],
-          "score": 0.29460788,
+          "score": 0.29219192,
           "start": 1000,
           "length": 571
         },
@@ -5860,28 +5861,28 @@
           "source_ids": [
             "missing-semester/beyond-code.md#Collaboration"
           ],
-          "score": 0.28244743,
+          "score": 0.27866164,
           "start": 0,
           "length": 308
         },
         {
           "source_ids": [
-            "missing-semester/course-shell.md#Motivation"
+            "missing-semester/beyond-code.md#Education"
           ],
-          "score": 0.2806988,
-          "start": 514,
-          "length": 466
+          "score": 0.27458388,
+          "start": 0,
+          "length": 577
         },
         {
           "source_ids": [
             "missing-semester/agentic-coding.md"
           ],
-          "score": 0.28053755,
+          "score": 0.27239293,
           "start": 2159,
           "length": 594
         }
       ],
-      "ctx_chars": 1790
+      "ctx_chars": 1901
     },
     {
       "id": "out_of_scope-6",
@@ -5889,13 +5890,13 @@
       "tags": [
         "out_of_scope"
       ],
-      "retrieve_s": 0.45,
+      "retrieve_s": 0.047,
       "retrieved": [
         {
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p19"
           ],
-          "score": 0.56394446,
+          "score": 0.56490755,
           "start": 0,
           "length": 336
         },
@@ -5903,7 +5904,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p24"
           ],
-          "score": 0.5512334,
+          "score": 0.55539465,
           "start": 0,
           "length": 68
         },
@@ -5911,7 +5912,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p16"
           ],
-          "score": 0.53125536,
+          "score": 0.5352967,
           "start": 0,
           "length": 369
         },
@@ -5919,7 +5920,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p22"
           ],
-          "score": 0.5298036,
+          "score": 0.53401905,
           "start": 0,
           "length": 181
         },
@@ -5927,7 +5928,7 @@
           "source_ids": [
             "mit-6-0001/MIT6_0001F16_Lec12.pdf#p21"
           ],
-          "score": 0.52430046,
+          "score": 0.5268912,
           "start": 0,
           "length": 236
         }
@@ -5940,13 +5941,13 @@
       "tags": [
         "out_of_scope"
       ],
-      "retrieve_s": 0.257,
+      "retrieve_s": 0.049,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/version-control.md#Advanced Git"
           ],
-          "score": 0.665821,
+          "score": 0.6632007,
           "start": 0,
           "length": 565
         },
@@ -5954,7 +5955,7 @@
           "source_ids": [
             "missing-semester/version-control.md#Advanced Git"
           ],
-          "score": 0.65369457,
+          "score": 0.6520933,
           "start": 504,
           "length": 163
         },
@@ -5962,28 +5963,28 @@
           "source_ids": [
             "missing-semester/version-control.md#Branching and merging"
           ],
-          "score": 0.6280153,
+          "score": 0.6276264,
           "start": 0,
           "length": 428
         },
         {
           "source_ids": [
-            "missing-semester/version-control.md#Staging area"
+            "missing-semester/version-control.md#Undo"
           ],
-          "score": 0.62742436,
-          "start": 605,
-          "length": 440
+          "score": 0.62710285,
+          "start": 0,
+          "length": 135
         },
         {
           "source_ids": [
-            "missing-semester/version-control.md#Undo"
+            "missing-semester/version-control.md#Staging area"
           ],
-          "score": 0.62715805,
-          "start": 0,
-          "length": 135
+          "score": 0.6259537,
+          "start": 605,
+          "length": 440
         }
       ],
-      "ctx_chars": 1596
+      "ctx_chars": 1291
     },
     {
       "id": "out_of_scope-8",
@@ -5991,13 +5992,13 @@
       "tags": [
         "out_of_scope"
       ],
-      "retrieve_s": 0.293,
+      "retrieve_s": 0.05,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/agentic-coding.md"
           ],
-          "score": 0.51540315,
+          "score": 0.5120488,
           "start": 2159,
           "length": 594
         },
@@ -6005,7 +6006,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Use cases"
           ],
-          "score": 0.4534527,
+          "score": 0.4522741,
           "start": 3617,
           "length": 311
         },
@@ -6013,7 +6014,7 @@
           "source_ids": [
             "missing-semester/shipping-code.md#Services & Orchestration"
           ],
-          "score": 0.4533603,
+          "score": 0.45041832,
           "start": 3300,
           "length": 318
         },
@@ -6021,7 +6022,7 @@
           "source_ids": [
             "missing-semester/code-quality.md#Learning regex"
           ],
-          "score": 0.441293,
+          "score": 0.43897706,
           "start": 490,
           "length": 111
         },
@@ -6029,7 +6030,7 @@
           "source_ids": [
             "missing-semester/agentic-coding.md#Use cases"
           ],
-          "score": 0.43049496,
+          "score": 0.4265526,
           "start": 3015,
           "length": 600
         }
@@ -6042,13 +6043,13 @@
       "tags": [
         "out_of_scope"
       ],
-      "retrieve_s": 0.298,
+      "retrieve_s": 0.054,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/shipping-code.md#Services & Orchestration"
           ],
-          "score": 0.4987623,
+          "score": 0.499789,
           "start": 3620,
           "length": 324
         },
@@ -6056,7 +6057,7 @@
           "source_ids": [
             "missing-semester/command-line-environment.md#Signals"
           ],
-          "score": 0.4971339,
+          "score": 0.4953277,
           "start": 2618,
           "length": 493
         },
@@ -6064,28 +6065,28 @@
           "source_ids": [
             "missing-semester/debugging-profiling.md#Resource Monitoring"
           ],
-          "score": 0.4790681,
+          "score": 0.4844622,
           "start": 561,
           "length": 447
         },
         {
           "source_ids": [
-            "missing-semester/agentic-coding.md"
+            "missing-semester/shipping-code.md#VMs & Containers"
           ],
-          "score": 0.47409654,
-          "start": 2159,
-          "length": 594
+          "score": 0.47415325,
+          "start": 1096,
+          "length": 508
         },
         {
           "source_ids": [
-            "missing-semester/shipping-code.md#VMs & Containers"
+            "missing-semester/agentic-coding.md#Use cases"
           ],
-          "score": 0.4736998,
-          "start": 1096,
-          "length": 508
+          "score": 0.47233927,
+          "start": 3897,
+          "length": 431
         }
       ],
-      "ctx_chars": 1858
+      "ctx_chars": 1772
     },
     {
       "id": "out_of_scope-10",
@@ -6093,13 +6094,13 @@
       "tags": [
         "out_of_scope"
       ],
-      "retrieve_s": 0.336,
+      "retrieve_s": 0.05,
       "retrieved": [
         {
           "source_ids": [
             "missing-semester/version-control.md#Undo"
           ],
-          "score": 0.84053755,
+          "score": 0.839013,
           "start": 0,
           "length": 135
         },
@@ -6107,7 +6108,7 @@
           "source_ids": [
             "missing-semester/version-control.md#Exercises"
           ],
-          "score": 0.6959185,
+          "score": 0.6953451,
           "start": 949,
           "length": 560
         },
@@ -6115,7 +6116,7 @@
           "source_ids": [
             "missing-semester/version-control.md#Advanced Git"
           ],
-          "score": 0.6813834,
+          "score": 0.6818489,
           "start": 0,
           "length": 565
         },
@@ -6123,17 +6124,17 @@
           "source_ids": [
             "missing-semester/version-control.md#Basics"
           ],
-          "score": 0.6733834,
+          "score": 0.67418873,
           "start": 515,
           "length": 311
         },
         {
           "source_ids": [
-            "missing-semester/version-control.md#Modeling history: relating snapshots"
+            "missing-semester/version-control.md#Repositories"
           ],
-          "score": 0.6710517,
-          "start": 1450,
-          "length": 356
+          "score": 0.67274296,
+          "start": 328,
+          "length": 408
         }
       ],
       "ctx_chars": 1571
@@ -6142,11 +6143,11 @@
   "summary": {
     "questions": 110,
     "recall@1": 0.665,
-    "recall@3": 0.85,
+    "recall@3": 0.845,
     "recall@5": 0.9,
     "mrr": 0.831,
-    "ctx_chars": 1469.245,
-    "retrieve_s": 1.005,
+    "ctx_chars": 1466.264,
+    "retrieve_s": 0.062,
     "refusal_ok": null,
     "citation_hit": null,
     "inline_cited": null,
@@ -6159,8 +6160,8 @@
       "recall@3": 0.938,
       "recall@5": 0.975,
       "mrr": 0.837,
-      "ctx_chars": 1489.213,
-      "retrieve_s": 1.09,
+      "ctx_chars": 1489.138,
+      "retrieve_s": 0.064,
       "refusal_ok": null,
       "citation_hit": null,
       "inline_cited": null,
@@ -6172,8 +6173,8 @@
       "recall@3": 0.89,
       "recall@5": 0.94,
       "mrr": 0.899,
-      "ctx_chars": 1689.02,
-      "retrieve_s": 1.756,
+      "ctx_chars": 1686.98,
+      "retrieve_s": 0.072,
       "refusal_ok": null,
       "citation_hit": null,
       "inline_cited": null,
@@ -6182,11 +6183,11 @@
     "mit-6-0001": {
       "questions": 50,
       "recall@1": 0.56,
-      "recall@3": 0.81,
+      "recall@3": 0.8,
       "recall@5": 0.86,
       "mrr": 0.762,
-      "ctx_chars": 1238.24,
-      "retrieve_s": 0.397,
+      "ctx_chars": 1240.62,
+      "retrieve_s": 0.053,
       "refusal_ok": null,
       "citation_hit": null,
       "inline_cited": null,
@@ -6195,11 +6196,11 @@
     "multi": {
       "questions": 20,
       "recall@1": 0.375,
-      "recall@3": 0.5,
+      "recall@3": 0.475,
       "recall@5": 0.6,
       "mrr": 0.804,
-      "ctx_chars": 1361.3,
-      "retrieve_s": 1.023,
+      "ctx_chars": 1362.45,
+      "retrieve_s": 0.055,
       "refusal_ok": null,
       "citation_hit": null,
       "inline_cited": null,
@@ -6211,8 +6212,8 @@
       "recall@3": null,
       "recall@5": null,
       "mrr": null,
-      "ctx_chars": 1525.4,
-      "retrieve_s": 0.293,
+      "ctx_chars": 1490.9,
+      "retrieve_s": 0.051,
       "refusal_ok": null,
       "citation_hit": null,
       "inline_cited": null,
