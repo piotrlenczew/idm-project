@@ -462,6 +462,16 @@ Wnioski:
   odpowiedź). W E3 agent może doczytać brakujący fragment albo osobno wyszukać drugą część
   pytania `multi`.
 
+## Etap 3: agent z tool callingiem
+
+### Poprawka przed agentem: ucięte odpowiedzi
+
+Kilka odpowiedzi urywało się w pół zdania na cudzysłowie przepisanym ze źródła: przy structured
+output `native` model wpisywał `"` bez escapowania, co kończyło pole `answer`. Dodaliśmy do
+promptu regułę, żeby zapisywać go jako `\"`. Wynik ([`eval/quote_fix/`](eval/quote_fix/README.md)):
+żadna odpowiedź nie jest ucięta, sędzia 88 → 89 poprawnych. Ten przebieg jest punktem
+odniesienia dla agenta.
+
 ## Starter
 
 Projekt jest forkiem startera RAG `idm-rag-starter` przygotowanego przez prowadzącego kurs.
