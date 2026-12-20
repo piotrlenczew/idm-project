@@ -69,7 +69,7 @@ SEARCH_DOCS_TOOL: dict[str, Any] = {
             "type": "object",
             "properties": {
                 "query": {"type": "string", "description": "Search query."},
-                "k": {"type": "integer", "description": "Number of fragments, 1-10.", "default": 4},
+                "k": {"type": "integer", "description": "Number of fragments, 1-6.", "default": 4},
             },
             "required": ["query"],
         },
@@ -85,6 +85,7 @@ class AgentStep:
     content: str
     arguments: dict[str, Any] = field(default_factory=dict)
     numbers: list[int] = field(default_factory=list)  # numery fragmentów z wyniku narzędzia
+    error: str = ""  # błędne wywołanie narzędzia (opis wrócił do modelu)
 
 
 @dataclass
@@ -99,6 +100,18 @@ class AgentResult(RagResult):
         return [s for s in self.steps if s.kind == "tool_call"]
 
 
+# Limity chroniące okno kontekstu (8192 tokenów) i czas odpowiedzi:
+MAX_FRAGMENTS = 12  # różnych fragmentów na pytanie (kontekst odpowiedzi końcowej ≤ ~8 tys. znaków)
+MAX_K = 6  # fragmentów na jedno wywołanie search_docs
+# Wywołanie narzędzia to kilkadziesiąt tokenów; limit ucina szkice odpowiedzi, które model pisze
+# zamiast „DONE” (odpowiedź końcowa i tak powstaje osobno, bez tego limitu).
+LOOP_MAX_TOKENS = 256
+
+
+class ToolError(ValueError):
+    """Błędne wywołanie narzędzia – opis wraca do modelu jako wynik narzędzia, pętla trwa dalej."""
+
+
 class SeenFragments:
     """Fragmenty zobaczone przez agenta, z numerami globalnymi w obrębie jednego pytania."""
 
@@ -106,33 +119,87 @@ class SeenFragments:
         self.hits: list[Hit] = []
         self._numbers: dict[str, int] = {}
 
-    def add(self, hits: list[Hit]) -> list[int]:
-        """Dodaje chunki (powtórzony chunk zachowuje numer) i zwraca ich numery."""
-        numbers = []
+    def add(self, hits: list[Hit]) -> tuple[list[int], bool]:
+        """Dodaje chunki (powtórzony chunk zachowuje numer) i zwraca ich numery.
+
+        Po osiągnięciu `MAX_FRAGMENTS` nowe chunki są pomijane; drugi element wyniku mówi,
+        czy coś pominięto.
+        """
+        numbers, skipped = [], False
         for hit in hits:
             key = hit.id or f"{hit.source_ids}|{hit.metadata.get('start')}"
             if key not in self._numbers:
+                if len(self.hits) >= MAX_FRAGMENTS:
+                    skipped = True
+                    continue
                 self.hits.append(hit)
                 self._numbers[key] = len(self.hits)
             numbers.append(self._numbers[key])
-        return numbers
+        return numbers, skipped
 
-    def format(self, numbers: list[int]) -> str:
-        """Tekst dla modelu – ten sam format co kontekst w `generate.format_context`."""
+    def format(self, numbers: list[int], shown: set[int] | None = None) -> str:
+        """Tekst dla modelu – ten sam format co kontekst w `generate.format_context`.
+
+        Fragmenty z `shown` (już pokazane modelowi) dostają tylko numer i etykietę.
+        """
         if not numbers:
             return "No results."
-        return "\n\n".join(
-            f"[{n}] ({self.hits[n - 1].label()})\n{self.hits[n - 1].text}" for n in numbers
-        )
+        shown = shown or set()
+        parts = []
+        for n in numbers:
+            hit = self.hits[n - 1]
+            body = "(already shown above)" if n in shown else hit.text
+            parts.append(f"[{n}] ({hit.label()})\n{body}")
+        return "\n\n".join(parts)
 
 
 def search_docs(
-    settings: Settings, seen: SeenFragments, query: str, k: int | None = None
+    settings: Settings, seen: SeenFragments, query: Any = None, k: Any = None
 ) -> tuple[str, list[int]]:
     """Narzędzie `search_docs`: retrieval; zwraca tekst dla modelu i numery fragmentów."""
-    k = settings.top_k if k is None else max(1, min(int(k), 10))
-    numbers = seen.add(retrieve(query, settings, k=k))
-    return seen.format(numbers), numbers
+    if not isinstance(query, str) or not query.strip():
+        raise ToolError('search_docs needs a non-empty "query" string.')
+    try:
+        k = settings.top_k if k is None else max(1, min(int(k), MAX_K))
+    except (TypeError, ValueError):
+        raise ToolError(f'"k" must be an integer from 1 to {MAX_K}.') from None
+    shown = set(range(1, len(seen.hits) + 1))
+    numbers, skipped = seen.add(retrieve(query, settings, k=k))
+    text = seen.format(numbers, shown)
+    if skipped:
+        text += f"\n\nFragment limit reached ({MAX_FRAGMENTS}). Reply DONE."
+    return text, numbers
+
+
+def parse_arguments(raw: str | None) -> dict[str, Any]:
+    """Argumenty wywołania narzędzia z JSON-a; błędny JSON → `ToolError` z opisem dla modelu."""
+    try:
+        args = json.loads(raw or "{}")
+    except json.JSONDecodeError as err:
+        raise ToolError(f"Arguments are not valid JSON ({err.msg}).") from None
+    if not isinstance(args, dict):
+        raise ToolError("Arguments must be a JSON object.")
+    return args
+
+
+def call_tool(
+    settings: Settings, seen: SeenFragments, name: str, raw_args: str | None
+) -> AgentStep:
+    """Wykonuje jedno wywołanie narzędzia; błąd zamienia na krok z opisem zamiast wyjątku."""
+    args: dict[str, Any] = {}
+    try:
+        args = parse_arguments(raw_args)
+        if name != "search_docs":
+            raise ToolError(f"Unknown tool: {name}. Available tools: search_docs.")
+        unknown = set(args) - {"query", "k"}
+        if unknown:
+            raise ToolError(f"Unknown arguments: {', '.join(sorted(unknown))}.")
+        result, numbers = search_docs(settings, seen, **args)
+        return AgentStep("tool_call", result, {"name": name, **args}, numbers)
+    except ToolError as err:
+        message = f'Error: {err} Example call: search_docs({{"query": "git rebase"}}).'
+        details = {"name": name, **args} if args else {"name": name, "raw": raw_args}
+        return AgentStep("tool_call", message, details, error=str(err))
 
 
 def run_agent(
@@ -160,7 +227,10 @@ def run_agent(
     for _ in range(max_steps):
         t0 = time.perf_counter()
         response = client.chat.completions.create(
-            **chat_kwargs(settings), messages=messages, tools=[SEARCH_DOCS_TOOL]
+            **chat_kwargs(settings),
+            messages=messages,
+            tools=[SEARCH_DOCS_TOOL],
+            max_tokens=LOOP_MAX_TOKENS,
         )
         llm_s += time.perf_counter() - t0
         message = response.choices[0].message
@@ -172,21 +242,17 @@ def run_agent(
         # Odpowiedź asystenta z tool_calls musi trafić do historii PRZED wynikami narzędzi.
         messages.append(message.model_dump(exclude_none=True))
         for call in message.tool_calls:
-            args = json.loads(call.function.arguments or "{}")
             t0 = time.perf_counter()
-            if call.function.name == "search_docs":
-                result, numbers = search_docs(settings, seen, **args)
-            else:
-                result, numbers = f"Unknown tool: {call.function.name}", []
+            step = call_tool(settings, seen, call.function.name, call.function.arguments)
             tool_s += time.perf_counter() - t0
-            record(AgentStep("tool_call", result, {"name": call.function.name, **args}, numbers))
-            messages.append({"role": "tool", "tool_call_id": call.id, "content": result})
+            record(step)
+            messages.append({"role": "tool", "tool_call_id": call.id, "content": step.content})
     else:
         record(AgentStep("done", f"limit kroków ({max_steps})"))
 
-    if not any(s.kind == "tool_call" for s in steps):
-        # Agent nie szukał wcale – szukamy pytaniem, jak zwykły RAG (krok oznaczony `auto`),
-        # żeby odpowiedź końcowa nie powstała bez kontekstu.
+    if not seen.hits:
+        # Agent nie znalazł nic (nie szukał, same błędne wywołania albo brak wyników) – szukamy
+        # pytaniem, jak zwykły RAG (krok `auto`), żeby odpowiedź nie powstała bez kontekstu.
         t0 = time.perf_counter()
         result, numbers = search_docs(settings, seen, question)
         tool_s += time.perf_counter() - t0

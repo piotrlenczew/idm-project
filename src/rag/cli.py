@@ -82,7 +82,9 @@ def cmd_agent(args: argparse.Namespace) -> None:
     from rag.agent import AgentStep, run_agent
 
     def show(step: AgentStep) -> None:
-        if step.kind == "tool_call":
+        if step.error:
+            console.print(f"[red]🔧 {escape(str(step.arguments))} → błąd: {escape(step.error)}[/]")
+        elif step.kind == "tool_call":
             numbers = ", ".join(f"[{n}]" for n in step.numbers) or "brak wyników"
             console.print(f"[cyan]🔧 {step.arguments}[/] → {numbers}")
         else:
