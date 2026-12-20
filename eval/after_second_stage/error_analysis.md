@@ -96,26 +96,30 @@ odpowiedź.
 Za hipotezą przemawia to, że wszystkie trzy ucięte odpowiedzi kończą się dokładnie przed `"`
 w źródle (`means ` → `"any version…"`, `ValueError(` → `"something is wrong")`, `3+` → `"hi"`),
 w miejscach, gdzie odpowiedź nie mogłaby się skończyć naturalnie, a mimo to mają listę `citations`.
-Dwie inne odpowiedzi w E2 zawierają `"` i nie są ucięte – model nie myli się zawsze. **Hipoteza
-nie jest jeszcze potwierdzona**: wyniki zapisują odpowiedź po sparsowaniu, a nie surowy JSON.
-Sprawdzenie: to samo wywołanie co w `answer_question` z wypisaniem
-`response.choices[0].message.content`.
+Dwie inne odpowiedzi w E2 zawierają `"` i nie są ucięte – model nie myli się zawsze.
+
+**Hipoteza jest potwierdzona.** Wyniki zapisują odpowiedź po sparsowaniu, więc sprawdziliśmy
+surowy JSON (`response.choices[0].message.content` dla tego samego wywołania co
+w `answer_question`). We wszystkich trzech przypadkach string zamyka się na cytowanym `"`, np.
+``{"answer": "The Python version specifier `~=2.1.0` means ","citations": [1]}``. Poprawka
+(reguła o escapowaniu `"` w prompcie) i jej pomiar: [`eval/quote_fix/`](../quote_fix/README.md).
 
 ### Co z tego wynika dla E3
 
-Decyzja: poprawek nie wprowadzamy już w systemie z E2; wszystko robimy w ramach E3. Przebieg
-z tego katalogu zostaje punktem odniesienia. Agent korzysta z tego samego `retrieve()` (narzędzie
-`search_docs`), więc zmiana wspólnego kodu (retrieval, `structured.py`) zmienia też system bazowy –
-wtedy przebieg RAG trzeba powtórzyć na tym samym commicie co agenta, żeby różnica E3 − E2 wynikała
-tylko z agenta.
+Decyzja: przed agentem naprawiamy tylko błąd D, bo to błąd, a nie technika. Poprawka i nowy
+przebieg są w [`eval/quote_fix/`](../quote_fix/README.md) i to on jest punktem odniesienia dla E3.
+Pozostałe poprawki robimy w ramach E3 (B i C przez narzędzia agenta). Złotego zestawu (A),
+resztek ligatur (F) ani nakładania się chunków nie zmieniamy. Agent korzysta z tego samego
+`retrieve()` (narzędzie `search_docs`), więc zmiana wspólnego kodu (retrieval, `structured.py`)
+zmienia też system bazowy – wtedy przebieg RAG trzeba powtórzyć na tym samym commicie co agenta,
+żeby różnica E3 − E2 wynikała tylko z agenta.
 
 Kolejność według liczby błędnych odpowiedzi, które zmiana może naprawić:
 
-1. **Ucięcie na `"`** (D – 2 błędne + 1 nieukarana): najpierw potwierdzić hipotezę, potem np.
-   instrukcja w prompcie (kod i cytaty w backtickach albo pojedynczych cudzysłowach), wykrywanie
-   uciętej odpowiedzi z ponowieniem albo zamiana `"` w kontekście na `“ ”`. Dotyczy też agenta,
-   jeśli jego odpowiedź końcowa (z numerami cytowań, potrzebnymi do `citation_hit`) pójdzie przez
-   structured output albo narzędzie z argumentami w JSON-ie.
+1. **Ucięcie na `"`** (D – 2 błędne + 1 nieukarana): **zrobione** w
+   [`eval/quote_fix/`](../quote_fix/README.md) regułą o escapowaniu `"` w prompcie. Ta sama
+   reguła dotyczy agenta, jeśli jego odpowiedź końcowa (z numerami cytowań, potrzebnymi do
+   `citation_hit`) pójdzie przez structured output albo narzędzie z argumentami w JSON-ie.
 2. **Reguły czytania kontekstu w prompcie agenta** (E – 5): najpierw odpowiedz wprost (tak/nie,
    nazwa pojęcia), tytuł slajdu też jest treścią. Przypadki 13, 27 i 28 mogą być ograniczeniem
    samego modelu 4B.
@@ -289,7 +293,7 @@ with 2.1.0", which translates to `>=2.1.0` and `<2.2.0`”.
 **Grupa:** D – ucięcie odpowiedzi na `"`.
 
 **Uzasadnienie:** retrieval jest idealny. Odpowiedź urywa się dokładnie przed cudzysłowem, którym
-w [1] zaczyna się cytowana definicja – zgodnie z hipotezą z sekcji „Błąd D”. W E1 to pytanie
+w [1] zaczyna się cytowana definicja – zgodnie z mechanizmem z sekcji „Błąd D”. W E1 to pytanie
 ucięło się identycznie, przy innym kontekście, więc błąd jest powtarzalny.
 
 ### 8. `mit-6-0001/MIT6_0001F16_Lec1.pdf:multi-1`
