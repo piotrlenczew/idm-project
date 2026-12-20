@@ -17,6 +17,9 @@ w pierwszym przebiegu skończyły się błędem Ollamy („model runner has unex
 Ollamy brak wolnej pamięci RAM). Uruchomiono je ponownie (`--golden` z tymi trzema pytaniami, ten sam
 commit, indeks i `config`) i ich wiersze zastąpiły wiersze z błędem; średnie przeliczono.
 
+Analiza pytań bez oczekiwanego źródła w kontekście, ze źródłem poza [1] i z błędną odpowiedzią
+(wnioski dla E3): [`error_analysis.md`](error_analysis.md).
+
 ## Ocena przez sędziego
 
 Wszystkie 110 odpowiedzi ocenił LLM-as-a-judge (`rag judge`) jednym przebiegiem z `seed` 0
