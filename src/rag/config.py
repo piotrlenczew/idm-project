@@ -69,6 +69,17 @@ class Settings:
     chunk_overlap: int
     structured_output: str
 
+    # --- Agent (`rag agent`, `rag eval --agent`) ---
+    # Wywołania modelu z narzędziami po startowym retrievalu (każde może zwrócić kilka tool_calls).
+    agent_max_rounds: int
+    # Różnych fragmentów na pytanie (startowe TOP_K + dobrane narzędziami) – chroni okno kontekstu.
+    agent_max_fragments: int
+    # Fragmentów na dodatkowe search_docs (najlepsze dla całego pytania są już w startowych TOP_K).
+    agent_search_k: int
+    # Limit tokenów odpowiedzi w pętli – wywołanie narzędzia to kilkadziesiąt tokenów; limit ucina
+    # szkice odpowiedzi pisane zamiast „DONE” (odpowiedź końcowa powstaje osobno, bez limitu).
+    agent_loop_max_tokens: int
+
     # --- LLM-as-a-judge (ocena odpowiedzi, `rag judge`; natywne API Gemini) ---
     judge_api_key: str
     judge_model: str
@@ -100,6 +111,12 @@ class Settings:
             raise ValueError("RETRIEVAL_CANDIDATES musi być dodatnie (np. 20)")
         if self.chunk_overlap >= self.chunk_size:
             raise ValueError("CHUNK_OVERLAP musi być mniejszy niż CHUNK_SIZE")
+        for name in ("agent_max_rounds", "agent_search_k", "agent_loop_max_tokens"):
+            if getattr(self, name) < 1:
+                raise ValueError(f"{name.upper()} musi być dodatnie")
+        if self.agent_max_fragments < self.top_k:
+            # Inaczej agent ucinałby startowe fragmenty i nie startowałby od kontekstu RAG.
+            raise ValueError("AGENT_MAX_FRAGMENTS musi być ≥ TOP_K")
 
     @property
     def is_local_ollama(self) -> bool:
@@ -144,6 +161,10 @@ def load_settings(env_file: str | None = ".env") -> Settings:
         chunk_size=int(_env("CHUNK_SIZE", "600")),
         chunk_overlap=int(_env("CHUNK_OVERLAP", "100")),
         structured_output=_env("STRUCTURED_OUTPUT", "auto"),
+        agent_max_rounds=int(_env("AGENT_MAX_ROUNDS", "2")),
+        agent_max_fragments=int(_env("AGENT_MAX_FRAGMENTS", "10")),
+        agent_search_k=int(_env("AGENT_SEARCH_K", "3")),
+        agent_loop_max_tokens=int(_env("AGENT_LOOP_MAX_TOKENS", "128")),
         judge_api_key=_env("JUDGE_API_KEY", ""),
         judge_model=_env("JUDGE_MODEL", "gemini-3.5-flash-lite"),
         judge_thinking_level=_env("JUDGE_THINKING_LEVEL", "minimal"),

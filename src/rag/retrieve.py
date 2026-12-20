@@ -22,7 +22,7 @@ from rag import bm25
 from rag.config import Settings
 from rag.embeddings import embed_query
 from rag.rerank import rerank
-from rag.store import BM25, DENSE, get_client, search
+from rag.store import BM25, DENSE, get_chunk, get_client, search
 
 # Stała w RRF: 1 / (RRF_K + pozycja). 60 to wartość z oryginalnej pracy (Cormack i in., 2009) –
 # wygładza różnice między czołowymi pozycjami, więc liczy się zgodność obu list.
@@ -88,6 +88,30 @@ def retrieve(
     if settings.rerank_model:
         hits = rerank(query, hits, k, settings.rerank_model)
     return hits[:k]
+
+
+def next_chunk(hit: Hit, settings: Settings, collection: str | None = None) -> Hit | None:
+    """Chunk, który w pliku następuje po `hit` (kolejność czytania), albo None na końcu pliku.
+
+    `chunk_index` numeruje chunki w obrębie całego pliku, więc po ostatnim chunku strony PDF
+    przychodzi pierwszy chunk następnej strony, a po ostatnim chunku sekcji – początek następnej.
+    """
+    m = hit.metadata
+    if m.get("source") is None or m.get("chunk_index") is None:
+        return None
+    client = get_client(settings.qdrant_url)
+    record = get_chunk(
+        client,
+        collection or settings.collection,
+        m["source"],
+        m["chunk_index"] + 1,
+        m.get("chunking"),
+    )
+    if record is None:
+        return None
+    payload = dict(record.payload or {})
+    text = payload.pop("text", "")
+    return Hit(text=text, score=0.0, metadata=payload, id=str(record.id))
 
 
 def dense_search(

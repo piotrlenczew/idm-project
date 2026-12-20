@@ -55,7 +55,8 @@ def show(row: dict[str, Any], gold: dict[str, Any], top_k: int, texts: dict[str,
     print(f"\nOczekiwana odpowiedź: {gold['answer']}")
     print(f"Oczekiwane źródła: {', '.join(gold['source_ids']) or '– (spoza materiałów)'}")
     print(f"\nOdpowiedź modelu: {row['answer']}")
-    context = row["retrieved"][:top_k]  # model widział pierwsze TOP_K chunków
+    # Model widział pierwsze TOP_K chunków (RAG) albo fragmenty zebrane przez agenta (`context`).
+    context = row.get("context") or row["retrieved"][:top_k]
     expected = set(gold["source_ids"])
     for n, chunk in enumerate(context, start=1):
         # oczekiwany = chunk z oczekiwanego źródła (sekcji / strony); tekst pokazujemy dla

@@ -86,9 +86,12 @@ def cmd_agent(args: argparse.Namespace) -> None:
             console.print(f"[red]🔧 {escape(str(step.arguments))} → błąd: {escape(step.error)}[/]")
         elif step.kind == "tool_call":
             numbers = ", ".join(f"[{n}]" for n in step.numbers) or "brak wyników"
-            console.print(f"[cyan]🔧 {step.arguments}[/] → {numbers}")
+            if step.arguments.get("auto"):
+                console.print(f"[cyan]🔎 retrieval pytaniem[/] → {escape(numbers)}")
+            else:
+                console.print(f"[cyan]🔧 {escape(str(step.arguments))}[/] → {escape(numbers)}")
         else:
-            console.print(f"[dim]koniec wyszukiwania: {step.content[:200]}[/]")
+            console.print(f"[dim]koniec zbierania fragmentów: {escape(step.content[:200])}[/]")
 
     settings = get_settings()
     if args.question:
@@ -108,6 +111,8 @@ SHORT_HEADERS = {
     "citation_hit": "cyt.",
     "inline_cited": "[n]",
     "latency_s": "t[s]",
+    "tool_calls": "narz.",
+    "fragments": "frag.",
 }
 
 
@@ -116,7 +121,10 @@ def cmd_eval(args: argparse.Namespace) -> None:
 
     settings = get_settings()
     items = load_golden(Path(args.golden))
-    results = evaluate(items, settings, generate=args.generate, collection=args.collection)
+    generate = args.generate or args.agent
+    results = evaluate(
+        items, settings, generate=generate, collection=args.collection, agent=args.agent
+    )
     summary = results["summary"]
     # Kolumny = metryki policzone w tym przebiegu (bez --generate nie ma metryk odpowiedzi).
     metric_cols = [c for c in summary if c != "questions" and summary[c] is not None]
@@ -152,11 +160,13 @@ def cmd_eval(args: argparse.Namespace) -> None:
         "R@k = recall@k · MRR = mean reciprocal rank · ctx = znaki kontekstu w top-k"
         " · tR = czas retrievalu"
     )
-    if args.generate:
+    if generate:
         legend += (
             " · odm. = poprawna odmowa/odpowiedź · cyt. = cytat z oczekiwanego źródła"
             " · [n] = znaczniki źródeł w tekście"
         )
+    if args.agent:
+        legend += " · narz. = wywołania narzędzi · frag. = fragmenty w kontekście odpowiedzi"
     console.print(f"[dim]{escape(legend)}[/]")
 
     label = f"{Path(args.golden).stem}_{args.collection or settings.collection}"
@@ -165,7 +175,9 @@ def cmd_eval(args: argparse.Namespace) -> None:
         label += f"_{settings.retrieval}"
     if settings.rerank_model:
         label += "_rerank"
-    if args.generate:
+    if args.agent:
+        label += "_agent"
+    if generate:
         label += f"_{settings.llm_model.replace(':', '-').replace('/', '-')}"
     path = save_results(results, settings, Path("eval/results"), label)
     console.print(f"[dim]Zapisano: {path}[/]")
@@ -237,13 +249,16 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--show-context", action="store_true", help="pokaż pełny tekst chunków")
     p.set_defaults(func=cmd_ask)
 
-    p = sub.add_parser("agent", help="agent z narzędziem search_docs")
+    p = sub.add_parser("agent", help="agent z narzędziami search_docs i read_next")
     p.add_argument("question", nargs="?")
     p.set_defaults(func=cmd_agent)
 
     p = sub.add_parser("eval", help="ewaluacja na złotym zbiorze")
     p.add_argument("--golden", default="eval/golden.jsonl", help="złoty zbiór (JSONL)")
     p.add_argument("--generate", action="store_true", help="oceniaj też odpowiedzi (wolniej)")
+    p.add_argument(
+        "--agent", action="store_true", help="odpowiedzi z agenta zamiast RAG (włącza --generate)"
+    )
     p.add_argument("--collection")
     p.set_defaults(func=cmd_eval)
 

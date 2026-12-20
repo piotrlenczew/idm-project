@@ -22,3 +22,10 @@ def test_invalid_retrieval_mode(monkeypatch):
     monkeypatch.setenv("RETRIEVAL", "sparse")
     with pytest.raises(ValueError, match="RETRIEVAL"):
         load_settings(env_file=None)
+
+
+def test_agent_fragment_limit_must_fit_start_context(monkeypatch):
+    monkeypatch.setenv("TOP_K", "4")
+    monkeypatch.setenv("AGENT_MAX_FRAGMENTS", "3")
+    with pytest.raises(ValueError, match="AGENT_MAX_FRAGMENTS"):
+        load_settings(env_file=None)

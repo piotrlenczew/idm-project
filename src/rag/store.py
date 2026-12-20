@@ -103,6 +103,28 @@ def upsert_chunks(
         client.upsert(collection_name=collection, points=points[i : i + 256])
 
 
+def get_chunk(
+    client: QdrantClient, collection: str, source: str, chunk_index: int, chunking: str | None
+) -> models.Record | None:
+    """Chunk o numerze `chunk_index` w pliku `source` albo None, gdy takiego nie ma.
+
+    `chunking` zawęża wynik do jednej strategii, gdy kolekcja ma ich kilka (None = bez filtra).
+    """
+    fields = {"source": source, "chunk_index": chunk_index, "chunking": chunking}
+    conditions = [
+        models.FieldCondition(key=key, match=models.MatchValue(value=value))
+        for key, value in fields.items()
+        if value is not None
+    ]
+    points, _ = client.scroll(
+        collection_name=collection,
+        scroll_filter=models.Filter(must=conditions),
+        limit=1,
+        with_payload=True,
+    )
+    return points[0] if points else None
+
+
 def search(
     client: QdrantClient,
     collection: str,

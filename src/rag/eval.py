@@ -19,6 +19,13 @@ Metryki generacji (`--generate`):
 - citation_hit: wśród cytowanych chunków jest oczekiwane źródło,
 - inline_cited: odpowiedź ma w tekście znaczniki [n] przy twierdzeniach,
 - latency_s: czas retrieval + generacja.
+
+Agent (`--agent`, `rag.agent`): metryki retrievalu dotyczą startowego retrievalu pytaniem (tego
+samego co w RAG), a odpowiedź i cytowania – wszystkich fragmentów zebranych przez agenta:
+- tool_calls: liczba wywołań narzędzi przez model (bez startowego retrievalu),
+- fragments: liczba fragmentów w kontekście odpowiedzi końcowej.
+Wiersz ma też `context` (fragmenty, które widział model przy odpowiedzi, w kolejności numerów)
+i `agent_steps` (ślad wywołań narzędzi).
 """
 
 from __future__ import annotations
@@ -80,8 +87,15 @@ def evaluate(
     ks: tuple[int, ...] = (1, 3, 5),
     generate: bool = False,
     collection: str | None = None,
+    agent: bool = False,
 ) -> dict[str, Any]:
-    """Liczy metryki dla całego złotego zbioru. Zwraca słownik z wynikami per pytanie i średnimi."""
+    """Liczy metryki dla całego złotego zbioru. Zwraca słownik z wynikami per pytanie i średnimi.
+
+    `agent=True` – odpowiedzi z agenta (`rag.agent.run_agent`) zamiast zwykłego RAG.
+    """
+    if agent:
+        from rag.agent import run_agent
+
     max_k = max(ks)
     rows: list[dict[str, Any]] = []
     for item in items:
@@ -92,21 +106,16 @@ def evaluate(
         # Pobrane chunki – do analizy błędów bez ponownego retrievalu; model widział pierwsze
         # TOP_K z nich (cytowanie [n] = retrieved[n - 1]). Zamiast tekstu zapisujemy położenie
         # chunka w bloku (`start`, `length`) – tekst odtwarza się z korpusu.
-        row["retrieved"] = [
-            {
-                "source_ids": h.source_ids,
-                "score": h.score,
-                "start": h.metadata.get("start"),
-                "length": h.metadata.get("length"),
-            }
-            for h in hits
-        ]
+        row["retrieved"] = [chunk_position(h) for h in hits]
         result = None
-        if generate:
+        if generate or agent:
             try:
-                result = answer_question(
-                    item.question, settings, k=settings.top_k, collection=collection
-                )
+                if agent:
+                    result = run_agent(item.question, settings, collection=collection)
+                else:
+                    result = answer_question(
+                        item.question, settings, k=settings.top_k, collection=collection
+                    )
             except Exception as err:  # jedno nieudane pytanie nie przerywa całego przebiegu
                 row["error"] = f"{type(err).__name__}: {err}"
         if result is not None:
@@ -122,6 +131,18 @@ def evaluate(
                 # Czy odpowiedź ma znaczniki [n] w tekście (tylko dla pytań z odpowiedzią).
                 "inline_cited": result.has_inline_citations if item.source_ids else None,
             }
+            if agent:
+                row |= {
+                    "tool_calls": len(result.tool_calls),
+                    "fragments": len(result.hits),
+                    "context": [chunk_position(h) for h in result.hits],
+                    "agent_steps": [
+                        {"kind": s.kind, "arguments": s.arguments, "numbers": s.numbers}
+                        | ({"error": s.error} if s.error else {})
+                        | ({"content": s.content[:200]} if s.kind == "done" else {})
+                        for s in result.steps
+                    ],
+                }
         row["ctx_chars"] = sum(len(h.text) for h in hits[: settings.top_k])
         if item.source_ids:
             retrieved = [h.source_ids for h in hits]
@@ -133,6 +154,16 @@ def evaluate(
     tags = sorted({tag for row in rows for tag in row["tags"]})
     by_tag = {tag: summarize([r for r in rows if tag in r["tags"]], ks) for tag in tags}
     return {"rows": rows, "summary": summarize(rows, ks), "by_tag": by_tag}
+
+
+def chunk_position(hit: Hit) -> dict[str, Any]:
+    """Chunk w wynikach: źródło i położenie w bloku zamiast tekstu (tekst odtwarza się z korpusu)."""
+    return {
+        "source_ids": hit.source_ids,
+        "score": hit.score,
+        "start": hit.metadata.get("start"),
+        "length": hit.metadata.get("length"),
+    }
 
 
 def _mean(rows: list[dict[str, Any]], key: str) -> float | None:
@@ -151,6 +182,8 @@ def summarize(rows: list[dict[str, Any]], ks: tuple[int, ...]) -> dict[str, Any]
         "citation_hit",
         "inline_cited",
         "latency_s",
+        "tool_calls",
+        "fragments",
     ]
     for key in [*(f"recall@{k}" for k in ks), *keys]:
         summary[key] = _mean(rows, key)

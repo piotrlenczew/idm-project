@@ -32,7 +32,8 @@ cli.py ──► ingest.py ──► normalize.py ──► chunking.py ──�
    │
    ├─► generate.py ──► retrieve.py ──► embeddings.py, bm25.py, store.py, rerank.py (FastEmbed)
    │        └────────► structured.py ──► llm.py (OpenAI SDK, base_url z .env)
-   ├─► agent.py ────► retrieve.py (narzędzie search_docs), llm.py
+   ├─► agent.py ────► retrieve.py (startowy retrieval, narzędzia search_docs i read_next),
+   │                  generate.py (odpowiedź końcowa jak w RAG), llm.py
    ├─► eval.py ─────► retrieve.py, generate.py
    ├─► judge.py ────► eval.py, grades.py (LLM-as-a-judge)
    └─► check.py ────► wszystko powyżej (smoke test)
@@ -85,7 +86,7 @@ uv run python scripts/fetch_corpus.py  # pobranie korpusu do DATA_DIR
 uv run python scripts/show_blocks.py [ścieżki] [--full]  # wynik parsowania, bez Ollamy i Qdranta
 uv run python scripts/build_golden.py                    # interaktywne pisanie złotego zestawu
 uv run python scripts/grade_answers.py <wyniki.json> [--summary]  # ręczna ocena odpowiedzi
-make eval [ARGS=--generate]            # uv run rag eval
+make eval [ARGS=--generate|--agent]    # uv run rag eval (--agent: odpowiedzi z agenta)
 make judge ARGS="<wyniki.json> [--seed N]"   # uv run rag judge – ocena odpowiedzi przez Gemini
 make test                              # pytest, bez sieci – uruchamiaj po każdej zmianie
 make lint                              # ruff check + ruff format --check

@@ -131,3 +131,13 @@ def test_missing_bm25_vector_has_clear_error(settings):
     s = replace(settings, retrieval="bm25", collection="old_collection")
     with pytest.raises(RuntimeError, match="--recreate"):
         retrieve.retrieve("git stash", s)
+
+
+def test_next_chunk_follows_chunk_index_in_the_same_file(settings):
+    first = retrieve.retrieve("how do I stash changes?", settings, k=3)
+    by_index = {h.metadata["chunk_index"]: h for h in first}
+    following = retrieve.next_chunk(by_index[0], settings)
+    assert following is not None
+    assert following.text == TEXTS[1]
+    assert following.id == by_index[1].id  # ten sam punkt → agent rozpozna powtórzenie
+    assert retrieve.next_chunk(by_index[2], settings) is None  # koniec pliku

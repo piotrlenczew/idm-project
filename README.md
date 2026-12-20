@@ -105,6 +105,7 @@ właściwe fragmenty, jak model korzysta z kontekstu i czy odpowiedź jest popra
 
 ```bash
 make eval ARGS=--generate   # uv run rag eval --generate
+make eval ARGS=--agent      # to samo, ale odpowiedzi z agenta (E3)
 ```
 
 Dla każdego pytania przebieg zapisuje odpowiedź modelu, numery cytowanych fragmentów, pobrane
