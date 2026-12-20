@@ -33,6 +33,7 @@ from __future__ import annotations
 import json
 import statistics
 import time
+from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -88,17 +89,20 @@ def evaluate(
     generate: bool = False,
     collection: str | None = None,
     agent: bool = False,
+    report: Callable[[str], None] | None = None,
 ) -> dict[str, Any]:
     """Liczy metryki dla całego złotego zbioru. Zwraca słownik z wynikami per pytanie i średnimi.
 
     `agent=True` – odpowiedzi z agenta (`rag.agent.run_agent`) zamiast zwykłego RAG.
+    `report` dostaje po każdym pytaniu linię postępu (np. `print`); None = bez postępu.
     """
     if agent:
         from rag.agent import run_agent
 
     max_k = max(ks)
     rows: list[dict[str, Any]] = []
-    for item in items:
+    started = time.perf_counter()
+    for number, item in enumerate(items, start=1):
         row: dict[str, Any] = {"id": item.id, "question": item.question, "tags": item.tags}
         t0 = time.perf_counter()
         hits: list[Hit] = retrieve(item.question, settings, k=max_k, collection=collection)
@@ -150,10 +154,27 @@ def evaluate(
                 row[f"recall@{k}"] = recall_at_k(retrieved, item.source_ids, k)
             row["mrr"] = reciprocal_rank(retrieved, item.source_ids)
         rows.append(row)
+        if report:
+            report(progress_line(row, number, len(items), time.perf_counter() - started))
     # Średnie osobno dla każdego tagu (typ pytania: easy / multi / out_of_scope, korpus).
     tags = sorted({tag for row in rows for tag in row["tags"]})
     by_tag = {tag: summarize([r for r in rows if tag in r["tags"]], ks) for tag in tags}
     return {"rows": rows, "summary": summarize(rows, ks), "by_tag": by_tag}
+
+
+def progress_line(row: dict[str, Any], number: int, total: int, elapsed_s: float) -> str:
+    """Linia postępu po pytaniu: numer, id, czas odpowiedzi, wywołania narzędzi, szacunek końca."""
+    line = f"[{number}/{total}] {row['id']}"
+    if row.get("error"):
+        line += f": błąd {row['error']}"
+    elif row.get("latency_s") is not None:
+        line += f": {row['latency_s']:.1f} s"
+        if row.get("tool_calls") is not None:
+            line += f", narzędzia: {row['tool_calls']}"
+    remaining_s = elapsed_s / number * (total - number)
+    if remaining_s:
+        line += f" · zostało ok. {remaining_s / 60:.0f} min"
+    return line
 
 
 def chunk_position(hit: Hit) -> dict[str, Any]:

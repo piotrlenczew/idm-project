@@ -123,7 +123,12 @@ def cmd_eval(args: argparse.Namespace) -> None:
     items = load_golden(Path(args.golden))
     generate = args.generate or args.agent
     results = evaluate(
-        items, settings, generate=generate, collection=args.collection, agent=args.agent
+        items,
+        settings,
+        generate=generate,
+        collection=args.collection,
+        agent=args.agent,
+        report=lambda line: console.print(escape(line), style="dim"),
     )
     summary = results["summary"]
     # Kolumny = metryki policzone w tym przebiegu (bez --generate nie ma metryk odpowiedzi).
