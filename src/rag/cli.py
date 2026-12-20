@@ -6,6 +6,7 @@ import argparse
 import logging
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from rich.console import Console
 from rich.logging import RichHandler
@@ -14,6 +15,9 @@ from rich.markup import escape
 from rich.table import Table
 
 from rag.config import CHUNKING_STRATEGIES, get_settings
+
+if TYPE_CHECKING:
+    from rag.generate import RagResult
 
 console = Console()
 
@@ -35,10 +39,10 @@ def cmd_ingest(args: argparse.Namespace) -> None:
     )
 
 
-def cmd_ask(args: argparse.Namespace) -> None:
-    from rag.generate import answer_question, best_quote
+def show_result(result: RagResult, show_context: bool = False) -> None:
+    """Wypisuje odpowiedź, cytowane źródła (z cytatem dociąganym w kodzie) i czasy."""
+    from rag.generate import best_quote
 
-    result = answer_question(args.question, get_settings(), k=args.k, collection=args.collection)
     console.print(Markdown(result.answer.answer))
     if result.answered_from_context:
         console.print("\n[bold]Źródła cytowane:[/]")
@@ -61,10 +65,17 @@ def cmd_ask(args: argparse.Namespace) -> None:
         f"[dim]retrieval {result.retrieve_s}s · generacja {result.generate_s}s · "
         f"structured output: {result.mode}[/]"
     )
-    if args.show_context:
+    if show_context:
         for i, hit in enumerate(result.hits, start=1):
             console.rule(f"[{i}] {hit.label()}")
             console.print(hit.text)
+
+
+def cmd_ask(args: argparse.Namespace) -> None:
+    from rag.generate import answer_question
+
+    result = answer_question(args.question, get_settings(), k=args.k, collection=args.collection)
+    show_result(result, args.show_context)
 
 
 def cmd_agent(args: argparse.Namespace) -> None:
@@ -72,18 +83,18 @@ def cmd_agent(args: argparse.Namespace) -> None:
 
     def show(step: AgentStep) -> None:
         if step.kind == "tool_call":
-            console.print(f"[cyan]🔧 {step.arguments}[/]")
-            console.print(f"[dim]{step.content[:300]}…[/]")
+            numbers = ", ".join(f"[{n}]" for n in step.numbers) or "brak wyników"
+            console.print(f"[cyan]🔧 {step.arguments}[/] → {numbers}")
         else:
-            console.print(Markdown(step.content))
+            console.print(f"[dim]koniec wyszukiwania: {step.content[:200]}[/]")
 
     settings = get_settings()
     if args.question:
-        run_agent(args.question, settings, on_step=show)
+        show_result(run_agent(args.question, settings, on_step=show))
         return
     console.print("Tryb interaktywny agenta (pusta linia kończy).")
     while question := console.input("[bold]> [/]").strip():
-        run_agent(question, settings, on_step=show)
+        show_result(run_agent(question, settings, on_step=show))
 
 
 # Krótkie nagłówki, żeby tabela mieściła się w wąskim terminalu (legenda pod tabelą).
