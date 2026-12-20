@@ -29,6 +29,8 @@ Rules:
 - In the citations field, give a list of numbers – the numbers of all fragments you used, e.g. [2, 3].
 - If the context does not contain the answer, say plainly that the materials do not cover this,
   and leave the citations list empty. Do not guess.
+- The answer is a JSON string: write every double quote character inside it as \\"
+  (e.g. `raise ValueError(\\"message\\")`).
 """
 
 _MARKER = re.compile(r"\[(\d+)\]")
