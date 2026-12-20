@@ -6,7 +6,12 @@ Schemat:
        wiadomość `role="tool"` i wróć do kroku 1.
     3. Jeśli model odpowiedział tekstem (albo skończył się limit kroków) → koniec wyszukiwania.
     4. Odpowiedź końcowa: wszystkie fragmenty, które agent zobaczył, idą jako kontekst do tej samej
-       generacji co w zwykłym RAG (`generate.build_messages` + structured output `Answer`).
+       generacji co w zwykłym RAG (`generate.build_messages` + structured output `Answer`), z promptem
+       RAG uzupełnionym o reguły czytania kontekstu (`ANSWER_PROMPT`).
+
+Prompty wynikają z analizy błędów E2 (`eval/after_second_stage/error_analysis.md`): pytania złożone
+tracą drugą część, gdy jedno zapytanie obejmuje obie (grupa B), a model źle czyta dobry kontekst –
+pomija odpowiedź w tytule slajdu albo nie odpowiada wprost (grupa E).
 
 Fragmenty z narzędzi mają numery globalne w obrębie pytania ([1], [2], … przez wszystkie wywołania;
 ten sam chunk zwrócony drugi raz zachowuje numer), a kontekst odpowiedzi końcowej ma te same
@@ -25,18 +30,35 @@ from typing import Any
 from openai import OpenAI
 
 from rag.config import Settings
+from rag.generate import SYSTEM_PROMPT as RAG_PROMPT
 from rag.generate import Answer, RagResult, build_messages
 from rag.llm import chat_kwargs, llm_client
 from rag.retrieve import Hit, retrieve
 from rag.structured import complete_structured
 
 # Prompt i opis narzędzia po angielsku, bo materiały i zestaw testowy są po angielsku.
-SYSTEM_PROMPT = """You search a knowledge base of course materials to answer a question.
-Use the search_docs tool to find the fragments needed to answer it. You may call it several times
-with different queries, e.g. one query for each part of the question.
-When the fragments you found cover every part of the question, or you are sure the materials do
-not cover it, reply with the single word DONE. The final answer will be written from the fragments
-you found."""
+SYSTEM_PROMPT = """You search a knowledge base of course materials for the fragments needed to answer
+a question. You do not write the answer: it will be written later from the fragments you found.
+How to search:
+- If the question has several parts (e.g. "what is X and how do you do Y"), call search_docs
+  separately for each part.
+- Write short queries with the key terms of one part (commands, function names, concepts),
+  not the whole question.
+- Read the numbered fragments you get. If a part is still not covered, search again with other
+  words (a synonym, the name of the command or concept).
+- When every part is covered, or you have searched each part and the materials do not cover it,
+  reply with the single word DONE and nothing else."""
+
+# Reguły dodane do promptu RAG tylko dla odpowiedzi końcowej agenta.
+ANSWER_PROMPT = (
+    RAG_PROMPT
+    + """- If the question has several parts, answer every part, each with its own [n] markers.
+- Start with the direct answer to what is asked (yes/no, the name of the concept, the value),
+  then explain it briefly.
+- Slide titles and headings are content too: the answer may be in a title (e.g. "QUADRATIC
+  COMPLEXITY") and not in the bullet points below it.
+"""
+)
 
 SEARCH_DOCS_TOOL: dict[str, Any] = {
     "type": "function",
@@ -177,10 +199,10 @@ def run_agent(
             )
         )
 
-    # Odpowiedź końcowa z tego samego promptu co zwykły RAG, z numeracją fragmentów agenta.
+    # Odpowiedź końcowa: prompt RAG + reguły agenta, numeracja fragmentów jak w wynikach narzędzi.
     t0 = time.perf_counter()
     answer, mode = complete_structured(
-        client, settings, build_messages(question, seen.hits), Answer
+        client, settings, build_messages(question, seen.hits, ANSWER_PROMPT), Answer
     )
     llm_s += time.perf_counter() - t0
     return AgentResult(
