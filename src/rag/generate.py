@@ -129,10 +129,12 @@ def format_context(hits: list[Hit]) -> str:
     return "\n\n".join(f"[{i}] ({hit.label()})\n{hit.text}" for i, hit in enumerate(hits, start=1))
 
 
-def build_messages(question: str, hits: list[Hit]) -> list[dict[str, str]]:
+def build_messages(
+    question: str, hits: list[Hit], system_prompt: str = SYSTEM_PROMPT
+) -> list[dict[str, str]]:
     """Wiadomości dla chat completions: instrukcja systemowa + kontekst + pytanie."""
     user = f"Context:\n{format_context(hits)}\n\nQuestion: {question}"
-    return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user}]
+    return [{"role": "system", "content": system_prompt}, {"role": "user", "content": user}]
 
 
 def answer_question(
