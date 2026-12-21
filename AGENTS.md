@@ -21,8 +21,9 @@ Etapy projektu:
    `eval/runs/e2/hybrid/`, `eval/runs/e2/rerank/`, `eval/runs/e2/ligatures/`, przebieg końcowy
    w `eval/runs/e2/after_second_stage/`),
 3. E3 – agent z tool callingiem (model sam wybiera narzędzia; plan narzędzi w `docs/e1-baseline.md`,
-   opis w `docs/e3-agent.md`),
-   porównanie z E2 na tym samym zestawie.
+   opis w `docs/e3-agent.md`), porównanie z E2 na tym samym zestawie (zrobione: domyślny
+   `AGENT_MODE=assisted` w `eval/runs/e3/agent/`, wariant `autonomous`
+   w `eval/runs/e3/agent_autonomous/`, punkt odniesienia RAG w `eval/runs/e3/quote_fix/`).
 
 Wybieraj proste, jawne rozwiązania zamiast sprytnych abstrakcji. Repo musi działać na laptopach 8–16 GB
 (macOS/Windows/Linux).

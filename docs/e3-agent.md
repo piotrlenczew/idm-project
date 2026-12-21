@@ -56,7 +56,9 @@ i ponownego ingestu), a `read_source` przyjmuje numer fragmentu zamiast `source_
 przepisywał identyfikatorów. Recall agenta to `context_recall` – część oczekiwanych źródeł wśród
 zebranych fragmentów (recall@k i MRR w wynikach dotyczą retrievalu RAG, którego ten agent nie widzi).
 
-Wynik (`eval/runs/e3/agent_autonomous/`): … – szczegóły w [Porównaniu z E2](#porównanie-z-e2).
+Wynik ([`eval/runs/e3/agent_autonomous/`](../eval/runs/e3/agent_autonomous/README.md)): sędzia
+90 / 10 / 10 – lepiej niż RAG (89), gorzej niż agent ze startowym retrievalem (94); domyślnym
+trybem zostaje `assisted` – szczegóły w [Porównaniu z E2](#porównanie-z-e2).
 
 ```bash
 # w .env: AGENT_MODE=autonomous
@@ -77,18 +79,6 @@ Ustawienia agenta (w `.env`):
 
 ## Porównanie z E2
 
-<!-- SZABLON – do uzupełnienia po przebiegu agenta autonomicznego:
-1. Zacommitować kod, w .env ustawić AGENT_MODE=autonomous, uruchomić `make eval ARGS=--agent`.
-2. Ocena sędziego: `make judge ARGS="eval/results/<wyniki>_agent-autonomous_<model>.json --seed 0"`.
-3. Przenieść wyniki do eval/runs/e3/agent_autonomous/ z README.md (wzór: eval/runs/e1/first_version/README.md)
-   i zamienić `eval/runs/e3/agent_autonomous/` wyżej na link do tego README.
-4. Uzupełnić pola „…” (średnie z sekcji podsumowania w pliku .md wyników, oceny z podsumowania
-   `make judge`), napisać wnioski, dopisać wiersz w tabeli wyników README, oznaczyć E3 jako
-   zrobione (README – Cel, AGENTS.md – Etapy projektu) i usunąć ten komentarz.
-Kolumny RAG i agenta ze startowym retrievalem są wypełnione z eval/runs/e3/quote_fix/ i
-eval/runs/e3/agent/. Ich context_recall policzono z zapisanych fragmentów (RAG: pierwsze TOP_K
-z `retrieved`, agent: `context`), bo te przebiegi powstały przed dodaniem tej metryki. -->
-
 Porównujemy trzy sposoby zbierania kontekstu na tym samym zestawie 110 pytań. Model, embedding,
 indeks, retrieval (hybrid + reranking) i prompt odpowiedzi końcowej są we wszystkich takie same:
 - **RAG** – system po E2 z [poprawką cudzysłowów](#poprawka-przed-agentem-ucięte-odpowiedzi)
@@ -96,54 +86,85 @@ indeks, retrieval (hybrid + reranking) i prompt odpowiedzi końcowej są we wszy
 - **assisted** – [agent ze startowym retrievalem](#agent)
   ([`eval/runs/e3/agent/`](../eval/runs/e3/agent/README.md)),
 - **autonomous** – [agent, który sam szuka](#agent-który-sam-szuka-agent_modeautonomous)
-  (`eval/runs/e3/agent_autonomous/`).
+  ([`eval/runs/e3/agent_autonomous/`](../eval/runs/e3/agent_autonomous/README.md)).
 
 Metryki automatyczne (RAG / assisted / autonomous). `context_recall` to część oczekiwanych źródeł
-wśród fragmentów, z których powstała odpowiedź:
+wśród fragmentów, z których powstała odpowiedź (dla RAG i assisted policzony z zapisanych
+fragmentów – pierwsze `TOP_K` z `retrieved` albo `context` – bo te przebiegi powstały przed
+dodaniem tej metryki):
 
 | | pytań | context_recall | refusal_ok | citation_hit | inline_cited | fragmenty | wywołania narzędzi | czas [s] |
 |---|---|---|---|---|---|---|---|---|
-| **wszystkie** | 110 | 0.94 / 0.96 / … | 1.00 / 0.99 / … | 0.96 / 0.96 / … | 0.91 / 0.91 / … | 4 / 5.45 / … | – / 1.44 / … | 12.0 / 15.6 / … |
-| easy | 80 | 0.99 / 0.99 / … | 1.00 / 1.00 / … | 0.96 / 0.96 / … | 0.90 / 0.90 / … | 4 / 5.11 / … | – / 1.32 / … | 12.8 / 14.4 / … |
-| multi | 20 | 0.78 / 0.85 / … | 1.00 / 1.00 / … | 0.95 / 0.95 / … | 0.95 / 0.95 / … | 4 / 6.00 / … | – / 1.60 / … | 10.4 / 18.2 / … |
-| out_of_scope | 10 | – | 1.00 / 0.90 / … | – | – | 4 / 7.00 / … | – / 2.00 / … | 9.2 / 20.5 / … |
-| Missing Semester | 50 | 0.98 / 0.99 / … | 1.00 / 1.00 / … | 0.98 / 0.98 / … | 0.88 / 0.88 / … | 4 / 5.12 / … | – / 1.26 / … | 15.8 / 14.5 / … |
-| MIT 6.0001 | 50 | 0.91 / 0.93 / … | 1.00 / 1.00 / … | 0.94 / 0.94 / … | 0.94 / 0.94 / … | 4 / 5.46 / … | – / 1.50 / … | 8.8 / 15.8 / … |
+| **wszystkie** | 110 | 0.94 / 0.96 / 0.92 | 1.00 / 0.99 / 0.97 | 0.96 / 0.96 / 0.92 | 0.91 / 0.91 / 0.81 | 4 / 5.45 / 5.11 | – / 1.44 / 2.44 | 12.0 / 15.6 / 17.0 |
+| easy | 80 | 0.99 / 0.99 / 0.95 | 1.00 / 1.00 / 0.96 | 0.96 / 0.96 / 0.93 | 0.90 / 0.90 / 0.79 | 4 / 5.11 / 4.21 | – / 1.32 / 2.08 | 12.8 / 14.4 / 15.4 |
+| multi | 20 | 0.78 / 0.85 / 0.80 | 1.00 / 1.00 / 1.00 | 0.95 / 0.95 / 0.90 | 0.95 / 0.95 / 0.90 | 4 / 6.00 / 7.30 | – / 1.60 / 3.20 | 10.4 / 18.2 / 21.4 |
+| out_of_scope | 10 | – | 1.00 / 0.90 / 1.00 | – | – | 4 / 7.00 / 7.90 | – / 2.00 / 3.90 | 9.2 / 20.5 / 20.8 |
+| Missing Semester | 50 | 0.98 / 0.99 / 0.98 | 1.00 / 1.00 / 1.00 | 0.98 / 0.98 / 1.00 | 0.88 / 0.88 / 0.88 | 4 / 5.12 / 4.84 | – / 1.26 / 2.22 | 15.8 / 14.5 / 16.8 |
+| MIT 6.0001 | 50 | 0.91 / 0.93 / 0.86 | 1.00 / 1.00 / 0.94 | 0.94 / 0.94 / 0.84 | 0.94 / 0.94 / 0.74 | 4 / 5.46 / 4.82 | – / 1.50 / 2.38 | 8.8 / 15.8 / 16.4 |
 
 Poprawność według sędziego (RAG / assisted / autonomous):
 
 | | pytań | poprawna | błędna | poprawna odmowa |
 |---|---|---|---|---|
-| **wszystkie** | 110 | 89 / 94 / … | 11 / 6 / … | 10 / 10 / … |
-| easy | 80 | 75 / 76 / … | 5 / 4 / … | – |
-| multi | 20 | 14 / 18 / … | 6 / 2 / … | – |
-| out_of_scope | 10 | – | 0 / 0 / … | 10 / 10 / … |
-| Missing Semester | 50 | 45 / 48 / … | 5 / 2 / … | – |
-| MIT 6.0001 | 50 | 44 / 46 / … | 6 / 4 / … | – |
+| **wszystkie** | 110 | 89 / 94 / 90 | 11 / 6 / 10 | 10 / 10 / 10 |
+| easy | 80 | 75 / 76 / 75 | 5 / 4 / 5 | – |
+| multi | 20 | 14 / 18 / 15 | 6 / 2 / 5 | – |
+| out_of_scope | 10 | – | 0 / 0 / 0 | 10 / 10 / 10 |
+| Missing Semester | 50 | 45 / 48 / 48 | 5 / 2 / 2 | – |
+| MIT 6.0001 | 50 | 44 / 46 / 42 | 6 / 4 / 8 | – |
 
 Użycie narzędzi (wywołania modelu, bez startowego retrievalu agenta assisted):
 
 | | assisted | autonomous |
 |---|---|---|
-| wywołań na pytanie (średnio) | 1.44 | … |
-| pytań bez żadnego wywołania | 2 / 110 | … |
-| `search_docs` | 84 | … |
+| wywołań na pytanie (średnio) | 1.44 | 2.44 |
+| pytań bez żadnego wywołania | 2 / 110 | 0 / 110 |
+| pytań z wyczerpanym limitem rund | 50 / 110 (limit 2) | 20 / 110 (limit 4) |
+| `search_docs` | 84 | 137 |
 | `read_next` | 74 | – |
-| `keyword_search` | – | … |
-| `read_source` | – | … |
-| `list_sources` | – | … |
-| błędne wywołania (zły argument, nieznane narzędzie) | 0 | … |
-| powtórzone identyczne wywołania | – (nie liczone) | … |
+| `keyword_search` | – | 41 |
+| `read_source` | – | 89 |
+| `list_sources` | – | 2 |
+| błędne wywołania (zły argument, nieznane narzędzie) | 0 | 1 |
+| powtórzone identyczne wywołania | – (nie liczone) | 7 |
 
-Pytania, w których wyniki się różnią (autonomous względem assisted): … lepiej, … gorzej.
+Pytania, w których wyniki się różnią (autonomous względem assisted): 2 lepiej, 6 gorzej.
 Przykłady:
-- … – …,
-- … – ….
+- `Lec10.pdf:easy-2` – agent dwa razy szukał `"lower-order terms ignored complexity"`, nie
+  znalazł slajdu (`context_recall` = 0) i odmówił, choć retrieval całym pytaniem go znajduje,
+- `Lec8.pdf:multi-1` – znalazł definicję abstrakcji danych, ale nie slajd z interfejsem listy,
+  więc napisał, że materiały tego nie opisują,
+- `Lec10.pdf:easy-3` i `Lec12.pdf:easy-2` (lepiej) – wcześniejsze błędy generacji; odpowiedź
+  powstała z tych samych slajdów, inaczej sformułowana.
+
+Pozostałe pogorszenia: `Lec6.pdf:multi-1` (bez slajdu `p10` model uznał przypadek bazowy za
+odpowiednik kroku indukcyjnego), `Lec3.pdf:easy-1` (odpowiedź ucięta na cudzysłowie) oraz szum
+generacji i sędziego (`Lec4.pdf:easy-1`, `Lec9.pdf:multi-1`). Szczegóły:
+[`eval/runs/e3/agent_autonomous/`](../eval/runs/e3/agent_autonomous/README.md).
 
 Wnioski:
-- **autonomous a assisted**: …,
-- **pytania `multi`**: …,
-- **pytania spoza materiałów**: …,
-- **jak model korzysta z narzędzi**: …,
-- **koszt**: …,
-- **wersja końcowa**: … (który wariant zostaje domyślny i dlaczego).
+- **autonomous a assisted**: autonomous jest gorszy o 4 poprawne odpowiedzi (90 wobec 94), po
+  odjęciu szumu o ok. 3. Ten sam kierunek pokazuje `context_recall` (0.92 wobec 0.96), który nie
+  zależy od generacji ani sędziego. Startowy retrieval szuka całym pytaniem przez hybrid +
+  reranking (recall@5 = 0.95) – to najmocniejsza część systemu z E2. Autonomous z niej rezygnuje
+  i polega na zapytaniach pisanych przez model 4B, które są krótsze i gubią słowa z pytania.
+  Cała strata jest na slajdach MIT 6.0001 (42 wobec 46 poprawnych, `context_recall` 0.86 wobec
+  0.93); na notatkach Missing Semester oba warianty mają 48 poprawnych,
+- **pytania `multi`**: 15 / 20 – lepiej niż RAG (14), gorzej niż assisted (18). Agent zwykle szuka
+  osobno każdej części pytania (w 15 z 20 pytań co najmniej dwa różne zapytania), ale bez
+  startowego retrievalu część oczekiwanych slajdów mu umyka (`context_recall` 0.80 wobec 0.85),
+- **pytania spoza materiałów**: wszystkie 10 odmów poprawnych, ale dopiero po średnio 3.9
+  wywołaniach (20.8 s) – agent szuka do wyczerpania rund, zanim uzna, że materiały tego nie
+  obejmują,
+- **jak model korzysta z narzędzi**: woła narzędzia przy każdym pytaniu, najczęściej
+  `search_docs`, potem `read_source`; `keyword_search` rzadziej, a `list_sources` prawie wcale
+  (2 razy), więc filtr po plikach praktycznie nie jest używany. Słabe strony to powtarzanie
+  identycznych wywołań (7) i wyczerpywanie limitu rund (20 pytań),
+- **koszt**: 2.44 wywołania na pytanie wobec 1.44 i czas odpowiedzi 17.0 s wobec 15.6 s (RAG:
+  12.0 s) – mimo dwa razy większego limitu rund agent znajduje mniej,
+- **wersja końcowa**: domyślnym trybem zostaje `assisted` (`AGENT_MODE=assisted`): łączy
+  najmocniejszą część RAG (retrieval całym pytaniem) z narzędziami, które uzupełniają tylko
+  braki (druga część pytania, dalszy ciąg chunka), i jest tańszy. `autonomous` zostaje jako
+  opcja. Zastrzeżenia: zestaw testowy może sprzyjać startowemu retrievalowi (pytania pisane
+  z pojedynczych bloków, często słowami źródła), słabe strony autonomous to ograniczenia modelu
+  4B, a każdy wariant mierzyliśmy jednym przebiegiem.
