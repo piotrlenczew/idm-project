@@ -86,6 +86,16 @@ w `native`.
 - **Szum sędziego:** `Lec10.pdf:multi-1` i `Lec9.pdf:multi-1` (agent) oraz `Lec8.pdf:multi-1`
   (RAG) – treść praktycznie taka sama jak wcześniej, ocena inna.
 
+Prawdopodobna przyczyna: reguła „zacznij od bezpośredniej odpowiedzi (tak/nie, nazwa, wartość)…
+odpowiadaj tylko na pytanie” pasuje do pytań zamkniętych, ale przy pytaniach „dlaczego” i złożonych
+model ściska odpowiedź do jednego krótkiego zdania i na nim kończy
+(`command-line-environment.md:easy-1`, `agentic-coding.md:multi-1`). Zgadza się z tym podział na
+typy pytań: na łatwych prompt lekko pomógł (RAG 75 → 76, agent 76 → 78), na złożonych zaszkodził
+(RAG 14 → 13, agent 18 → 15, w tym dwa pytania, przy których sędzia zmienia zdanie). Naprawy dały
+inne reguły: odmowa tylko bez pasującego fragmentu i „odpowiedź może być w tytule slajdu” usunęły
+asekurację (`Lec10.pdf:easy-3`, `course-shell.md:easy-3`), zakaz własnego rozumowania –
+`Lec12.pdf:easy-2`. To hipoteza z jednego przebiegu – nie sprawdzaliśmy jej osobnym pomiarem.
+
 Wniosek: prompt naprawia błędy, dla których powstał, ale psuje podobną liczbę innych odpowiedzi
 (bez szumu: RAG +4 / −3, agent +3 / −2) – zamienia jeden rodzaj błędu (asekuracja,
 nadinterpretacja) na inny (zbyt skrótowa odpowiedź). Podzbiór zawyżył zysk, bo zawierał
