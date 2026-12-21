@@ -493,6 +493,15 @@ odpowiedź pogorszył (wyszukiwanie znalazło slajd z tematami całego kursu zam
 pozostałych zmian to szum modelu i sędziego. Model woła narzędzie prawie przy każdym pytaniu,
 także przy łatwych i spoza materiałów, stąd dłuższy czas odpowiedzi.
 
+### Próba: zmieniony prompt odpowiedzi (odrzucona)
+
+Część błędów to generacja: odpowiedź jest w kontekście, a model pisze, że materiały jej nie
+podają, albo dokłada własne rozumowanie. Sprawdziliśmy prompt, który każe zaczynać od
+bezpośredniej odpowiedzi i odmawiać tylko wtedy, gdy żaden fragment nie dotyczy pytania
+([`eval/answer_prompt/`](eval/answer_prompt/README.md)). Sędzia: RAG 89 → 89 poprawnych, agent
+94 → 93. Prompt naprawia błędy, dla których powstał, ale skraca inne odpowiedzi tak, że gubią
+sedno, więc zostaliśmy przy poprzednim prompcie.
+
 ## Starter
 
 Projekt jest forkiem startera RAG `idm-rag-starter` przygotowanego przez prowadzącego kurs.
