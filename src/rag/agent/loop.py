@@ -20,10 +20,10 @@ from rag.agent import assisted, autonomous
 from rag.agent.state import AgentResult, AgentStep, SeenFragments
 from rag.agent.tools import ToolContext, call_tool
 from rag.config import Settings
-from rag.generate import Answer, build_messages
-from rag.llm import chat_kwargs, llm_client
-from rag.retrieve import retrieve
-from rag.structured import complete_structured
+from rag.generation.generate import Answer, build_messages
+from rag.generation.llm import chat_kwargs, llm_client
+from rag.generation.structured import complete_structured
+from rag.retrieval.retrieve import retrieve
 
 # Limity pętli (rundy, fragmenty, k, tokeny) są w `Settings` (`AGENT_*` w `.env`).
 

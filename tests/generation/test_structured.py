@@ -8,9 +8,14 @@ import pytest
 from openai import APIConnectionError, InternalServerError
 from pydantic import BaseModel
 
-from rag import structured
 from rag.config import load_settings
-from rag.structured import StructuredOutputError, cached_mode, complete_structured, extract_json
+from rag.generation import structured
+from rag.generation.structured import (
+    StructuredOutputError,
+    cached_mode,
+    complete_structured,
+    extract_json,
+)
 
 
 class Out(BaseModel):

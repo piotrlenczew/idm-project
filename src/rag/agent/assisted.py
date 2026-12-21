@@ -17,7 +17,7 @@ from __future__ import annotations
 from typing import Any
 
 from rag.agent.tools import ToolContext, ToolError, ToolSpec, add_hits, fragment_number
-from rag.retrieve import next_chunk, retrieve
+from rag.retrieval.retrieve import next_chunk, retrieve
 
 # Prompt i opisy narzędzi po angielsku, bo materiały i zestaw testowy są po angielsku.
 PROMPT = """You check whether the fragments found for a question are enough to answer it.

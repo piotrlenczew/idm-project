@@ -1,4 +1,4 @@
-from rag.chunking import (
+from rag.indexing.chunking import (
     Block,
     Chunk,
     chunk_blocks,

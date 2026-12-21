@@ -31,8 +31,8 @@ from google.genai import types
 from pydantic import BaseModel, Field
 
 from rag.config import Settings
-from rag.eval import GoldItem, load_golden
-from rag.grades import read_jsonl, write_grades
+from rag.evaluation.eval import GoldItem, load_golden
+from rag.evaluation.grades import read_jsonl, write_grades
 
 # Prompty po angielsku, jak pozostałe prompty modelu (materiały i zestaw testowy są po angielsku).
 GRADE_PROMPT = """You grade the answers of a question-answering system about course materials.

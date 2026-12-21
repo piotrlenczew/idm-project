@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-from rag.generate import RagResult
-from rag.retrieve import Hit
+from rag.generation.generate import RagResult
+from rag.retrieval.retrieve import Hit
 
 
 @dataclass

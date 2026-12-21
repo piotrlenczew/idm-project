@@ -1,6 +1,6 @@
 from collections import Counter
 
-from rag.normalize import (
+from rag.indexing.normalize import (
     basic_clean,
     fix_ligatures,
     join_split_words,

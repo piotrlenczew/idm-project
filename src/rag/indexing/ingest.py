@@ -16,18 +16,18 @@ import marko
 from marko import block
 from pypdf import PdfReader
 
-from rag import bm25
-from rag.chunking import Block, Chunk, chunk_blocks, drop_duplicate_blocks
 from rag.config import Settings, get_settings
-from rag.embeddings import embed_documents
-from rag.normalize import (
+from rag.indexing.chunking import Block, Chunk, chunk_blocks, drop_duplicate_blocks
+from rag.indexing.normalize import (
     basic_clean,
     fix_ligatures,
     join_split_words,
     learn_ligature_map,
     word_counts,
 )
-from rag.store import ensure_collection, get_client, upsert_chunks
+from rag.retrieval import bm25
+from rag.retrieval.embeddings import embed_documents
+from rag.retrieval.store import ensure_collection, get_client, upsert_chunks
 
 log = logging.getLogger(__name__)
 

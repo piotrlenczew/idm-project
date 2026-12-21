@@ -13,8 +13,8 @@ from typing import Any
 
 from rag.agent.state import AgentStep, SeenFragments
 from rag.config import Settings
-from rag.retrieve import Hit
-from rag.sources import SourceInfo
+from rag.retrieval.retrieve import Hit
+from rag.retrieval.sources import SourceInfo
 
 
 class ToolError(ValueError):

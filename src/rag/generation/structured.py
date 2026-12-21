@@ -35,7 +35,7 @@ from openai import APIStatusError, OpenAI
 from pydantic import BaseModel, ValidationError
 
 from rag.config import Settings
-from rag.llm import chat_kwargs
+from rag.generation.llm import chat_kwargs
 
 log = logging.getLogger(__name__)
 

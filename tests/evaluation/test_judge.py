@@ -9,10 +9,10 @@ from typing import Any
 import pytest
 from google.genai import types
 
-from rag import judge
 from rag.config import load_settings
-from rag.eval import GoldItem, save_results
-from rag.judge import Grade, Refusal, judge_answer, judge_results
+from rag.evaluation import judge
+from rag.evaluation.eval import GoldItem, save_results
+from rag.evaluation.judge import Grade, Refusal, judge_answer, judge_results
 
 
 class FakeModels:

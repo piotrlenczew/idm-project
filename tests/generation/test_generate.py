@@ -1,7 +1,7 @@
 import pytest
 
-from rag.generate import Answer, RagResult, best_quote, inline_markers
-from rag.retrieve import Hit
+from rag.generation.generate import Answer, RagResult, best_quote, inline_markers
+from rag.retrieval.retrieve import Hit
 
 
 @pytest.mark.parametrize(

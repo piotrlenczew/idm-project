@@ -60,7 +60,7 @@ class Settings:
 
     # --- RAG ---
     top_k: int
-    # dense (embeddingi) | bm25 (leksykalnie) | hybrid (oba, fuzja RRF) – patrz `rag.retrieve`.
+    # dense (embeddingi) | bm25 (leksykalnie) | hybrid (oba, fuzja RRF) – patrz `rag.retrieval.retrieve`.
     retrieval: str
     # Ilu kandydatów pobiera każda metoda przed fuzją (hybrid) i rerankingiem.
     retrieval_candidates: int

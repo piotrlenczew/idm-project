@@ -23,8 +23,8 @@ from rag.agent.tools import (
     fragment_number,
     query_argument,
 )
-from rag.retrieve import bm25_search, build_filter, retrieve
-from rag.sources import SourceInfo, catalog, read_block
+from rag.retrieval.retrieve import bm25_search, build_filter, retrieve
+from rag.retrieval.sources import SourceInfo, catalog, read_block
 
 PROMPT = """You find the fragments of course materials needed to answer a question.
 You do not write the answer: it will be written later from the fragments you found.

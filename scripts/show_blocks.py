@@ -12,8 +12,8 @@ from collections import Counter
 from pathlib import Path
 
 from rag.config import get_settings
-from rag.ingest import corpus_vocab, discover_files, load_file, source_ids_for
-from rag.normalize import basic_clean, learn_ligature_map, ligature_changes
+from rag.indexing.ingest import corpus_vocab, discover_files, load_file, source_ids_for
+from rag.indexing.normalize import basic_clean, learn_ligature_map, ligature_changes
 
 parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])  # pyright: ignore[reportOptionalMemberAccess]
 parser.add_argument("paths", nargs="*", help="pliki lub katalogi")

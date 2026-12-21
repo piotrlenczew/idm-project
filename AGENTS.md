@@ -29,20 +29,29 @@ Wybieraj proste, jawne rozwiązania zamiast sprytnych abstrakcji. Repo musi dzia
 
 ## Architektura
 
+Kod w `src/rag/` jest podzielony na podpakiety według etapów potoku (testy w `tests/` mają te
+same podkatalogi):
+
 ```
-cli.py ──► ingest.py ──► normalize.py ──► chunking.py ──► embeddings.py, bm25.py ──► store.py (Qdrant)
+cli.py ──► indexing/ingest.py ──► indexing/normalize.py ──► indexing/chunking.py
+   │              └─► retrieval/embeddings.py, retrieval/bm25.py ──► retrieval/store.py (Qdrant)
    │
-   ├─► generate.py ──► retrieve.py ──► embeddings.py, bm25.py, store.py, rerank.py (FastEmbed)
-   │        └────────► structured.py ──► llm.py (OpenAI SDK, base_url z .env)
+   ├─► generation/generate.py ──► retrieval/retrieve.py ──► embeddings.py, bm25.py, store.py,
+   │          │                                            rerank.py (FastEmbed)
+   │          └─► generation/structured.py ──► generation/llm.py (OpenAI SDK, base_url z .env)
    ├─► agent/ ──────► loop.py (run_agent: pętla i odpowiedź końcowa jak w RAG – generate.py, llm.py),
    │                  assisted.py (AGENT_MODE=assisted: startowy retrieval, search_docs, read_next),
-   │                  autonomous.py (AGENT_MODE=autonomous: narzędzia z sources.py i retrieve.py),
-   │                  tools.py (wykonanie wywołań narzędzi), state.py (kroki i zebrane fragmenty)
-   ├─► eval.py ─────► retrieve.py, generate.py
-   ├─► judge.py ────► eval.py, grades.py (LLM-as-a-judge)
-   └─► check.py ────► wszystko powyżej (smoke test)
+   │                  autonomous.py (AGENT_MODE=autonomous: narzędzia z retrieval/sources.py
+   │                  i retrieval/retrieve.py), tools.py (wykonanie wywołań narzędzi),
+   │                  state.py (kroki i zebrane fragmenty)
+   ├─► evaluation/eval.py ──► retrieve.py, generate.py, agent/
+   ├─► evaluation/judge.py ──► eval.py, grades.py (LLM-as-a-judge)
+   └─► check.py ──► wszystko powyżej (smoke test)
 config.py – jedyne źródło ustawień (dataclass `Settings` z .env)
 ```
+
+Nowy moduł trafia do podpakietu swojego etapu; `cli.py`, `config.py` i `check.py` zostają
+w `src/rag/`, bo dotyczą wszystkich etapów.
 
 Dane i skrypty:
 - `{DATA_DIR}/<korpus>/` (DATA_DIR to domyślnie `data/raw/`) – korpus pobierany przez `scripts/fetch_corpus.py`
@@ -119,7 +128,7 @@ zacommituj kod i `golden.jsonl`, żeby commit jednoznacznie opisywał wersję.
   a nie przepisanie istniejących.
 - Nowe ustawienie = pole w `Settings` + wpis w `.env.example` z komentarzem + wiersz w tabeli
   ustawień w dokumencie etapu (`docs/e*.md`, ustawienia sędziego: `docs/evaluation.md`).
-- Testy jednostkowe nie mogą wymagać sieci, Ollamy ani Qdranta (atrapy jak w `tests/test_structured.py`,
+- Testy jednostkowe nie mogą wymagać sieci, Ollamy ani Qdranta (atrapy jak w `tests/generation/test_structured.py`,
   Qdrant `:memory:`).
 - Błędy dla użytkownika: `RuntimeError`/`ValueError` z komunikatem „co się stało + jak naprawić”
   (CLI wypisuje je bez tracebacka).

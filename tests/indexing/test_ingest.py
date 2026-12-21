@@ -1,6 +1,6 @@
 """Testy parsowania Markdowna na bloki (bez sieci)."""
 
-from rag.ingest import load_markdown, source_ids_for
+from rag.indexing.ingest import load_markdown, source_ids_for
 
 
 def test_repeated_heading_gets_unique_source_id(tmp_path):
@@ -13,8 +13,8 @@ def test_repeated_heading_gets_unique_source_id(tmp_path):
 def test_normalize_blocks_fixes_ligatures_only_in_pdf_with_vocab():
     from collections import Counter
 
-    from rag.chunking import Block
-    from rag.ingest import normalize_blocks
+    from rag.indexing.chunking import Block
+    from rag.indexing.ingest import normalize_blocks
 
     vocab = Counter({"operations": 1, "function": 1, "notation": 1, "time": 1})
     text = "operaAons, funcAon, notaAon, Ame"

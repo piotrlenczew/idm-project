@@ -22,8 +22,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-from rag.grades import grade_summary, read_jsonl, write_grades
-from rag.ingest import load_corpus, source_ids_for
+from rag.evaluation.grades import grade_summary, read_jsonl, write_grades
+from rag.indexing.ingest import load_corpus, source_ids_for
 
 GRADES = {"p": "poprawna", "b": "błędna", "o": "poprawna_odmowa"}
 

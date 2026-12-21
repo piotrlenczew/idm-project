@@ -9,9 +9,9 @@ import pytest
 from rag import agent
 from rag.agent import assisted, autonomous, loop
 from rag.config import load_settings
-from rag.generate import Answer, build_messages
-from rag.retrieve import Hit
-from rag.sources import SourceInfo
+from rag.generation.generate import Answer, build_messages
+from rag.retrieval.retrieve import Hit
+from rag.retrieval.sources import SourceInfo
 
 
 def _hit(name: str, index: int = 0) -> Hit:

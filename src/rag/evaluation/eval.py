@@ -42,8 +42,8 @@ from pathlib import Path
 from typing import Any
 
 from rag.config import Settings
-from rag.generate import answer_question
-from rag.retrieve import Hit, retrieve
+from rag.generation.generate import answer_question
+from rag.retrieval.retrieve import Hit, retrieve
 
 
 @dataclass

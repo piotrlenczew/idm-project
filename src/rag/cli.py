@@ -17,13 +17,13 @@ from rich.table import Table
 from rag.config import CHUNKING_STRATEGIES, get_settings
 
 if TYPE_CHECKING:
-    from rag.generate import RagResult
+    from rag.generation.generate import RagResult
 
 console = Console()
 
 
 def cmd_ingest(args: argparse.Namespace) -> None:
-    from rag.ingest import ingest
+    from rag.indexing.ingest import ingest
 
     stats = ingest(
         [Path(p) for p in (args.paths or [get_settings().data_dir])],
@@ -41,7 +41,7 @@ def cmd_ingest(args: argparse.Namespace) -> None:
 
 def show_result(result: RagResult, show_context: bool = False) -> None:
     """Wypisuje odpowiedź, cytowane źródła (z cytatem dociąganym w kodzie) i czasy."""
-    from rag.generate import best_quote
+    from rag.generation.generate import best_quote
 
     console.print(Markdown(result.answer.answer))
     if result.answered_from_context:
@@ -72,7 +72,7 @@ def show_result(result: RagResult, show_context: bool = False) -> None:
 
 
 def cmd_ask(args: argparse.Namespace) -> None:
-    from rag.generate import answer_question
+    from rag.generation.generate import answer_question
 
     result = answer_question(args.question, get_settings(), k=args.k, collection=args.collection)
     show_result(result, args.show_context)
@@ -121,7 +121,7 @@ SHORT_HEADERS = {
 
 
 def cmd_eval(args: argparse.Namespace) -> None:
-    from rag.eval import evaluate, format_cell, load_golden, save_results
+    from rag.evaluation.eval import evaluate, format_cell, load_golden, save_results
 
     settings = get_settings()
     items = load_golden(Path(args.golden))
@@ -196,8 +196,8 @@ def cmd_eval(args: argparse.Namespace) -> None:
 
 
 def cmd_judge(args: argparse.Namespace) -> None:
-    from rag.grades import grade_summary
-    from rag.judge import judge_results
+    from rag.evaluation.grades import grade_summary
+    from rag.evaluation.judge import judge_results
 
     settings = get_settings()
     seed = settings.judge_seed if args.seed is None else args.seed
@@ -234,7 +234,7 @@ def cmd_check(_: argparse.Namespace) -> None:
 
 
 def cmd_reset_cache(_: argparse.Namespace) -> None:
-    from rag.structured import CACHE_PATH, reset_cache
+    from rag.generation.structured import CACHE_PATH, reset_cache
 
     if reset_cache():
         console.print(f"Usunięto {CACHE_PATH} – tryb structured output zostanie wykryty od nowa.")
@@ -297,7 +297,9 @@ def main(argv: list[str] | None = None) -> None:
     )
     # Wykrycie trybu structured output pokazujemy zawsze (jedna linia na INFO) – to ważna
     # informacja dydaktyczna. Szczegóły każdej próby: `rag -v ...` (DEBUG).
-    logging.getLogger("rag.structured").setLevel(logging.DEBUG if args.verbose else logging.INFO)
+    logging.getLogger("rag.generation.structured").setLevel(
+        logging.DEBUG if args.verbose else logging.INFO
+    )
     logging.getLogger("httpx").setLevel(logging.WARNING)
     try:
         args.func(args)

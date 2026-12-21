@@ -1,6 +1,6 @@
 import pytest
 
-from rag.eval import progress_line, recall_at_k, reciprocal_rank
+from rag.evaluation.eval import progress_line, recall_at_k, reciprocal_rank
 
 
 def test_recall_at_k():

@@ -15,8 +15,8 @@ from dataclasses import dataclass
 from qdrant_client import models
 
 from rag.config import Settings
-from rag.retrieve import Hit
-from rag.store import get_client
+from rag.retrieval.retrieve import Hit
+from rag.retrieval.store import get_client
 
 # Tytuł wykładu w Markdownie: pole `title:` w front matter (`title: "Version Control and Git"`).
 _MD_TITLE = re.compile(r'^title:\s*"?(.+?)"?\s*$', re.MULTILINE)

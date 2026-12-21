@@ -20,7 +20,7 @@ import random
 from pathlib import Path
 
 from rag.config import get_settings
-from rag.ingest import Block, discover_files, load_file, source_ids_for, source_name
+from rag.indexing.ingest import Block, discover_files, load_file, source_ids_for, source_name
 
 PER_CORPUS = {"easy": 40, "multi": 10}  # liczba pytań danego typu w każdym korpusie
 BLOCKS_PER_QUESTION = {"easy": 1, "multi": 2}  # bloki `multi` pochodzą z tego samego pliku

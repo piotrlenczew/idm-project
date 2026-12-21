@@ -2,7 +2,7 @@
 
 Tryby (`RETRIEVAL`):
 - `dense`  – najbliższe embeddingi (cosine similarity),
-- `bm25`   – wyszukiwanie leksykalne (bag of words, `rag.bm25`): dokładne słowa, komendy, flagi,
+- `bm25`   – wyszukiwanie leksykalne (bag of words, `rag.retrieval.bm25`): dokładne słowa, komendy, flagi,
 - `hybrid` – obie listy po `RETRIEVAL_CANDIDATES` kandydatów połączone fuzją RRF.
 Opcjonalnie (`RERANK_MODEL`) cross-encoder przesortowuje kandydatów i zostawia top-k
 (`rag.rerank`).
@@ -18,11 +18,11 @@ from typing import Any
 
 from qdrant_client import models
 
-from rag import bm25
 from rag.config import Settings
-from rag.embeddings import embed_query
-from rag.rerank import rerank
-from rag.store import BM25, DENSE, get_chunk, get_client, search
+from rag.retrieval import bm25
+from rag.retrieval.embeddings import embed_query
+from rag.retrieval.rerank import rerank
+from rag.retrieval.store import BM25, DENSE, get_chunk, get_client, search
 
 # Stała w RRF: 1 / (RRF_K + pozycja). 60 to wartość z oryginalnej pracy (Cormack i in., 2009) –
 # wygładza różnice między czołowymi pozycjami, więc liczy się zgodność obu list.

@@ -17,9 +17,9 @@ from typing import Any
 from pydantic import BaseModel, Field, field_validator
 
 from rag.config import Settings
-from rag.llm import llm_client
-from rag.retrieve import Hit, retrieve
-from rag.structured import complete_structured
+from rag.generation.llm import llm_client
+from rag.generation.structured import complete_structured
+from rag.retrieval.retrieve import Hit, retrieve
 
 # Prompt po angielsku, bo materiały i zestaw testowy są po angielsku.
 SYSTEM_PROMPT = """You are an assistant that answers questions ONLY based on the provided context.

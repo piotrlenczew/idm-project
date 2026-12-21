@@ -4,11 +4,11 @@ from dataclasses import replace
 
 import pytest
 
-from rag import bm25, rerank, retrieve
-from rag.chunking import Chunk
 from rag.config import load_settings
-from rag.retrieve import Hit, rrf_fuse
-from rag.store import ensure_collection, get_client, upsert_chunks
+from rag.indexing.chunking import Chunk
+from rag.retrieval import bm25, rerank, retrieve
+from rag.retrieval.retrieve import Hit, rrf_fuse
+from rag.retrieval.store import ensure_collection, get_client, upsert_chunks
 
 TEXTS = [
     "Use git stash to save uncommitted changes and git stash pop to restore them.",

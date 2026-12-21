@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from fastembed.rerank.cross_encoder import TextCrossEncoder
 
-    from rag.retrieve import Hit
+    from rag.retrieval.retrieve import Hit
 
 CACHE_DIR = ".cache/fastembed"
 

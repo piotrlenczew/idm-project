@@ -11,15 +11,15 @@ from collections.abc import Callable
 import httpx
 from rich.console import Console
 
-from rag import bm25
 from rag.agent.assisted import SEARCH_DOCS_TOOL
-from rag.chunking import Chunk
 from rag.config import Settings
-from rag.embeddings import embed_documents, embed_query
-from rag.generate import answer_question
-from rag.llm import chat_kwargs, llm_client
-from rag.store import ensure_collection, get_client, upsert_chunks
-from rag.structured import reset_cache
+from rag.generation.generate import answer_question
+from rag.generation.llm import chat_kwargs, llm_client
+from rag.generation.structured import reset_cache
+from rag.indexing.chunking import Chunk
+from rag.retrieval import bm25
+from rag.retrieval.embeddings import embed_documents, embed_query
+from rag.retrieval.store import ensure_collection, get_client, upsert_chunks
 
 CHECK_COLLECTION = "__smoke_test__"
 MIN_CONTEXT = 8192

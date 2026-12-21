@@ -2,10 +2,10 @@
 
 from qdrant_client import QdrantClient, models
 
-from rag import sources
-from rag.chunking import Block, chunk_blocks
 from rag.config import load_settings
-from rag.retrieve import Hit, build_filter
+from rag.indexing.chunking import Block, chunk_blocks
+from rag.retrieval import sources
+from rag.retrieval.retrieve import Hit, build_filter
 
 
 def test_source_title_from_markdown_front_matter_and_pdf_slide():

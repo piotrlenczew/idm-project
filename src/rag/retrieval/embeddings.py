@@ -8,7 +8,7 @@ instrukcji zwykle obniża jakość retrievalu o kilka punktów procentowych.
 from __future__ import annotations
 
 from rag.config import Settings
-from rag.llm import embed_client
+from rag.generation.llm import embed_client
 
 BATCH_SIZE = 32
 

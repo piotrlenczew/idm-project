@@ -12,10 +12,10 @@ import atexit
 
 from qdrant_client import QdrantClient, models
 
-from rag.chunking import Chunk
+from rag.indexing.chunking import Chunk
 
 DENSE = "dense"  # wektor z modelu embeddingów
-BM25 = "bm25"  # wektor sparse BM25 (rag.bm25); IDF dolicza Qdrant
+BM25 = "bm25"  # wektor sparse BM25 (rag.retrieval.bm25); IDF dolicza Qdrant
 
 
 _clients: dict[str, QdrantClient] = {}
