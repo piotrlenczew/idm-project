@@ -56,6 +56,8 @@ i ponownego ingestu), a `read_source` przyjmuje numer fragmentu zamiast `source_
 przepisywał identyfikatorów. Recall agenta to `context_recall` – część oczekiwanych źródeł wśród
 zebranych fragmentów (recall@k i MRR w wynikach dotyczą retrievalu RAG, którego ten agent nie widzi).
 
+Wynik (`eval/runs/e3/agent_autonomous/`): … – szczegóły w [Porównaniu z E2](#porównanie-z-e2).
+
 ```bash
 # w .env: AGENT_MODE=autonomous
 make agent Q="..."
@@ -72,3 +74,76 @@ Ustawienia agenta (w `.env`):
 | `AGENT_MAX_FRAGMENTS` | `10` | różnych fragmentów na pytanie (okno kontekstu); ≥ `TOP_K` |
 | `AGENT_SEARCH_K` | `3` | fragmentów na dodatkowe `search_docs` w trybie `assisted` |
 | `AGENT_LOOP_MAX_TOKENS` | `128` | limit tokenów odpowiedzi modelu w pętli (odpowiedź końcowa bez limitu) |
+
+## Porównanie z E2
+
+<!-- SZABLON – do uzupełnienia po przebiegu agenta autonomicznego:
+1. Zacommitować kod, w .env ustawić AGENT_MODE=autonomous, uruchomić `make eval ARGS=--agent`.
+2. Ocena sędziego: `make judge ARGS="eval/results/<wyniki>_agent-autonomous_<model>.json --seed 0"`.
+3. Przenieść wyniki do eval/runs/e3/agent_autonomous/ z README.md (wzór: eval/runs/e1/first_version/README.md)
+   i zamienić `eval/runs/e3/agent_autonomous/` wyżej na link do tego README.
+4. Uzupełnić pola „…” (średnie z sekcji podsumowania w pliku .md wyników, oceny z podsumowania
+   `make judge`), napisać wnioski, dopisać wiersz w tabeli wyników README, oznaczyć E3 jako
+   zrobione (README – Cel, AGENTS.md – Etapy projektu) i usunąć ten komentarz.
+Kolumny RAG i agenta ze startowym retrievalem są wypełnione z eval/runs/e3/quote_fix/ i
+eval/runs/e3/agent/. Ich context_recall policzono z zapisanych fragmentów (RAG: pierwsze TOP_K
+z `retrieved`, agent: `context`), bo te przebiegi powstały przed dodaniem tej metryki. -->
+
+Porównujemy trzy sposoby zbierania kontekstu na tym samym zestawie 110 pytań. Model, embedding,
+indeks, retrieval (hybrid + reranking) i prompt odpowiedzi końcowej są we wszystkich takie same:
+- **RAG** – system po E2 z [poprawką cudzysłowów](#poprawka-przed-agentem-ucięte-odpowiedzi)
+  ([`eval/runs/e3/quote_fix/`](../eval/runs/e3/quote_fix/README.md)),
+- **assisted** – [agent ze startowym retrievalem](#agent)
+  ([`eval/runs/e3/agent/`](../eval/runs/e3/agent/README.md)),
+- **autonomous** – [agent, który sam szuka](#agent-który-sam-szuka-agent_modeautonomous)
+  (`eval/runs/e3/agent_autonomous/`).
+
+Metryki automatyczne (RAG / assisted / autonomous). `context_recall` to część oczekiwanych źródeł
+wśród fragmentów, z których powstała odpowiedź:
+
+| | pytań | context_recall | refusal_ok | citation_hit | inline_cited | fragmenty | wywołania narzędzi | czas [s] |
+|---|---|---|---|---|---|---|---|---|
+| **wszystkie** | 110 | 0.94 / 0.96 / … | 1.00 / 0.99 / … | 0.96 / 0.96 / … | 0.91 / 0.91 / … | 4 / 5.45 / … | – / 1.44 / … | 12.0 / 15.6 / … |
+| easy | 80 | 0.99 / 0.99 / … | 1.00 / 1.00 / … | 0.96 / 0.96 / … | 0.90 / 0.90 / … | 4 / 5.11 / … | – / 1.32 / … | 12.8 / 14.4 / … |
+| multi | 20 | 0.78 / 0.85 / … | 1.00 / 1.00 / … | 0.95 / 0.95 / … | 0.95 / 0.95 / … | 4 / 6.00 / … | – / 1.60 / … | 10.4 / 18.2 / … |
+| out_of_scope | 10 | – | 1.00 / 0.90 / … | – | – | 4 / 7.00 / … | – / 2.00 / … | 9.2 / 20.5 / … |
+| Missing Semester | 50 | 0.98 / 0.99 / … | 1.00 / 1.00 / … | 0.98 / 0.98 / … | 0.88 / 0.88 / … | 4 / 5.12 / … | – / 1.26 / … | 15.8 / 14.5 / … |
+| MIT 6.0001 | 50 | 0.91 / 0.93 / … | 1.00 / 1.00 / … | 0.94 / 0.94 / … | 0.94 / 0.94 / … | 4 / 5.46 / … | – / 1.50 / … | 8.8 / 15.8 / … |
+
+Poprawność według sędziego (RAG / assisted / autonomous):
+
+| | pytań | poprawna | błędna | poprawna odmowa |
+|---|---|---|---|---|
+| **wszystkie** | 110 | 89 / 94 / … | 11 / 6 / … | 10 / 10 / … |
+| easy | 80 | 75 / 76 / … | 5 / 4 / … | – |
+| multi | 20 | 14 / 18 / … | 6 / 2 / … | – |
+| out_of_scope | 10 | – | 0 / 0 / … | 10 / 10 / … |
+| Missing Semester | 50 | 45 / 48 / … | 5 / 2 / … | – |
+| MIT 6.0001 | 50 | 44 / 46 / … | 6 / 4 / … | – |
+
+Użycie narzędzi (wywołania modelu, bez startowego retrievalu agenta assisted):
+
+| | assisted | autonomous |
+|---|---|---|
+| wywołań na pytanie (średnio) | 1.44 | … |
+| pytań bez żadnego wywołania | 2 / 110 | … |
+| `search_docs` | 84 | … |
+| `read_next` | 74 | – |
+| `keyword_search` | – | … |
+| `read_source` | – | … |
+| `list_sources` | – | … |
+| błędne wywołania (zły argument, nieznane narzędzie) | 0 | … |
+| powtórzone identyczne wywołania | – (nie liczone) | … |
+
+Pytania, w których wyniki się różnią (autonomous względem assisted): … lepiej, … gorzej.
+Przykłady:
+- … – …,
+- … – ….
+
+Wnioski:
+- **autonomous a assisted**: …,
+- **pytania `multi`**: …,
+- **pytania spoza materiałów**: …,
+- **jak model korzysta z narzędzi**: …,
+- **koszt**: …,
+- **wersja końcowa**: … (który wariant zostaje domyślny i dlaczego).

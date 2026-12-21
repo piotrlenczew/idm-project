@@ -84,6 +84,7 @@ Wyniki w skrócie (poprawność według sędziego na 110 pytaniach, średni czas
 | [E2 – retrieval hybrydowy z rerankingiem](docs/e2-quality.md#porównanie-z-e1) | 88 / 12 / 10 | 13 / 20 | 11.0 |
 | [E2 + poprawka cudzysłowów (punkt odniesienia E3)](docs/e3-agent.md#poprawka-przed-agentem-ucięte-odpowiedzi) | 89 / 11 / 10 | 14 / 20 | 12.0 |
 | [E3 – agent ze startowym retrievalem](docs/e3-agent.md#agent) | 94 / 6 / 10 | 18 / 20 | 15.6 |
+| [E3 – agent, który sam szuka](docs/e3-agent.md#porównanie-z-e2) | … | … | … |
 
 ## Dokumentacja
 
