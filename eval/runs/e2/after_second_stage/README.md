@@ -5,7 +5,7 @@ Pełny pomiar systemu po przyjętych poprawkach E2 na złotym zestawie `eval/gol
 z przebiegiem bazowym z [`eval/runs/e1/first_version/`](../../e1/first_version/README.md). Przyjęte poprawki
 (kumulatywnie): usunięcie powtarzających się chunków, wyszukiwanie hybrydowe
 (`RETRIEVAL=hybrid`), reranking (`RERANK_MODEL=BAAI/bge-reranker-v2-m3-int8`) i naprawa ligatur
-(`FIX_PDF_LIGATURES=true`). Opis poprawek: [README – Poprawki](../../../../README.md#poprawki).
+(`FIX_PDF_LIGATURES=true`). Opis poprawek: [E2 – Poprawki](../../../../docs/e2-quality.md#poprawki).
 
 Ustawienia aplikacji (modele, `TOP_K`, chunking, `RETRIEVAL`, `RERANK_MODEL`,
 `FIX_PDF_LIGATURES`, temperature…) są w polu `config` pliku JSON. Indeks ten sam co w

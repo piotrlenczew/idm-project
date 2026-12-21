@@ -14,7 +14,7 @@ Schemat (agent startuje od zwykłego retrievalu i dobiera tylko to, czego brakuj
 Gdy model od razu kończy, odpowiedź końcowa dostaje dokładnie ten sam kontekst i prompt co RAG,
 więc różnice względem RAG wynikają tylko z wywołań narzędzi.
 
-Tryb `AGENT_MODE=autonomous` (plan narzędzi z README, „Zadanie agenta w E3”): bez startowego
+Tryb `AGENT_MODE=autonomous` (plan narzędzi z docs/e1-baseline.md, „Zadanie agenta w E3”): bez startowego
 retrievalu – model dostaje samo pytanie i sam szuka fragmentów narzędziami:
     - `search_docs(query, k?, sources?)` – retrieval jak w RAG, opcjonalnie tylko w wybranych plikach
       albo kursie (filtr po polu `source`; nazwy z `list_sources`),

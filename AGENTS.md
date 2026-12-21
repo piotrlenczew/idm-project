@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Kontekst dla agentów kodujących (Claude Code, Codex, Cursor, Copilot…) pracujących w tym repo.
-Czytaj w całości przed zmianami. Instrukcje dla ludzi: `README.md`.
+Czytaj w całości przed zmianami. Instrukcje dla ludzi: `README.md`, opis etapów i ewaluacji: `docs/`.
 
 ## Cel projektu
 
@@ -20,7 +20,8 @@ Etapy projektu:
    przy pomocy LLM-as-a-judge, porównanie z E1 (zrobione, poprawki w `eval/runs/e2/chunk_cleanup/`,
    `eval/runs/e2/hybrid/`, `eval/runs/e2/rerank/`, `eval/runs/e2/ligatures/`, przebieg końcowy
    w `eval/runs/e2/after_second_stage/`),
-3. E3 – agent z tool callingiem (model sam wybiera narzędzia; plan narzędzi w README),
+3. E3 – agent z tool callingiem (model sam wybiera narzędzia; plan narzędzi w `docs/e1-baseline.md`,
+   opis w `docs/e3-agent.md`),
    porównanie z E2 na tym samym zestawie.
 
 Wybieraj proste, jawne rozwiązania zamiast sprytnych abstrakcji. Repo musi działać na laptopach 8–16 GB
@@ -47,7 +48,7 @@ Dane i skrypty:
   (poza repozytorium), który indeksuje `make ingest`.
 - `data/sample/` – mały zestaw do testów (używa go `eval/golden_sample.jsonl`). **Nie indeksuj go
   razem z korpusem.**
-- `eval/golden.jsonl` – złoty zestaw pytań projektu (opis w README). Pytania pisze człowiek;
+- `eval/golden.jsonl` – złoty zestaw pytań projektu (opis w `docs/evaluation.md`). Pytania pisze człowiek;
   nie generuj ich ani nie zmieniaj bez prośby.
 - `scripts/` – `fetch_corpus.py` (tylko pobiera pliki), `show_blocks.py` (wynik parsowania przed
   chunkingiem), `build_golden.py` (losuje bloki według rozkładu i dopisuje pytania do złotego zestawu),
@@ -115,7 +116,8 @@ zacommituj kod i `golden.jsonl`, żeby commit jednoznacznie opisywał wersję.
   Nie tłumacz ich („osadzenie”, „fragmentacja” – źle).
 - Małe moduły o jednej odpowiedzialności; nowe techniki jako osobne funkcje włączane flagą/ustawieniem,
   a nie przepisanie istniejących.
-- Nowe ustawienie = pole w `Settings` + wpis w `.env.example` z komentarzem + wiersz w README.
+- Nowe ustawienie = pole w `Settings` + wpis w `.env.example` z komentarzem + wiersz w tabeli
+  ustawień w dokumencie etapu (`docs/e*.md`, ustawienia sędziego: `docs/evaluation.md`).
 - Testy jednostkowe nie mogą wymagać sieci, Ollamy ani Qdranta (atrapy jak w `tests/test_structured.py`,
   Qdrant `:memory:`).
 - Błędy dla użytkownika: `RuntimeError`/`ValueError` z komunikatem „co się stało + jak naprawić”
@@ -132,7 +134,7 @@ zacommituj kod i `golden.jsonl`, żeby commit jednoznacznie opisywał wersję.
   udokumentowanym parametrem (powtarzalność ocen).
 - **Nie instaluj niczego globalnie** (`pip install`, `brew install`, `npm -g`) bez pytania użytkownika.
 - **Nie commituj** `.env`, kluczy API, `data/raw/*` (poza `manifest.json`/`.gitkeep`), `eval/results/*`, `.qdrant/`.
-- Nie zmieniaj `EMBED_MODEL` w kodzie ani domyślnych wartości bez ponownego ingestu i aktualizacji README.
+- Nie zmieniaj `EMBED_MODEL` w kodzie ani domyślnych wartości bez ponownego ingestu i aktualizacji dokumentacji.
 - Nie ustawiaj domyślnie thinkingu (`LLM_REASONING_EFFORT`) na nic innego niż `none` – qwen3.5
   z thinkingiem odpowiada ~100× wolniej.
 - Nie zakładaj, że `response_format` / `tool_choice` są respektowane przez każdy serwer.

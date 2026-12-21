@@ -3,7 +3,7 @@
 Trzecia poprawka retrievalu w E2: 20 kandydatów z retrievalu (`RETRIEVAL_CANDIDATES`) przesortowuje
 cross-encoder `BAAI/bge-reranker-v2-m3-int8` (`RERANK_MODEL`, FastEmbed na CPU), a do kontekstu
 trafia top-k z nowej kolejności. Opis zmiany i wnioski:
-[README – Poprawki](../../../../README.md#poprawki).
+[E2 – Poprawki](../../../../docs/e2-quality.md#poprawki).
 
 Przebiegi mierzą tylko retrieval (`make eval`, bez `--generate`): recall@k, MRR, rozmiar kontekstu
 i czas retrievalu (z rerankingiem) na złotym zestawie `eval/golden.jsonl` (110 pytań). Ustawienia

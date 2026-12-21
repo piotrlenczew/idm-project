@@ -1,4 +1,4 @@
-> **Uwaga: to stary README.** Oryginalny README startera RAG od prowadzącego kursu, zachowany jako archiwum i już nieaktualny. Opis tego projektu: [README.md](README.md).
+> **Uwaga: to stary README.** Oryginalny README startera RAG od prowadzącego kursu, zachowany jako archiwum i już nieaktualny. Opis tego projektu: [README.md](../README.md).
 
 # idm-rag-starter
 

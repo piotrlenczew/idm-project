@@ -3,7 +3,7 @@
 Pierwszy pomiar systemu na złotym zestawie `eval/golden.jsonl` (110 pytań), bez żadnych ulepszeń –
 punkt odniesienia dla kolejnych etapów. Retrieval (recall@k, MRR), generacja odpowiedzi
 (`--generate`) i ręczna ocena poprawności odpowiedzi (`*.grades.jsonl`,
-`scripts/grade_answers.py`). Wyniki i wnioski: [README – Pomiar bazowy](../../../../README.md#pomiar-bazowy).
+`scripts/grade_answers.py`). Wyniki i wnioski: [E1 – Pomiar bazowy](../../../../docs/e1-baseline.md#pomiar-bazowy).
 
 Ustawienia aplikacji (modele, `TOP_K`, chunking, temperature…) są w polu `config` pliku JSON.
 
@@ -26,7 +26,7 @@ w retrievalu, prompcie i chunkingu, ten sam indeks i `config`), ich wiersze zast
 Te same 110 odpowiedzi ocenił później LLM-as-a-judge (`rag judge`), żeby sprawdzić jego zgodność
 z oceną ręczną: trzy przebiegi z `seed` 0, 1 i 2 (`*.judge-seed0.jsonl`, `*.judge-seed1.jsonl`,
 `*.judge-seed2.jsonl`), każdy jednym wywołaniem na odpowiedź. Odpowiedzi nie były generowane
-ponownie. Wyniki i wnioski: [README – Automatyczna ocena odpowiedzi](../../../../README.md#automatyczna-ocena-odpowiedzi-llm-as-a-judge).
+ponownie. Wyniki i wnioski: [E2 – Automatyczna ocena odpowiedzi](../../../../docs/e2-quality.md#automatyczna-ocena-odpowiedzi-llm-as-a-judge).
 
 | co | wartość |
 |---|---|

@@ -147,7 +147,7 @@ def check_context_window(settings: Settings) -> str:
     if ctx < MIN_CONTEXT:
         raise CheckFailed(
             f"Okno kontekstu {settings.llm_model} = {ctx} tokenów",
-            f"Ustaw OLLAMA_CONTEXT_LENGTH={MIN_CONTEXT * 2} i zrestartuj Ollamę (szczegóły w README).",
+            f"Ustaw OLLAMA_CONTEXT_LENGTH={MIN_CONTEXT * 2} i zrestartuj Ollamę (szczegóły w docs/starter.md).",
         )
     return f"{ctx} tokenów"
 

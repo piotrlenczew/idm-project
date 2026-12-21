@@ -3,7 +3,7 @@
 Czwarta poprawka w E2: w części PDF-ów MIT 6.0001 ligatury „ti” i „ft” wyciągają się jako
 pojedyncze znaki (`operaAons`, `func!on`). `FIX_PDF_LIGATURES=true` uczy się zamian dla każdego
 PDF-a ze słownika całego korpusu i naprawia słowa przed chunkingiem. Opis zmiany i wnioski:
-[README – Poprawki](../../../../README.md#poprawki).
+[E2 – Poprawki](../../../../docs/e2-quality.md#poprawki).
 
 Przebieg mierzy tylko retrieval (`make eval`, bez `--generate`): recall@k, MRR, rozmiar kontekstu
 i czas retrievalu na złotym zestawie `eval/golden.jsonl` (110 pytań). Ustawienia aplikacji

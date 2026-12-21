@@ -4,7 +4,7 @@ Pierwsza poprawka retrievalu w E2: z indeksu znikają chunki, które powtarzają
 chunka – całe bloki identyczne słowo w słowo z wcześniejszym (np. strona licencyjna OCW na końcu
 każdego z 12 PDF-ów) albo chunki w całości mieszczące się w overlapie następnego chunka (np. sam
 nagłówek przed długim akapitem). Bloki i `source_ids` się nie zmieniają. Opis zmiany i wnioski:
-[README – Poprawki](../../../../README.md#poprawki).
+[E2 – Poprawki](../../../../docs/e2-quality.md#poprawki).
 
 Przebieg zmierzono na commicie `5fad016`, w którym deduplikacja porównywała teksty chunków. Późniejsza
 wersja porównuje całe bloki i daje w tym korpusie identyczny zbiór chunków (tekst, `source_ids`,
