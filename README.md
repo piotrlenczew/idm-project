@@ -473,6 +473,26 @@ promptu regułę, żeby zapisywać go jako `\"`. Wynik ([`eval/quote_fix/`](eval
 żadna odpowiedź nie jest ucięta, sędzia 88 → 89 poprawnych. Ten przebieg jest punktem
 odniesienia dla agenta.
 
+### Agent
+
+Agent (`make agent`, `make eval ARGS=--agent`) zaczyna od tego samego retrievalu co RAG, a potem
+model sam decyduje, czy dobrać fragmenty: `search_docs(query)` wyszukuje osobno część pytania,
+której kontekst nie pokrywa, a `read_next(n)` doczytuje chunk następujący po fragmencie [n]
+(dalszy ciąg sekcji albo następny slajd). Odpowiedź końcową pisze ten sam prompt co w RAG, ze
+wszystkimi zebranymi fragmentami. Pomiar przy limitach: 2 rundy narzędzi, do 10 fragmentów,
+3 fragmenty na dodatkowe wyszukiwanie ([`eval/agent/`](eval/agent/README.md)):
+
+| | RAG | agent |
+|---|---|---|
+| sędzia: poprawna / błędna / poprawna_odmowa | 89 / 11 / 10 | 94 / 6 / 10 |
+| pytania `multi` poprawne | 14 / 20 | 18 / 20 |
+| latencja odpowiedzi | 12.0 s | 15.6 s |
+
+Agent naprawia część pytań złożonych i takich, w których odpowiedź jest w następnym chunku. Jedną
+odpowiedź pogorszył (wyszukiwanie znalazło slajd z tematami całego kursu zamiast wykładu), a część
+pozostałych zmian to szum modelu i sędziego. Model woła narzędzie prawie przy każdym pytaniu,
+także przy łatwych i spoza materiałów, stąd dłuższy czas odpowiedzi.
+
 ## Starter
 
 Projekt jest forkiem startera RAG `idm-rag-starter` przygotowanego przez prowadzącego kurs.
