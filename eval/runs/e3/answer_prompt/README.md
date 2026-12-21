@@ -99,8 +99,7 @@ asekurację (`Lec10.pdf:easy-3`, `course-shell.md:easy-3`), zakaz własnego rozu
 Wniosek: prompt naprawia błędy, dla których powstał, ale psuje podobną liczbę innych odpowiedzi
 (bez szumu: RAG +4 / −3, agent +3 / −2) – zamienia jeden rodzaj błędu (asekuracja,
 nadinterpretacja) na inny (zbyt skrótowa odpowiedź). Podzbiór zawyżył zysk, bo zawierał
-naprawiane pytania, a nowe błędy pojawiły się w pytaniach spoza niego. Pozostałe błędy generacji
-traktujemy jako ograniczenie modelu 4B.
+naprawiane pytania, a nowe błędy pojawiły się w pytaniach spoza niego.
 
 ## Ocena przez sędziego
 

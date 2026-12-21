@@ -171,8 +171,8 @@ Wnioski:
   najmocniejszą część RAG (retrieval całym pytaniem) z narzędziami, które uzupełniają tylko
   braki (druga część pytania, dalszy ciąg chunka), i jest tańszy. `autonomous` zostaje jako
   opcja. Zastrzeżenia: zestaw testowy może sprzyjać startowemu retrievalowi (pytania pisane
-  z pojedynczych bloków, często słowami źródła), słabe strony autonomous to ograniczenia modelu
-  4B, a każdy wariant mierzyliśmy jednym przebiegiem.
+  z pojedynczych bloków, często słowami źródła), wynik może zależeć od modelu (testowaliśmy
+  tylko `qwen3.5:4b`), a każdy wariant mierzyliśmy jednym przebiegiem.
 
 ## Wersja końcowa: poprawiony prompt odpowiedzi
 
@@ -191,3 +191,26 @@ w tytule slajdu, liście albo kodzie” i „odmawiaj tylko, gdy żaden fragment
 Dwie odpowiedzi poprawione, żadna pogorszona. To wersja końcowa projektu: `AGENT_MODE=assisted`
 z nowym promptem. Porównanie trzech wariantów wyżej zostaje przy starym prompcie (RAG
 i `autonomous` nie były mierzone z nowym).
+
+### Pozostałe błędy
+
+Generacja – odpowiedź jest w kontekście, ale model jej nie podaje:
+- `Lec10.pdf:easy-3` (złożoność sprawdzania, czy lista jest podzbiorem innej) – odpowiedzią jest
+  tytuł slajdu we fragmencie [1] („QUADRATIC COMPLEXITY”), a model pisze, że złożoność nie jest
+  podana wprost. Reguła o tytule slajdu w nowym prompcie tego nie zmieniła,
+- `Lec2.pdf:easy-2` (czy zawsze można użyć `while` zamiast `for`) – slajd ma obie wersje: „can
+  rewrite a for loop using a while loop” i „may not be able to rewrite a while loop using a for
+  loop”; model odpowiada „No” na podstawie zdania o odwrotnym kierunku. Błędne we wszystkich
+  przebiegach.
+
+Retrieval – potrzebnego fragmentu nie ma w kontekście:
+- `command-line-environment.md:multi-1` – druga część pytania („customized and reproducible
+  across machines”) dotyczy sekcji `## Aliases and Dotfiles`, której słowa pytania nie opisują;
+  nie znajduje jej ani startowy retrieval, ani `search_docs`, więc model cytuje ćwiczenia z innego
+  wykładu (`shipping-code.md`: venv, Docker),
+- `Lec1.pdf:multi-1` – tematy wykładu są na slajdzie „TODAY” (`p2`), którego nic nie znajduje;
+  `search_docs` znajduje slajd „TOPICS” (`p8`) z tematami całego kursu z tego samego pliku i model
+  bierze go za tematy wykładu. RAG bez narzędzi odpowiadał tu poprawnie.
+
+Przetestowane zmiany promptu nie naprawiły dwóch pierwszych, a dodatkowe wyszukiwanie agenta nie
+znalazło brakujących fragmentów w dwóch ostatnich.
