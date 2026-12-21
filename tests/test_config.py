@@ -29,3 +29,9 @@ def test_agent_fragment_limit_must_fit_start_context(monkeypatch):
     monkeypatch.setenv("AGENT_MAX_FRAGMENTS", "3")
     with pytest.raises(ValueError, match="AGENT_MAX_FRAGMENTS"):
         load_settings(env_file=None)
+
+
+def test_invalid_agent_mode(monkeypatch):
+    monkeypatch.setenv("AGENT_MODE", "manual")
+    with pytest.raises(ValueError, match="AGENT_MODE"):
+        load_settings(env_file=None)

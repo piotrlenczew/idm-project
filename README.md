@@ -502,6 +502,42 @@ bezpośredniej odpowiedzi i odmawiać tylko wtedy, gdy żaden fragment nie dotyc
 94 → 93. Prompt naprawia błędy, dla których powstał, ale skraca inne odpowiedzi tak, że gubią
 sedno, więc zostaliśmy przy poprzednim prompcie.
 
+### Agent, który sam szuka (`AGENT_MODE=autonomous`)
+
+Drugi wariant agenta realizuje plan narzędzi z [Zadania agenta w E3](#zadanie-agenta-w-e3): nie ma
+startowego retrievalu – model dostaje samo pytanie i sam decyduje, czego i gdzie szukać. Odpowiedź
+końcowa powstaje tak samo jak w RAG i w agencie z retrievalem startowym (ten sam prompt), ze
+wszystkimi zebranymi fragmentami; gdy agent nic nie znajdzie, dostaje pusty kontekst i odmawia.
+
+| narzędzie | co robi |
+|---|---|
+| `search_docs(query, k?, sources?)` | retrieval jak w RAG (hybrid + reranking); `sources` – pliki albo kurs z `list_sources` (filtr po polu `source`) |
+| `keyword_search(query, sources?)` | samo BM25 – dokładne słowa (komendy, flagi, nazwy funkcji) |
+| `read_source(n)` | cała sekcja Markdowna / strona PDF, z której pochodzi fragment [n] (do 2500 znaków) |
+| `list_sources(course?)` | kursy i pliki z tytułami wykładów |
+
+Względem planu: filtr kursu / wykładu to lista plików z `list_sources` (bez nowego pola w payloadzie
+i ponownego ingestu), a `read_source` przyjmuje numer fragmentu zamiast `source_id`, żeby model nie
+przepisywał identyfikatorów. Recall agenta to `context_recall` – część oczekiwanych źródeł wśród
+zebranych fragmentów (recall@k i MRR w wynikach dotyczą retrievalu RAG, którego ten agent nie widzi).
+
+```bash
+# w .env: AGENT_MODE=autonomous
+make agent Q="..."
+make eval ARGS=--agent      # wyniki z dopiskiem _agent-autonomous
+```
+
+Ustawienia agenta (w `.env`):
+
+| zmienna | domyślnie | opis |
+|---|---|---|
+| `AGENT_MODE` | `assisted` | `assisted` – startowy retrieval jak w RAG + `search_docs` / `read_next`; `autonomous` – bez niego, narzędzia z tabeli wyżej |
+| `AGENT_MAX_ROUNDS` | `2` | rundy pętli narzędzi w trybie `assisted` |
+| `AGENT_AUTONOMOUS_MAX_ROUNDS` | `4` | rundy pętli narzędzi w trybie `autonomous` |
+| `AGENT_MAX_FRAGMENTS` | `10` | różnych fragmentów na pytanie (okno kontekstu); ≥ `TOP_K` |
+| `AGENT_SEARCH_K` | `3` | fragmentów na dodatkowe `search_docs` w trybie `assisted` |
+| `AGENT_LOOP_MAX_TOKENS` | `128` | limit tokenów odpowiedzi modelu w pętli (odpowiedź końcowa bez limitu) |
+
 ## Starter
 
 Projekt jest forkiem startera RAG `idm-rag-starter` przygotowanego przez prowadzącego kurs.

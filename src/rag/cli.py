@@ -85,7 +85,9 @@ def cmd_agent(args: argparse.Namespace) -> None:
         if step.error:
             console.print(f"[red]🔧 {escape(str(step.arguments))} → błąd: {escape(step.error)}[/]")
         elif step.kind == "tool_call":
-            numbers = ", ".join(f"[{n}]" for n in step.numbers) or "brak wyników"
+            numbers = ", ".join(f"[{n}]" for n in step.numbers) or "brak nowych fragmentów"
+            if step.arguments.get("name") == "list_sources":
+                numbers = f"spis {step.content.count(chr(10))} plików"
             if step.arguments.get("auto"):
                 console.print(f"[cyan]🔎 retrieval pytaniem[/] → {escape(numbers)}")
             else:
@@ -94,6 +96,7 @@ def cmd_agent(args: argparse.Namespace) -> None:
             console.print(f"[dim]koniec zbierania fragmentów: {escape(step.content[:200])}[/]")
 
     settings = get_settings()
+    console.print(f"[dim]tryb agenta: {settings.agent_mode}[/]")
     if args.question:
         show_result(run_agent(args.question, settings, on_step=show))
         return
@@ -113,6 +116,7 @@ SHORT_HEADERS = {
     "latency_s": "t[s]",
     "tool_calls": "narz.",
     "fragments": "frag.",
+    "context_recall": "R@ctx",
 }
 
 
@@ -171,7 +175,10 @@ def cmd_eval(args: argparse.Namespace) -> None:
             " · [n] = znaczniki źródeł w tekście"
         )
     if args.agent:
-        legend += " · narz. = wywołania narzędzi · frag. = fragmenty w kontekście odpowiedzi"
+        legend += (
+            " · narz. = wywołania narzędzi · frag. = fragmenty w kontekście odpowiedzi"
+            " · R@ctx = recall na fragmentach zebranych przez agenta"
+        )
     console.print(f"[dim]{escape(legend)}[/]")
 
     label = f"{Path(args.golden).stem}_{args.collection or settings.collection}"
@@ -181,7 +188,7 @@ def cmd_eval(args: argparse.Namespace) -> None:
     if settings.rerank_model:
         label += "_rerank"
     if args.agent:
-        label += "_agent"
+        label += "_agent" if settings.agent_mode == "assisted" else f"_agent-{settings.agent_mode}"
     if generate:
         label += f"_{settings.llm_model.replace(':', '-').replace('/', '-')}"
     path = save_results(results, settings, Path("eval/results"), label)
@@ -254,7 +261,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--show-context", action="store_true", help="pokaż pełny tekst chunków")
     p.set_defaults(func=cmd_ask)
 
-    p = sub.add_parser("agent", help="agent z narzędziami search_docs i read_next")
+    p = sub.add_parser("agent", help="agent z tool callingiem (tryb: AGENT_MODE w .env)")
     p.add_argument("question", nargs="?")
     p.set_defaults(func=cmd_agent)
 

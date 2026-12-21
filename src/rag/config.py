@@ -17,6 +17,8 @@ from dotenv import load_dotenv
 STRUCTURED_OUTPUT_MODES = ("auto", "native", "tool", "prompt")
 CHUNKING_STRATEGIES = ("fixed", "recursive")
 RETRIEVAL_MODES = ("dense", "bm25", "hybrid")
+# assisted – agent startuje od retrievalu RAG i dobiera braki; autonomous – sam szuka od zera.
+AGENT_MODES = ("assisted", "autonomous")
 JUDGE_THINKING_LEVELS = ("minimal", "low", "medium", "high")
 
 
@@ -72,6 +74,10 @@ class Settings:
     # --- Agent (`rag agent`, `rag eval --agent`) ---
     # Wywołania modelu z narzędziami po startowym retrievalu (każde może zwrócić kilka tool_calls).
     agent_max_rounds: int
+    # assisted | autonomous (patrz `AGENT_MODES` i `rag.agent`).
+    agent_mode: str
+    # Rundy pętli w trybie autonomous (bez startowego retrievalu potrzeba ich więcej).
+    agent_autonomous_max_rounds: int
     # Różnych fragmentów na pytanie (startowe TOP_K + dobrane narzędziami) – chroni okno kontekstu.
     agent_max_fragments: int
     # Fragmentów na dodatkowe search_docs (najlepsze dla całego pytania są już w startowych TOP_K).
@@ -111,7 +117,14 @@ class Settings:
             raise ValueError("RETRIEVAL_CANDIDATES musi być dodatnie (np. 20)")
         if self.chunk_overlap >= self.chunk_size:
             raise ValueError("CHUNK_OVERLAP musi być mniejszy niż CHUNK_SIZE")
-        for name in ("agent_max_rounds", "agent_search_k", "agent_loop_max_tokens"):
+        if self.agent_mode not in AGENT_MODES:
+            raise ValueError(f"AGENT_MODE={self.agent_mode!r}; dozwolone: {AGENT_MODES}")
+        for name in (
+            "agent_max_rounds",
+            "agent_autonomous_max_rounds",
+            "agent_search_k",
+            "agent_loop_max_tokens",
+        ):
             if getattr(self, name) < 1:
                 raise ValueError(f"{name.upper()} musi być dodatnie")
         if self.agent_max_fragments < self.top_k:
@@ -162,6 +175,8 @@ def load_settings(env_file: str | None = ".env") -> Settings:
         chunk_overlap=int(_env("CHUNK_OVERLAP", "100")),
         structured_output=_env("STRUCTURED_OUTPUT", "auto"),
         agent_max_rounds=int(_env("AGENT_MAX_ROUNDS", "2")),
+        agent_mode=_env("AGENT_MODE", "assisted"),
+        agent_autonomous_max_rounds=int(_env("AGENT_AUTONOMOUS_MAX_ROUNDS", "4")),
         agent_max_fragments=int(_env("AGENT_MAX_FRAGMENTS", "10")),
         agent_search_k=int(_env("AGENT_SEARCH_K", "3")),
         agent_loop_max_tokens=int(_env("AGENT_LOOP_MAX_TOKENS", "128")),

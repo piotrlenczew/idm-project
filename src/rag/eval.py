@@ -23,7 +23,10 @@ Metryki generacji (`--generate`):
 Agent (`--agent`, `rag.agent`): metryki retrievalu dotyczą startowego retrievalu pytaniem (tego
 samego co w RAG), a odpowiedź i cytowania – wszystkich fragmentów zebranych przez agenta:
 - tool_calls: liczba wywołań narzędzi przez model (bez startowego retrievalu),
-- fragments: liczba fragmentów w kontekście odpowiedzi końcowej.
+- fragments: liczba fragmentów w kontekście odpowiedzi końcowej,
+- context_recall: jaka część oczekiwanych źródeł jest wśród fragmentów zebranych przez agenta
+  (recall „na zobaczonych fragmentach”; w trybie `AGENT_MODE=autonomous` to jedyny recall
+  agenta – recall@k i MRR w wierszu dotyczą wtedy retrievalu RAG, którego agent nie widział).
 Wiersz ma też `context` (fragmenty, które widział model przy odpowiedzi, w kolejności numerów)
 i `agent_steps` (ślad wywołań narzędzi).
 """
@@ -139,6 +142,13 @@ def evaluate(
                 row |= {
                     "tool_calls": len(result.tool_calls),
                     "fragments": len(result.hits),
+                    "context_recall": (
+                        recall_at_k(
+                            [h.source_ids for h in result.hits], item.source_ids, len(result.hits)
+                        )
+                        if item.source_ids
+                        else None
+                    ),
                     "context": [chunk_position(h) for h in result.hits],
                     "agent_steps": [
                         {"kind": s.kind, "arguments": s.arguments, "numbers": s.numbers}
@@ -205,6 +215,7 @@ def summarize(rows: list[dict[str, Any]], ks: tuple[int, ...]) -> dict[str, Any]
         "latency_s",
         "tool_calls",
         "fragments",
+        "context_recall",
     ]
     for key in [*(f"recall@{k}" for k in ks), *keys]:
         summary[key] = _mean(rows, key)

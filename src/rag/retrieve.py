@@ -188,10 +188,10 @@ def _check_embed_model(hits: list[Hit], settings: Settings) -> None:
 def build_filter(filters: dict[str, Any] | None) -> models.Filter | None:
     """Zamienia słownik `{pole: wartość}` na filtr Qdranta (metadata filtering).
 
-    Zaimplementowany jest tylko najprostszy przypadek: równość dla pól tekstowych.
+    Równość dla pól tekstowych, a lista wartości → dowolna z nich (`MatchAny`, np. filtr agenta
+    po liście plików: `{"source": ["a.md", "b.pdf"]}`).
 
     TODO(metadata-filtering):
-    - listy wartości → `models.MatchAny(any=[...])`;
     - zakresy (np. strony, daty) → `models.FieldCondition(key=..., range=models.Range(gte=...))`;
     - flaga `--filter pole=wartość` w `cli.py` (komenda `ask`) przekazywana do `retrieve()`;
     - indeks payloadu dla nowych pól w `store.ensure_collection` (szybsze filtrowanie).
@@ -200,12 +200,14 @@ def build_filter(filters: dict[str, Any] | None) -> models.Filter | None:
     """
     if not filters:
         return None
-    return models.Filter(
-        must=[
-            models.FieldCondition(key=key, match=models.MatchValue(value=value))
-            for key, value in filters.items()
-        ]
-    )
+    conditions = []
+    for key, value in filters.items():
+        if isinstance(value, list | tuple | set):
+            match: models.Match = models.MatchAny(any=list(value))
+        else:
+            match = models.MatchValue(value=value)
+        conditions.append(models.FieldCondition(key=key, match=match))
+    return models.Filter(must=conditions)
 
 
 def rewrite_query(query: str, settings: Settings) -> str:

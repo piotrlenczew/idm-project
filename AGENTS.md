@@ -33,6 +33,7 @@ cli.py ──► ingest.py ──► normalize.py ──► chunking.py ──�
    ├─► generate.py ──► retrieve.py ──► embeddings.py, bm25.py, store.py, rerank.py (FastEmbed)
    │        └────────► structured.py ──► llm.py (OpenAI SDK, base_url z .env)
    ├─► agent.py ────► retrieve.py (startowy retrieval, narzędzia search_docs i read_next),
+   │                  sources.py (spis plików i całe bloki – tryb AGENT_MODE=autonomous),
    │                  generate.py (odpowiedź końcowa jak w RAG), llm.py
    ├─► eval.py ─────► retrieve.py, generate.py
    ├─► judge.py ────► eval.py, grades.py (LLM-as-a-judge)
