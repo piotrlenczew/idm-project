@@ -12,7 +12,7 @@ import httpx
 from rich.console import Console
 
 from rag import bm25
-from rag.agent import SEARCH_DOCS_TOOL
+from rag.agent.assisted import SEARCH_DOCS_TOOL
 from rag.chunking import Chunk
 from rag.config import Settings
 from rag.embeddings import embed_documents, embed_query

@@ -7,9 +7,11 @@ from types import SimpleNamespace
 import pytest
 
 from rag import agent
+from rag.agent import assisted, autonomous, loop
 from rag.config import load_settings
 from rag.generate import Answer, build_messages
 from rag.retrieve import Hit
+from rag.sources import SourceInfo
 
 
 def _hit(name: str, index: int = 0) -> Hit:
@@ -64,9 +66,10 @@ def setup(monkeypatch):
         final["messages"] = messages
         return Answer(answer="ok [1]", citations=[1]), "native"
 
-    monkeypatch.setattr(agent, "retrieve", fake_retrieve)
-    monkeypatch.setattr(agent, "next_chunk", fake_next)
-    monkeypatch.setattr(agent, "complete_structured", fake_structured)
+    monkeypatch.setattr(loop, "retrieve", fake_retrieve)
+    monkeypatch.setattr(assisted, "retrieve", fake_retrieve)
+    monkeypatch.setattr(assisted, "next_chunk", fake_next)
+    monkeypatch.setattr(loop, "complete_structured", fake_structured)
     return settings, final
 
 
@@ -153,9 +156,9 @@ def test_fragment_limit_caps_the_context(setup):
 # --------------------------------------------------------------------------- tryb autonomous
 
 FILES = [
-    agent.SourceInfo("missing-semester/version-control.md", "Version Control and Git"),
-    agent.SourceInfo("mit-6-0001/MIT6_0001F16_Lec1.pdf", "WHAT IS COMPUTATION?"),
-    agent.SourceInfo("mit-6-0001/MIT6_0001F16_Lec2.pdf", "BRANCHING, ITERATION"),
+    SourceInfo("missing-semester/version-control.md", "Version Control and Git"),
+    SourceInfo("mit-6-0001/MIT6_0001F16_Lec1.pdf", "WHAT IS COMPUTATION?"),
+    SourceInfo("mit-6-0001/MIT6_0001F16_Lec2.pdf", "BRANCHING, ITERATION"),
 ]
 
 
@@ -182,11 +185,12 @@ def auto(monkeypatch):
         final["messages"] = messages
         return Answer(answer="ok [1]", citations=[1]), "native"
 
-    monkeypatch.setattr(agent, "retrieve", fake_retrieve)
-    monkeypatch.setattr(agent, "bm25_search", fake_bm25)
-    monkeypatch.setattr(agent, "catalog", lambda settings, collection=None: FILES)
-    monkeypatch.setattr(agent, "read_block", fake_block)
-    monkeypatch.setattr(agent, "complete_structured", fake_structured)
+    monkeypatch.setattr(loop, "retrieve", fake_retrieve)  # startowy retrieval nie może się zdarzyć
+    monkeypatch.setattr(autonomous, "retrieve", fake_retrieve)
+    monkeypatch.setattr(autonomous, "bm25_search", fake_bm25)
+    monkeypatch.setattr(autonomous, "catalog", lambda settings, collection=None: FILES)
+    monkeypatch.setattr(autonomous, "read_block", fake_block)
+    monkeypatch.setattr(loop, "complete_structured", fake_structured)
     return settings, calls, final
 
 
@@ -195,7 +199,7 @@ def test_autonomous_has_no_initial_retrieval(auto):
     client = FakeClient([_reply("DONE")])
     result = agent.run_agent("git question", settings, client=client)
     assert calls["retrieve"] == [] and result.hits == []
-    assert client.sent[0][0]["content"] == agent.AUTONOMOUS_PROMPT
+    assert client.sent[0][0]["content"] == autonomous.PROMPT
     assert client.sent[0][1]["content"] == "Question: git question"
     assert final["messages"] == build_messages("git question", [])  # pusty kontekst → odmowa
 
@@ -229,8 +233,8 @@ def test_autonomous_tools_keyword_read_source_and_list(auto):
     assert n == settings.top_k
     assert query_filter.must[0].match.any == ["mit-6-0001/MIT6_0001F16_Lec2.pdf"]
     assert block.numbers == [settings.top_k + 1]
-    assert len(result.hits[-1].text) == agent.READ_SOURCE_MAX_CHARS  # ucięta sekcja
-    assert result.hits[-1].metadata["length"] == agent.READ_SOURCE_MAX_CHARS
+    assert len(result.hits[-1].text) == autonomous.READ_SOURCE_MAX_CHARS  # ucięta sekcja
+    assert result.hits[-1].metadata["length"] == autonomous.READ_SOURCE_MAX_CHARS
     assert "only its beginning" in block.content
 
 

@@ -34,9 +34,10 @@ cli.py ──► ingest.py ──► normalize.py ──► chunking.py ──�
    │
    ├─► generate.py ──► retrieve.py ──► embeddings.py, bm25.py, store.py, rerank.py (FastEmbed)
    │        └────────► structured.py ──► llm.py (OpenAI SDK, base_url z .env)
-   ├─► agent.py ────► retrieve.py (startowy retrieval, narzędzia search_docs i read_next),
-   │                  sources.py (spis plików i całe bloki – tryb AGENT_MODE=autonomous),
-   │                  generate.py (odpowiedź końcowa jak w RAG), llm.py
+   ├─► agent/ ──────► loop.py (run_agent: pętla i odpowiedź końcowa jak w RAG – generate.py, llm.py),
+   │                  assisted.py (AGENT_MODE=assisted: startowy retrieval, search_docs, read_next),
+   │                  autonomous.py (AGENT_MODE=autonomous: narzędzia z sources.py i retrieve.py),
+   │                  tools.py (wykonanie wywołań narzędzi), state.py (kroki i zebrane fragmenty)
    ├─► eval.py ─────► retrieve.py, generate.py
    ├─► judge.py ────► eval.py, grades.py (LLM-as-a-judge)
    └─► check.py ────► wszystko powyżej (smoke test)
