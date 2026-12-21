@@ -35,7 +35,8 @@ podają, albo dokłada własne rozumowanie. Sprawdziliśmy prompt, który każe 
 bezpośredniej odpowiedzi i odmawiać tylko wtedy, gdy żaden fragment nie dotyczy pytania
 ([`eval/runs/e3/answer_prompt/`](../eval/runs/e3/answer_prompt/README.md)). Sędzia: RAG 89 → 89 poprawnych, agent
 94 → 93. Prompt naprawia błędy, dla których powstał, ale skraca inne odpowiedzi tak, że gubią
-sedno, więc zostaliśmy przy poprzednim prompcie.
+sedno, więc zostaliśmy przy poprzednim prompcie. Druga wersja, bez reguły o bezpośredniej
+odpowiedzi, weszła do [wersji końcowej](#wersja-końcowa-poprawiony-prompt-odpowiedzi).
 
 ## Agent, który sam szuka (`AGENT_MODE=autonomous`)
 
@@ -172,3 +173,21 @@ Wnioski:
   opcja. Zastrzeżenia: zestaw testowy może sprzyjać startowemu retrievalowi (pytania pisane
   z pojedynczych bloków, często słowami źródła), słabe strony autonomous to ograniczenia modelu
   4B, a każdy wariant mierzyliśmy jednym przebiegiem.
+
+## Wersja końcowa: poprawiony prompt odpowiedzi
+
+Po porównaniu sprawdziliśmy z agentem `assisted` drugą wersję promptu odpowiedzi: bez reguły
+o bezpośredniej odpowiedzi z [odrzuconej próby](#próba-zmieniony-prompt-odpowiedzi-odrzucona),
+z regułami „odpowiedz na każdą część pytania, bez wniosków spoza fragmentów”, „odpowiedź może być
+w tytule slajdu, liście albo kodzie” i „odmawiaj tylko, gdy żaden fragment nie dotyczy pytania”
+([`eval/runs/e3/agent_prompt/`](../eval/runs/e3/agent_prompt/README.md)):
+
+| | agent, stary prompt | agent, nowy prompt |
+|---|---|---|
+| sędzia: poprawna / błędna / poprawna_odmowa | 94 / 6 / 10 | 96 / 4 / 10 |
+| pytania `multi` poprawne | 18 / 20 | 18 / 20 |
+| latencja odpowiedzi | 15.6 s | 18.9 s |
+
+Dwie odpowiedzi poprawione, żadna pogorszona. To wersja końcowa projektu: `AGENT_MODE=assisted`
+z nowym promptem. Porównanie trzech wariantów wyżej zostaje przy starym prompcie (RAG
+i `autonomous` nie były mierzone z nowym).

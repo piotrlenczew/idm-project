@@ -5,7 +5,7 @@
    dopisz wyniki jako wiadomości `role="tool"` i zapytaj ponownie (limit rund z `Settings`).
    Jeśli odpowiedział tekstem → koniec zbierania fragmentów.
 3. Odpowiedź końcowa: osobne wywołanie, takie samo jak w zwykłym RAG (`generate.build_messages`
-   z niezmienionym promptem + structured output `Answer`), z wszystkimi zebranymi fragmentami.
+   z tym samym promptem + structured output `Answer`), z wszystkimi zebranymi fragmentami.
 """
 
 from __future__ import annotations
