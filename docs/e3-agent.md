@@ -88,10 +88,14 @@ indeks, retrieval (hybrid + reranking) i prompt odpowiedzi końcowej są we wszy
 - **autonomous** – [agent, który sam szuka](#agent-który-sam-szuka-agent_modeautonomous)
   ([`eval/runs/e3/agent_autonomous/`](../eval/runs/e3/agent_autonomous/README.md)).
 
-Metryki automatyczne (RAG / assisted / autonomous). `context_recall` to część oczekiwanych źródeł
-wśród fragmentów, z których powstała odpowiedź (dla RAG i assisted policzony z zapisanych
-fragmentów – pierwsze `TOP_K` z `retrieved` albo `context` – bo te przebiegi powstały przed
-dodaniem tej metryki):
+Retrieval porównujemy przez `context_recall` (część oczekiwanych źródeł w kontekście odpowiedzi).
+Pomijamy recall@k i MRR: oceniają jedną listę wyników wyszukiwania pytaniem, a agenci zbierają
+fragmenty z kilku wyszukiwań. Więcej fragmentów może `context_recall` tylko podnieść, więc
+czytamy go razem z ich liczbą.
+
+Metryki automatyczne (RAG / assisted / autonomous). `context_recall` dla RAG i assisted
+policzono z zapisanych fragmentów (pierwsze `TOP_K` z `retrieved` albo `context`), bo te
+przebiegi powstały przed dodaniem tej metryki:
 
 | | pytań | context_recall | refusal_ok | citation_hit | inline_cited | fragmenty | wywołania narzędzi | czas [s] |
 |---|---|---|---|---|---|---|---|---|
