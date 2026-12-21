@@ -15,10 +15,11 @@ Wykłady Missing Semester 2026 i MIT 6.0001 to przykładowy zestaw materiałów 
 
 Etapy projektu:
 1. E1 – system bazowy: działający end-to-end, zestaw testowy i pierwszy pomiar (zrobione,
-   przebieg w `eval/first_version/`),
+   przebieg w `eval/runs/e1/first_version/`),
 2. E2 – poprawa jakości (retrieval, chunking, parsowanie PDF; prompt bez zmian), ocena odpowiedzi
-   przy pomocy LLM-as-a-judge, porównanie z E1 (zrobione, poprawki w `eval/chunk_cleanup/`,
-   `eval/hybrid/`, `eval/rerank/`, `eval/ligatures/`, przebieg końcowy w `eval/after_second_stage/`),
+   przy pomocy LLM-as-a-judge, porównanie z E1 (zrobione, poprawki w `eval/runs/e2/chunk_cleanup/`,
+   `eval/runs/e2/hybrid/`, `eval/runs/e2/rerank/`, `eval/runs/e2/ligatures/`, przebieg końcowy
+   w `eval/runs/e2/after_second_stage/`),
 3. E3 – agent z tool callingiem (model sam wybiera narzędzia; plan narzędzi w README),
    porównanie z E2 na tym samym zestawie.
 
@@ -96,8 +97,8 @@ make lint                              # ruff check + ruff format --check
 Przed zakończeniem pracy: `make lint && make test`. Jeśli zmieniasz retrieval, chunking albo prompt –
 także `make eval` i porównaj z poprzednim wynikiem w `eval/results/`.
 
-Przebieg ewaluacji, który zostaje w repozytorium (osobny katalog w `eval/`, np. `eval/first_version/`),
-ma obok wyników krótki `README.md` (wzór: `eval/first_version/README.md`): co sprawdza ten
+Przebieg ewaluacji, który zostaje w repozytorium (osobny katalog w `eval/runs/<etap>/`, gdzie
+`<etap>` to `e1`, `e2` albo `e3`, np. `eval/runs/e1/first_version/`), ma obok wyników krótki `README.md` (wzór: `eval/runs/e1/first_version/README.md`): co sprawdza ten
 przebieg, informacja, że ustawienia są w polu `config` pliku JSON, oraz środowisko – commit kodu,
 wersja Ollamy, modele z kwantyzacją i digestem (`ollama list`), `OLLAMA_CONTEXT_LENGTH`, sprzęt
 (rodzaj GPU – NVIDIA/CUDA, Apple Silicon albo sam CPU – oraz ilość VRAM i RAM, bez nazw modeli

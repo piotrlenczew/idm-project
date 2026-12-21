@@ -2,14 +2,14 @@
 
 Pełny pomiar systemu po przyjętych poprawkach E2 na złotym zestawie `eval/golden.jsonl`
 (110 pytań): retrieval (recall@k, MRR) i generacja odpowiedzi (`--generate`), do porównania
-z przebiegiem bazowym z [`eval/first_version/`](../first_version/README.md). Przyjęte poprawki
+z przebiegiem bazowym z [`eval/runs/e1/first_version/`](../../e1/first_version/README.md). Przyjęte poprawki
 (kumulatywnie): usunięcie powtarzających się chunków, wyszukiwanie hybrydowe
 (`RETRIEVAL=hybrid`), reranking (`RERANK_MODEL=BAAI/bge-reranker-v2-m3-int8`) i naprawa ligatur
-(`FIX_PDF_LIGATURES=true`). Opis poprawek: [README – Poprawki](../../README.md#poprawki).
+(`FIX_PDF_LIGATURES=true`). Opis poprawek: [README – Poprawki](../../../../README.md#poprawki).
 
 Ustawienia aplikacji (modele, `TOP_K`, chunking, `RETRIEVAL`, `RERANK_MODEL`,
 `FIX_PDF_LIGATURES`, temperature…) są w polu `config` pliku JSON. Indeks ten sam co w
-[`eval/ligatures/`](../ligatures/README.md).
+[`eval/runs/e2/ligatures/`](../ligatures/README.md).
 
 Trzy pytania (`missing-semester/debugging-profiling.md:multi-1`,
 `mit-6-0001/MIT6_0001F16_Lec12.pdf:easy-2`, `mit-6-0001/MIT6_0001F16_Lec9.pdf:easy-1`)

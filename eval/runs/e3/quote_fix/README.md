@@ -1,7 +1,7 @@
 # Escapowanie cudzysłowów w odpowiedzi (punkt odniesienia dla E3)
 
 Pełny pomiar systemu RAG po jednej zmianie względem przebiegu końcowego E2
-([`eval/after_second_stage/`](../after_second_stage/README.md)): w prompcie systemowym
+([`eval/runs/e2/after_second_stage/`](../../e2/after_second_stage/README.md)): w prompcie systemowym
 (`SYSTEM_PROMPT` w `generate.py`) doszła reguła
 
 ```
@@ -10,7 +10,7 @@ Pełny pomiar systemu RAG po jednej zmianie względem przebiegu końcowego E2
 ```
 
 Zmiana naprawia błąd znaleziony w analizie błędów E2
-([`error_analysis.md`](../after_second_stage/error_analysis.md), grupa D). W trybie structured
+([`error_analysis.md`](../../e2/after_second_stage/error_analysis.md), grupa D). W trybie structured
 output `native` Ollama ogranicza dekodowanie gramatyką JSON. Gdy model przepisuje ze źródła kod
 albo cytat i wpisze sam `"` zamiast `\"`, gramatyka traktuje go jako koniec pola `answer`.
 Model domyka JSON polem `citations`, walidacja przechodzi, a odpowiedź zostaje ucięta bez
@@ -22,7 +22,7 @@ indeks i to samo środowisko.
 
 Ustawienia aplikacji (modele, `TOP_K`, chunking, `RETRIEVAL`, `RERANK_MODEL`,
 `FIX_PDF_LIGATURES`, temperature…) są w polu `config` pliku JSON. Indeks i `config` są te same
-co w [`eval/after_second_stage/`](../after_second_stage/README.md).
+co w [`eval/runs/e2/after_second_stage/`](../../e2/after_second_stage/README.md).
 
 | plik | co zawiera |
 |---|---|

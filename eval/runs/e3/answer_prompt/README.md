@@ -3,15 +3,15 @@
 Próba naprawy błędów generacji promptem: pełny pomiar RAG (`rag eval --generate`) i agenta
 (`rag eval --agent`) z innym promptem odpowiedzi (`SYSTEM_PROMPT` w `generate.py`, wspólny dla RAG
 i odpowiedzi końcowej agenta). Retrieval, indeks i środowisko jak w punktach odniesienia
-[`eval/quote_fix/`](../quote_fix/README.md) (RAG) i [`eval/agent/`](../agent/README.md) (agent).
-**Zmiany nie przyjęto** – prompt wrócił do wersji z `eval/quote_fix/`.
+[`eval/runs/e3/quote_fix/`](../quote_fix/README.md) (RAG) i [`eval/runs/e3/agent/`](../agent/README.md) (agent).
+**Zmiany nie przyjęto** – prompt wrócił do wersji z `eval/runs/e3/quote_fix/`.
 
 Cel: błędy, w których odpowiedź jest już w kontekście, a model jej nie podaje – pisze, że
 materiały czegoś „wprost nie podają” (`Lec10.pdf:easy-3`: tytuł slajdu „QUADRATIC COMPLEXITY”),
 dokłada własne rozumowanie (`Lec12.pdf:easy-2`), odpowiada na inne pytanie (`Lec9.pdf:easy-1`)
 albo pomija krok (`command-line-environment.md:easy-4`).
 
-Testowany prompt względem `eval/quote_fix/`:
+Testowany prompt względem `eval/runs/e3/quote_fix/`:
 - nowa reguła: zacznij od bezpośredniej odpowiedzi (tak/nie, nazwa, wartość) z numerem fragmentu,
   potem szczegóły z fragmentów; odpowiadaj tylko na pytanie, bez własnego rozumowania;
 - nowa reguła: odpowiedź może być w tytule slajdu, liście albo przykładzie kodu – jeśli fragmenty

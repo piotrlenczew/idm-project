@@ -13,8 +13,8 @@ niego (w kolejności pytań z wyników), a kolejne uruchomienie pokazuje tylko p
 nieocenione. `--summary` wypisuje zestawienie ocen, łącznie i dla każdego tagu.
 
 Użycie:
-    uv run python scripts/grade_answers.py eval/first_version/<wyniki>.json
-    uv run python scripts/grade_answers.py eval/first_version/<wyniki>.json --summary
+    uv run python scripts/grade_answers.py eval/runs/e1/first_version/<wyniki>.json
+    uv run python scripts/grade_answers.py eval/runs/e1/first_version/<wyniki>.json --summary
 """
 
 import argparse

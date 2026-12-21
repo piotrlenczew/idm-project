@@ -3,7 +3,7 @@
 Czwarta poprawka w E2: w części PDF-ów MIT 6.0001 ligatury „ti” i „ft” wyciągają się jako
 pojedyncze znaki (`operaAons`, `func!on`). `FIX_PDF_LIGATURES=true` uczy się zamian dla każdego
 PDF-a ze słownika całego korpusu i naprawia słowa przed chunkingiem. Opis zmiany i wnioski:
-[README – Poprawki](../../README.md#poprawki).
+[README – Poprawki](../../../../README.md#poprawki).
 
 Przebieg mierzy tylko retrieval (`make eval`, bez `--generate`): recall@k, MRR, rozmiar kontekstu
 i czas retrievalu na złotym zestawie `eval/golden.jsonl` (110 pytań). Ustawienia aplikacji
@@ -18,7 +18,7 @@ Zamiany dotyczą 4 PDF-ów (`Lec6`, `Lec10`, `Lec11`, `Lec12`; podgląd:
 `uv run python scripts/show_blocks.py --ligatures`). Podział na bloki i `source_ids` się nie
 zmieniają, zmienia się tylko tekst bloków, więc przed przebiegiem indeks zbudowano od nowa
 (`FIX_PDF_LIGATURES=true make ingest ARGS=--recreate`). Środowisko to samo co w
-[`eval/rerank/`](../rerank/README.md).
+[`eval/runs/e2/rerank/`](../rerank/README.md).
 
 ## Środowisko
 

@@ -125,7 +125,8 @@ Metryki retrievalu i cytowań liczone są tylko dla pytań z materiałów. Wynik
 `eval/results/<czas>_<zbiór>_<kolekcja>_<model>.json` (wszystko, razem z ustawieniami w polu
 `config`) i `.md` (tabela): najpierw średnie – łącznie i dla każdego tagu (typ pytania i korpus) –
 potem wyniki pytań. Przebiegi, które zostają w repozytorium, leżą w osobnych katalogach
-w `eval/` (np. `eval/first_version/`) z krótkim `README.md` opisującym przebieg i środowisko.
+w `eval/runs/<etap>/` (`e1`, `e2`, `e3`, np. `eval/runs/e1/first_version/`) z krótkim
+`README.md` opisującym przebieg i środowisko.
 
 Poprawność odpowiedzi oceniają ludzie, porównując odpowiedź modelu z oczekiwaną:
 `poprawna` / `błędna` / `poprawna_odmowa` (odmowa na pytanie spoza materiałów; odmowa na pytanie,
@@ -133,7 +134,7 @@ na które materiały odpowiadają, jest `błędna`). Skrypt pokazuje pytanie, oc
 odpowiedź modelu i tekst cytowanych fragmentów:
 
 ```bash
-uv run python scripts/grade_answers.py eval/first_version/<wyniki>.json
+uv run python scripts/grade_answers.py eval/runs/e1/first_version/<wyniki>.json
 ```
 
 Oceny trafiają od razu do pliku obok wyników (`<wyniki>.grades.jsonl`, linia
@@ -145,7 +146,7 @@ W kolejnych etapach odpowiedzi ocenia automatycznie sędzia – Gemini przez nat
 (`google-genai`), z tymi samymi ocenami co ocena ręczna:
 
 ```bash
-make judge ARGS="eval/first_version/<wyniki>.json --seed 0"   # uv run rag judge <wyniki>.json --seed 0
+make judge ARGS="eval/runs/e1/first_version/<wyniki>.json --seed 0"   # uv run rag judge <wyniki>.json --seed 0
 ```
 
 - Pytania z materiałów: sędzia dostaje pytanie, odpowiedź wzorcową i odpowiedź modelu. Pytanie
@@ -247,7 +248,7 @@ oczekiwane wyniki pod odpowiedzi systemu.
 
 ### Pomiar bazowy
 
-Przebieg zapisany w [`eval/first_version/`](eval/first_version/README.md) (wyniki, ustawienia
+Przebieg zapisany w [`eval/runs/e1/first_version/`](eval/runs/e1/first_version/README.md) (wyniki, ustawienia
 w polu `config`, ręczne oceny i środowisko). Konfiguracja: `qwen3.5:4b`, embedding
 `qwen3-embedding:0.6b`, chunking `recursive` (600 znaków, overlap 100), `TOP_K=4`, temperature 0.
 `TOP_K=4` i `CHUNK_SIZE=600` to zalecenia startera dla laptopa z 8 GB RAM i `qwen3.5:4b` (profil S
@@ -312,7 +313,7 @@ Wybory:
 - **uzasadnienie** (pisane przez sędziego LLM) – jedno, dwa zdania przed decyzją, zapisywane w `note`.
 
 Kalibracja na E1 (pliki `*.judge-seed{0,1,2}.jsonl` w
-[`eval/first_version/`](eval/first_version/README.md)):
+[`eval/runs/e1/first_version/`](eval/runs/e1/first_version/README.md)):
 
 | | pytań | zgodne z oceną ręczną |
 |---|---|---|
@@ -346,7 +347,7 @@ Finalna decyzja dla E2 i E3:
 ### Poprawki
 
 Kolejne zmiany wybieramy na podstawie analizy błędów retrievalu z E1
-([`eval/first_version/retrieval_misses.md`](eval/first_version/retrieval_misses.md)). Każdą
+([`eval/runs/e1/first_version/retrieval_misses.md`](eval/runs/e1/first_version/retrieval_misses.md)). Każdą
 mierzymy osobno na złotym zestawie, na tych samych ustawieniach co E1 (`CHUNK_SIZE=600`,
 `CHUNK_OVERLAP=100`, `TOP_K=4`), i decydujemy, czy ją zostawiamy. Poprawki retrievalu mierzymy
 samym `make eval` (bez generacji odpowiedzi); odpowiedzi z sędzią ocenimy dla zestawu przyjętych
@@ -381,7 +382,7 @@ nagłówek – powtórzone w całości w overlapie następnego (błąd sklejania
 Teraz identyczny blok zostaje tylko raz, a krótki kawałek dokleja się do następnego. Żaden tekst
 nie znika z indeksu (985 → 969 chunków).
 
-Wynik ([`eval/chunk_cleanup/`](eval/chunk_cleanup/README.md)): 5 pytań lepiej, żadne gorzej.
+Wynik ([`eval/runs/e2/chunk_cleanup/`](eval/runs/e2/chunk_cleanup/README.md)): 5 pytań lepiej, żadne gorzej.
 **Stosujemy.**
 
 #### Wyszukiwanie hybrydowe (embeddingi + BM25)
@@ -391,7 +392,7 @@ z projektorem (`Lec4.pdf:multi-1`) żaden z oczekiwanych slajdów nie trafił do
 BM25 jako wektor sparse w Qdrancie (`bm25.py`, bez dodatkowego modelu); obie metody zwracają po
 20 kandydatów, a listy łączy fuzja RRF.
 
-Wynik ([`eval/hybrid/`](eval/hybrid/README.md)): 19 pytań lepiej, 12 gorzej. W średnich niewiele
+Wynik ([`eval/runs/e2/hybrid/`](eval/runs/e2/hybrid/README.md)): 19 pytań lepiej, 12 gorzej. W średnich niewiele
 (MRR +0.012), ale pytania `multi` wyraźnie zyskują (recall@5 0.600 → 0.725), a pytanie
 z projektorem ma oba slajdy na pozycjach 1 i 2. Pogorszenia to szum BM25 bez stemmingu („exceptions”
 nie pasuje do „exception”); sam BM25 jest gorszy od embeddingów, więc tylko w połączeniu.
@@ -403,7 +404,7 @@ Embedding koduje pytanie i chunk osobno, więc właściwy chunk bywa wśród kan
 Cross-encoder (`BAAI/bge-reranker-v2-m3-int8`, ~0,6 GB, na CPU) czyta pytanie razem z każdym
 z 20 kandydatów i ustala nową kolejność.
 
-Wynik ([`eval/rerank/`](eval/rerank/README.md)): największy zysk w E2 – 23 pytania lepiej,
+Wynik ([`eval/runs/e2/rerank/`](eval/runs/e2/rerank/README.md)): największy zysk w E2 – 23 pytania lepiej,
 10 gorzej, recall@1 0.690 → 0.760, MRR 0.843 → 0.907; znikają też prawie wszystkie pogorszenia
 z BM25. Reranking bez BM25 daje w średnich prawie to samo, ale z BM25 pytania `multi` wypadają
 lepiej (recall@5 0.725 → 0.800). Koszt: ok. 7 s retrievalu na pytanie. **Stosujemy.**
@@ -416,7 +417,7 @@ pomoże. Dla każdego PDF-a ustalamy, który znak zastępuje ligaturę (słowo p
 w słowniku korpusu), i naprawiamy tekst przed chunkingiem: 282 zamiany, bez fałszywych (podgląd:
 `uv run python scripts/show_blocks.py --ligatures`). `source_ids` się nie zmieniają.
 
-Wynik ([`eval/ligatures/`](eval/ligatures/README.md)): 2 pytania lepiej, 2 gorzej – przy
+Wynik ([`eval/runs/e2/ligatures/`](eval/runs/e2/ligatures/README.md)): 2 pytania lepiej, 2 gorzej – przy
 rerankingu właściwe chunki były wysoko już z zepsutymi słowami. **Stosujemy**, bo model dostaje
 w kontekście czysty tekst.
 
@@ -424,7 +425,7 @@ w kontekście czysty tekst.
 
 Końcowa konfiguracja E2 to E1 z czterema poprawkami powyżej; model, embedding, prompt i chunking
 są bez zmian. Przebieg z generacją i oceną sędziego:
-[`eval/after_second_stage/`](eval/after_second_stage/README.md).
+[`eval/runs/e2/after_second_stage/`](eval/runs/e2/after_second_stage/README.md).
 
 Metryki automatyczne (E1 → E2):
 
@@ -469,7 +470,7 @@ Wnioski:
 
 Kilka odpowiedzi urywało się w pół zdania na cudzysłowie przepisanym ze źródła: przy structured
 output `native` model wpisywał `"` bez escapowania, co kończyło pole `answer`. Dodaliśmy do
-promptu regułę, żeby zapisywać go jako `\"`. Wynik ([`eval/quote_fix/`](eval/quote_fix/README.md)):
+promptu regułę, żeby zapisywać go jako `\"`. Wynik ([`eval/runs/e3/quote_fix/`](eval/runs/e3/quote_fix/README.md)):
 żadna odpowiedź nie jest ucięta, sędzia 88 → 89 poprawnych. Ten przebieg jest punktem
 odniesienia dla agenta.
 
@@ -480,7 +481,7 @@ model sam decyduje, czy dobrać fragmenty: `search_docs(query)` wyszukuje osobno
 której kontekst nie pokrywa, a `read_next(n)` doczytuje chunk następujący po fragmencie [n]
 (dalszy ciąg sekcji albo następny slajd). Odpowiedź końcową pisze ten sam prompt co w RAG, ze
 wszystkimi zebranymi fragmentami. Pomiar przy limitach: 2 rundy narzędzi, do 10 fragmentów,
-3 fragmenty na dodatkowe wyszukiwanie ([`eval/agent/`](eval/agent/README.md)):
+3 fragmenty na dodatkowe wyszukiwanie ([`eval/runs/e3/agent/`](eval/runs/e3/agent/README.md)):
 
 | | RAG | agent |
 |---|---|---|
@@ -498,7 +499,7 @@ także przy łatwych i spoza materiałów, stąd dłuższy czas odpowiedzi.
 Część błędów to generacja: odpowiedź jest w kontekście, a model pisze, że materiały jej nie
 podają, albo dokłada własne rozumowanie. Sprawdziliśmy prompt, który każe zaczynać od
 bezpośredniej odpowiedzi i odmawiać tylko wtedy, gdy żaden fragment nie dotyczy pytania
-([`eval/answer_prompt/`](eval/answer_prompt/README.md)). Sędzia: RAG 89 → 89 poprawnych, agent
+([`eval/runs/e3/answer_prompt/`](eval/runs/e3/answer_prompt/README.md)). Sędzia: RAG 89 → 89 poprawnych, agent
 94 → 93. Prompt naprawia błędy, dla których powstał, ale skraca inne odpowiedzi tak, że gubią
 sedno, więc zostaliśmy przy poprzednim prompcie.
 

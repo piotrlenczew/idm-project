@@ -3,7 +3,7 @@
 Trzecia poprawka retrievalu w E2: 20 kandydatów z retrievalu (`RETRIEVAL_CANDIDATES`) przesortowuje
 cross-encoder `BAAI/bge-reranker-v2-m3-int8` (`RERANK_MODEL`, FastEmbed na CPU), a do kontekstu
 trafia top-k z nowej kolejności. Opis zmiany i wnioski:
-[README – Poprawki](../../README.md#poprawki).
+[README – Poprawki](../../../../README.md#poprawki).
 
 Przebiegi mierzą tylko retrieval (`make eval`, bez `--generate`): recall@k, MRR, rozmiar kontekstu
 i czas retrievalu (z rerankingiem) na złotym zestawie `eval/golden.jsonl` (110 pytań). Ustawienia
@@ -14,7 +14,7 @@ aplikacji (modele, `TOP_K`, chunking, `RETRIEVAL`, `RERANK_MODEL`…) są w polu
 | `20261207-154317_golden_docs_hybrid_rerank.json` | `hybrid` | mierzona poprawka (kumulatywnie, na przyjętym [`hybrid`](../hybrid/README.md)) |
 | `20261207-155715_golden_docs_rerank.json` | `dense` | dodatkowo: reranking bez BM25 |
 
-Indeks i środowisko te same co w [`eval/hybrid/`](../hybrid/README.md). Przebiegi powtórzono w tym
+Indeks i środowisko te same co w [`eval/runs/e2/hybrid/`](../hybrid/README.md). Przebiegi powtórzono w tym
 środowisku, bo pierwszy pomiar (Ollama 0.40.16, inna konfiguracja sprzętu) dawał nieco inne
 embeddingi, a więc i innych kandydatów do rerankingu.
 

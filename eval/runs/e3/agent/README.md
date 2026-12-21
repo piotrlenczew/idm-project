@@ -1,7 +1,7 @@
 # Agent z tool callingiem (E3)
 
 Pełny pomiar agenta (`rag eval --agent`) na tym samym zestawie, indeksie i środowisku co punkt
-odniesienia [`eval/quote_fix/`](../quote_fix/README.md) (system RAG po E2 z poprawką cudzysłowów).
+odniesienia [`eval/runs/e3/quote_fix/`](../quote_fix/README.md) (system RAG po E2 z poprawką cudzysłowów).
 
 Jak działa agent (`agent.py`):
 1. **Startowy retrieval** – ten sam co w RAG: pytanie, hybrid + reranking, top `TOP_K` (4).
@@ -16,9 +16,9 @@ Jak działa agent (`agent.py`):
    odpowiedź dostaje dokładnie ten sam kontekst co RAG.
 
 Narzędzia odpowiadają grupom B (pytania złożone) i C (odpowiedź w sąsiednim chunku) z analizy
-błędów E2 ([`error_analysis.md`](../after_second_stage/error_analysis.md)).
+błędów E2 ([`error_analysis.md`](../../e2/after_second_stage/error_analysis.md)).
 
-Ustawienia aplikacji są w polu `config` pliku JSON. Względem `eval/quote_fix/` doszły tylko
+Ustawienia aplikacji są w polu `config` pliku JSON. Względem `eval/runs/e3/quote_fix/` doszły tylko
 limity agenta: `AGENT_MAX_ROUNDS=2`, `AGENT_MAX_FRAGMENTS=10`, `AGENT_SEARCH_K=3`,
 `AGENT_LOOP_MAX_TOKENS=128`.
 
@@ -97,7 +97,7 @@ Nadal błędne w obu przebiegach: `command-line-environment.md:easy-4` (pominię
 ## Ocena przez sędziego
 
 Wszystkie 110 odpowiedzi ocenił LLM-as-a-judge (`rag judge`) jednym przebiegiem z `seed` 0
-(`*.judge-seed0.jsonl`), tak jak w `eval/quote_fix/`.
+(`*.judge-seed0.jsonl`), tak jak w `eval/runs/e3/quote_fix/`.
 
 | co | wartość |
 |---|---|

@@ -6,7 +6,7 @@ Przebieg: `20261207-173146_golden_docs_hybrid_rerank_qwen3.5-4b.json`. Konfigura
 - `TOP_K=4`, w wynikach zapisano top 5.
 
 Oceny odpowiedzi pochodzą od sędziego (`*.judge-seed0.jsonl`). Wcześniejsza analiza tego typu
-dla E1: [`eval/first_version/retrieval_misses.md`](../first_version/retrieval_misses.md).
+dla E1: [`eval/runs/e1/first_version/retrieval_misses.md`](../../e1/first_version/retrieval_misses.md).
 
 **Które przypadki analizujemy** (pytania z materiałów, bez `out_of_scope` – tam wszystkie 10 odmów
 jest poprawnych):
@@ -102,12 +102,12 @@ Dwie inne odpowiedzi w E2 zawierają `"` i nie są ucięte – model nie myli si
 surowy JSON (`response.choices[0].message.content` dla tego samego wywołania co
 w `answer_question`). We wszystkich trzech przypadkach string zamyka się na cytowanym `"`, np.
 ``{"answer": "The Python version specifier `~=2.1.0` means ","citations": [1]}``. Poprawka
-(reguła o escapowaniu `"` w prompcie) i jej pomiar: [`eval/quote_fix/`](../quote_fix/README.md).
+(reguła o escapowaniu `"` w prompcie) i jej pomiar: [`eval/runs/e3/quote_fix/`](../../e3/quote_fix/README.md).
 
 ### Co z tego wynika dla E3
 
 Decyzja: przed agentem naprawiamy tylko błąd D, bo to błąd, a nie technika. Poprawka i nowy
-przebieg są w [`eval/quote_fix/`](../quote_fix/README.md) i to on jest punktem odniesienia dla E3.
+przebieg są w [`eval/runs/e3/quote_fix/`](../../e3/quote_fix/README.md) i to on jest punktem odniesienia dla E3.
 Pozostałe poprawki robimy w ramach E3 (B i C przez narzędzia agenta). Złotego zestawu (A),
 resztek ligatur (F) ani nakładania się chunków nie zmieniamy. Agent korzysta z tego samego
 `retrieve()` (narzędzie `search_docs`), więc zmiana wspólnego kodu (retrieval, `structured.py`)
@@ -117,7 +117,7 @@ zmienia też system bazowy – wtedy przebieg RAG trzeba powtórzyć na tym samy
 Kolejność według liczby błędnych odpowiedzi, które zmiana może naprawić:
 
 1. **Ucięcie na `"`** (D – 2 błędne + 1 nieukarana): **zrobione** w
-   [`eval/quote_fix/`](../quote_fix/README.md) regułą o escapowaniu `"` w prompcie. Ta sama
+   [`eval/runs/e3/quote_fix/`](../../e3/quote_fix/README.md) regułą o escapowaniu `"` w prompcie. Ta sama
    reguła dotyczy agenta, jeśli jego odpowiedź końcowa (z numerami cytowań, potrzebnymi do
    `citation_hit`) pójdzie przez structured output albo narzędzie z argumentami w JSON-ie.
 2. **Reguły czytania kontekstu w prompcie agenta** (E – 5): najpierw odpowiedz wprost (tak/nie,

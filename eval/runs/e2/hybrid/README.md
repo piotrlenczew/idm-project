@@ -2,7 +2,7 @@
 
 Druga poprawka retrievalu w E2: do wyszukiwania po embeddingach (`dense`) dochodzi wyszukiwanie
 leksykalne BM25, a obie listy kandydatów łączy fuzja RRF (`RETRIEVAL=hybrid`). Opis zmiany
-i wnioski: [README – Poprawki](../../README.md#poprawki).
+i wnioski: [README – Poprawki](../../../../README.md#poprawki).
 
 Przebiegi mierzą tylko retrieval (`make eval`, bez `--generate`): recall@k, MRR, rozmiar kontekstu
 i czas retrievalu na złotym zestawie `eval/golden.jsonl` (110 pytań). Ustawienia aplikacji
